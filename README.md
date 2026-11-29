@@ -128,3 +128,4 @@ preguntes: [
 - Les virtuts de l'emperador Tit: PAU 2021 (extraordinària), Comunitat Valenciana, Llatí II. Eutropi, *Breviari* 7.21.
 - Retrat del general Clearc: EvAU 2023-2024, Universidades Públicas de la Comunidad de Madrid, Griego II. Xenofont, *Anàbasi* 2.6.7-8.
 - Els filòsofs i els rics: EvAU 2022-2023, Universidades Públicas de la Comunidad de Madrid, Griego II, text A. Adaptat de Diògenes Laerci, *Vides dels filòsofs* 2.69.3.
+- La fugida del laberint: PAU 2025-2026 (ordinària), Universidad de Extremadura, Griego II, text B. Adaptat d'Apol·lodor, *Epítome*.
