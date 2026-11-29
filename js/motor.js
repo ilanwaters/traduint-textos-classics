@@ -56,23 +56,22 @@ function rUnit(i){const u=UNITS[i],s=st.stage[i]||0;
  const cell=(l,v,show,red)=>`<td data-l="${l}" class="${show?(red?"r fade":"fade"):"e"}">${show?esc(v):""}</td>`;
  const R=u.rows,n=R.length;
  const ITEMS=[["Casos possibles",1],["Cas que és aquí",2],["Funció",3],["Significat",4],["Trad. literal","t0"],["Trad. ajustada","t1"],["Trad. natural","t2"]];
- const TASKS=["Escriu tots els casos possibles de cada paraula, sense mirar la frase.","Ara tria el cas que té cada paraula en aquesta frase.","Escriu la funció sintàctica de cada paraula o sintagma.","Escriu el significat de cada paraula.","Tradueix literalment, paraula per paraula.","Ajusta l'ordre i el lèxic; els verbs mantenen el temps i la veu.","Escriu-la en català natural."];
- const cur=Math.floor(s/2),filled=s%2==1,done=s>=ITEMS.length*2;
+ const TASKS=["Moltes paraules tenen la mateixa forma en casos diferents: <i>rosae</i> pot ser genitiu singular, datiu singular o nominatiu plural. Mira cada paraula sola, sense pensar en la frase, i apunta tots els casos que pot ser.","Corregeix la fila anterior amb un altre color. Ara mira la frase sencera i, de tots els casos possibles, tria el que té cada paraula aquí. T'hi ajudaran el verb, les preposicions i la concordança: un adjectiu va en el mateix cas que el seu nom.","Corregeix i continua. Escriu quina funció fa cada paraula o grup de paraules. Pista: el nominatiu sol ser el subjecte; l'acusatiu, el complement directe; el datiu, el complement indirecte.","Escriu què vol dir cada paraula en aquesta frase. Si no la saps, busca-la al vocabulari.","Tradueix paraula per paraula, en l'ordre original. Quedarà estrany, i és normal. Recorda que sovint has d'afegir preposicions segons el cas: el genitiu, amb «de»; el datiu, amb «a» o «per a»; l'ablatiu, amb «amb», «per» o «de»."+(CURT.lang=="Llatí"?" El llatí no té articles: afegeix-los tu.":""),"Ordena-la com en català: subjecte, verb i complements. Pots canviar alguna paraula, però mantén el temps i la veu dels verbs.","Ara escriu-la com la diries de debò.","Ja està! Corregeix l'última fila i passa a la frase següent."];
+ const done=s>=ITEMS.length;
  const td=(v,on,cs,al)=>`<td${cs>1?` colspan="${cs}"`:""}${al?` style="text-align:left"`:""} class="${on?"r":"e"}${on&&!done?" fade":""}">${on?esc(v):""}</td>`;
- const line=(it,idx)=>{const on=s>=2*idx+1,k=it[1];if(typeof k=="string")return `<tr><th scope="row">${it[0]}</th>${td(u.tr[+k[1]],on,n,1)}</tr>`;
+ const line=(it,idx)=>{const on=s>idx,k=it[1];if(typeof k=="string")return `<tr><th scope="row">${it[0]}</th>${td(u.tr[+k[1]],on,n,1)}</tr>`;
   let c="";for(let j=0;j<n;j++){let cs=1;if(k==3){while(j+cs<n&&R[j+cs][3]==="")cs++}c+=td(k==3?R[j][3].replace(/ →$/,""):R[j][k],on,cs);j+=cs-1}return `<tr><th scope="row">${it[0]}</th>${c}</tr>`};
  const head=`<tr><th scope="row">Paraules</th>${R.map(r=>`<td class="w">${r[5]?fl(r[5],esc(r[0])):esc(r[0])}</td>`).join("")}</tr>`;
- const body=ITEMS.filter((it,idx)=>s>=2*idx).map((it,idx)=>line(it,idx)).join("");
- const task=done?"":filled?`Corregeix «${ITEMS[cur][0].toLowerCase()}» amb un altre color.`:TASKS[cur];
- const btn=done?"":filled?(cur+1<ITEMS.length?`Accepta: ${ITEMS[cur+1][0].toLowerCase()}`:"Accepta"):"Mostra la solució";
+ const body=ITEMS.filter((it,idx)=>idx<=s).map((it,idx)=>line(it,idx)).join("");
+ const task=done?TASKS[ITEMS.length]:TASKS[s];
  const voc=UVOC[i].map(k=>VOCAB.find(v=>v[0].split(/[ ,]/)[0]==k)).filter(Boolean);
  return `<p class="hint" style="margin:14px 0 0"><a href="#" data-go="5" style="color:var(--mut)">Totes les frases</a></p><h2>Frase ${LAB[i]} <span class="tag ${u.type[0]}" style="vertical-align:middle">${u.type[1]}</span></h2>${typeF(u.type[1])?`<p class="hint" style="margin:2px 0 0"><a class="g" data-f="${typeF(u.type[1])}">Què és ${esc(u.type[1].toLowerCase().startsWith("sub")?"una "+u.type[1].toLowerCase().replace(/^sub\. /,"subordinada "):"un "+u.type[1].toLowerCase())}?</a></p>`:""}
  <p class="la" style="margin:6px 0">${esc(u.txt)}</p>
  ${voc.length?`<details class="card"><summary><h3 style="display:inline">Vocabulari de la frase</h3></summary><dl class="voc" style="margin-top:10px">${voc.map(v=>`<dt>${esc(v[0])}</dt><dd>${esc(v[1])}</dd>`).join("")}</dl></details>`:""}
- ${task?`<details class="task"><summary>Al paper</summary><div class="tb">${task}</div></details>`:""}
+ <div class="task fade" aria-live="polite">${task}</div>
  <div class="scroll"><table class="gr">${head}${body}</table></div>
- ${s>=6?`<div class="card"><h3>Observacions</h3><ul class="notes">${u.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></div>`:""}
- ${btn?`<div class="btns"><button class="btn pri" data-act="stage" data-i="${i}">${btn}</button></div>`:""}`}
+ ${s>=3?`<div class="card"><h3>Observacions</h3><ul class="notes">${u.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></div>`:""}
+ ${done?"":`<div class="btns"><button class="btn pri" data-act="stage" data-i="${i}">Accepta</button></div>`}`}
 
 function rFull(){const s=st.fs||0,O=CURT.otr;
  const task=["Tradueix cada frase simple al català.","","Ara ajunta les frases simples de cada oració i tradueix l'oració sencera.","","Torna a muntar el text i escriu-ne la traducció completa.",""][s];

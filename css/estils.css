@@ -1,29 +1,29 @@
 /* VOICE: sobri, clàssic, de llibre escolar ben editat.
    IDEA: solucionari pas a pas: l'alumne treballa al paper; la pàgina revela la solució quan prem «Accepta».
    PICTURE: el text llatí gran, en Garamond; els elements de separació apareixen en vermell; la graella s'omple per fases.
-   COLOUR and TYPE: blanc i tinta; vermell pompeià per a solucions; blau = gramàtica, or = cultura. EB Garamond + Source Sans 3.
+   COLOUR and TYPE: blanc i tinta; vermell pompeià només per a solucions; terracota per a numeració, sanefa i enllaços; blau = gramàtica, or = cultura. EB Garamond + Source Sans 3.
    LAYOUT: una columna; passos a dalt; graella com a taula (fitxes apilades al mòbil). */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#15181b);--ink:light-dark(#1b1d21,#ecebe6);--mut:light-dark(#5d6168,#a3a7ad);
 --line:light-dark(#d9dbde,#30353b);--pan:light-dark(#f4f5f6,#1d2125);
---red:light-dark(#a8261f,#f07d70);--blu:light-dark(#245a85,#8dbbe2);--gold:light-dark(#8a5d0c,#e2b45c)}
+--red:light-dark(#a8261f,#f07d70);--terra:light-dark(#9a5b4f,#d08a7c);--blu:light-dark(#245a85,#8dbbe2);--gold:light-dark(#8a5d0c,#e2b45c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:900px;margin:0 auto;padding:0 max(4vw,16px)}
 header{padding:28px 0 6px}
-.brand{font:600 15px "Source Sans 3";color:var(--red);margin:0}
+.brand{font:600 15px "Source Sans 3";color:var(--terra);margin:0}
 h1{font:600 clamp(30px,6vw,46px)/1.05 "EB Garamond",serif;margin:4px 0 6px;text-wrap:balance}
 .sub{color:var(--mut);margin:0}
 .sub:empty{display:none}
-.meander{display:block;width:100%;height:18px;color:var(--red);margin:16px 0 0}
+.meander{display:block;width:100%;height:18px;color:var(--terra);margin:16px 0 0}
 nav.steps{display:flex;gap:6px;overflow-x:auto;padding:14px 0;scrollbar-width:thin}
 nav.steps button{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--mut);border-radius:999px;padding:8px 13px;font:600 14px "Source Sans 3";min-height:40px;cursor:pointer}
 nav.steps button.cur{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 nav.steps button.seen{color:var(--ink)}nav.steps button.cur{color:var(--bg)}
 .la{font:400 clamp(22px,4.2vw,30px)/1.6 "EB Garamond",serif}
 .la p{margin:0 0 10px}
-.la p.num{display:grid;grid-template-columns:1.4em minmax(0,1fr);gap:6px}.pn{color:var(--red);font:600 20px "Source Sans 3";padding-top:.35em}
+.la p.num{display:grid;grid-template-columns:1.4em minmax(0,1fr);gap:6px}.pn{color:var(--terra);font:600 20px "Source Sans 3";padding-top:.35em}
 .card{background:var(--pan);border-radius:10px;padding:16px 18px;margin:14px 0}
 h2{font:600 28px/1.15 "EB Garamond",serif;margin:18px 0 4px}
 h3{font:600 17px "Source Sans 3";margin:0 0 6px}
@@ -32,7 +32,7 @@ h3{font:600 17px "Source Sans 3";margin:0 0 6px}
 details.task{padding:0;border-left:4px solid var(--ink);margin:10px 0}
 details.task summary{cursor:pointer;font:600 15px "Source Sans 3";color:var(--mut);padding:8px 14px;min-height:40px;list-style:none;display:flex;align-items:center;gap:8px}
 details.task summary::-webkit-details-marker{display:none}
-details.task summary::before{content:"+";font-weight:600;color:var(--red);width:1em}
+details.task summary::before{content:"+";font-weight:600;color:var(--mut);width:1em}
 details.task[open] summary::before{content:"–"}
 details.task .tb{padding:0 14px 10px 36px}
 .task b{display:block;font-size:13px;color:var(--mut);font-weight:600}
@@ -45,7 +45,7 @@ dl.voc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin
 dl.voc dt{font:italic 18px "EB Garamond",serif}dl.voc dd{margin:0;color:var(--mut)}
 .btns{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
 .btn{font:600 16px "Source Sans 3";min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
-.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .btn.big{font-size:20px;min-height:56px;padding:0 40px}
 .lead{font-size:19px;line-height:1.55}
 :focus-visible{outline:3px solid var(--blu);outline-offset:2px}
@@ -53,18 +53,18 @@ dl.voc dt{font:italic 18px "EB Garamond",serif}dl.voc dd{margin:0;color:var(--mu
 .vb{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .notes{margin:8px 0 0;padding-left:20px}.notes li{margin:4px 0}
 .unit{width:100%;grid-template-columns:2.4em minmax(0,1fr)!important;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;font:inherit;cursor:pointer;display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
-.unit:hover .t{color:var(--red)}.unit .go{color:var(--red);font-weight:600;white-space:nowrap}
-.unit .n{font:600 22px "EB Garamond",serif;color:var(--red)}
+.unit:hover .t{color:var(--terra)}.unit .go{color:var(--terra);font-weight:600;white-space:nowrap}
+.unit .n{font:600 22px "EB Garamond",serif;color:var(--terra)}
 .unit .t{font:21px/1.4 "EB Garamond",serif}
 .unit .k.r{color:var(--red);font-size:16px}
 .unit .k{grid-column:2;font-size:14px;color:var(--mut)}
 .seg{color:inherit;text-decoration:none;cursor:pointer;border-radius:4px}
-sup.hn{color:var(--red);font:600 15px "Source Sans 3";margin-right:2px}
-.seg sup{color:var(--red);font:600 15px "Source Sans 3";margin-right:2px}
+sup.hn{color:var(--terra);font:600 15px "Source Sans 3";margin-right:2px}
+.seg sup{color:var(--terra);font:600 15px "Source Sans 3";margin-right:2px}
 .seg.sub{color:var(--blu)}.seg.part{color:var(--gold)}.seg:hover{background:var(--pan)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:8px 0 6px}
 .tcard{display:grid;gap:4px;align-content:start;padding:12px 14px;border:1px solid var(--line);border-radius:10px;color:inherit;text-decoration:none;background:var(--bg)}
-.tcard:hover{border-color:var(--red)}.tcard .tt{font:600 19px/1.2 "EB Garamond",serif}.tcard .ts{color:var(--mut);font-size:14px}.tcard .tg{color:var(--red);font-weight:600;font-size:15px}
+.tcard:hover{border-color:var(--terra)}.tcard .tt{font:600 19px/1.2 "EB Garamond",serif}.tcard .ts{color:var(--mut);font-size:14px}.tcard .tg{color:var(--terra);font-weight:600;font-size:15px}
 .method li{margin:8px 0}
 .exn{color:var(--mut);font-size:14.5px;margin:4px 0 0}
 .tag{display:inline-block;font:600 13px "Source Sans 3";border:1px solid currentColor;border-radius:999px;padding:1px 9px;margin-right:6px}
@@ -93,7 +93,7 @@ footer{color:var(--mut);font-size:14px;padding:30px 0 40px;border-top:1px solid 
  .trs div{grid-template-columns:minmax(0,1fr);gap:2px}}
 @media(prefers-reduced-motion:no-preference){.fade{animation:in .3s ease-out}@keyframes in{from{opacity:0}}}
 .lang{margin-top:10px}.lh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.more{color:var(--red);font-weight:600;font-size:15px;text-decoration:none}.more:hover{text-decoration:underline}
+.more{color:var(--terra);font-weight:600;font-size:15px;text-decoration:none}.more:hover{text-decoration:underline}
 .ixbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
 .ixbar input{flex:1 1 260px;font:16px "Source Sans 3";min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
@@ -102,7 +102,7 @@ footer{color:var(--mut);font-size:14px;padding:30px 0 40px;border-top:1px solid 
 table.ix{border-collapse:collapse;width:100%;font-size:15.5px}
 table.ix th,table.ix td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
 table.ix th{color:var(--mut);font-weight:600;font-size:14px}
-table.ix td a{color:inherit;font:600 18px "EB Garamond",serif;text-decoration:none}table.ix td a:hover{color:var(--red)}
+table.ix td a{color:inherit;font:600 18px "EB Garamond",serif;text-decoration:none}table.ix td a:hover{color:var(--terra)}
 @media(max-width:600px){table.ix thead{display:none}table.ix tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}table.ix td{border:0;padding:2px 0}}
 nav.steps .grp{display:none}
 nav.steps button small{display:none}
