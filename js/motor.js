@@ -100,7 +100,7 @@ function genMenu(cur){CURT=null;nav.hidden=false;document.getElementById("layout
  const it=(h,t,sub)=>`<a href="#${h}"${h==""?' data-home="1"':""} class="${h==cur?"cur seen":"seen"}${sub?" sub":""}"${h==cur?' aria-current="page"':""}>${esc(t)}</a>`;
  nav.innerHTML=it("","Inici")+it("textos","Textos")+it("metode","El mètode")+
   LANGS.map(l=>`<span class="grp">${LLENG[l]}</span>`+LLICONS.filter(x=>x.llengua==l).sort((a,b)=>a.ordre-b.ordre).map(x=>it(x.id,x.titol,1)).join("")).join("")+
-  it("sobre","Sobre el projecte");
+  it("sobre",(LLICONS.find(x=>x.id=="sobre")||{titol:"Qui som i per què"}).titol);
  if(window.innerWidth<900){try{nav.querySelector(".cur").scrollIntoView({block:"nearest",inline:"center"})}catch(e){}}}
 function home(){genMenu("");
  setHead("Llatí i grec","Traduint textos clàssics","Traduir textos de llatí i grec de la PAU, pas a pas.");
@@ -109,10 +109,8 @@ function home(){genMenu("");
  panel.innerHTML=`${LANGS.map(group).join("")}`}
 function metode(){genMenu("metode");const L=LLICONS.find(x=>x.id=="metode");setHead(HOMEA,L?L.titol:"El mètode","");
  panel.innerHTML=L?`<div class="llico">${L.html}</div>`:`<p>Properament.</p>`}
-function sobre(){genMenu("sobre");setHead(HOMEA,"Sobre el projecte","");
- panel.innerHTML=`<p class="lead">Una web per traduir pas a pas textos de llatí i grec de la PAU: separadors, frases simples, frases independents, graella d'anàlisi i traducció.</p>
- <p>L'alumne treballa al paper i la pàgina mostra la solució de cada pas quan la demana. Feta per Ilan.</p>
- <h2>Fonts dels textos</h2><ul class="notes">${TEXTS.map(t=>`<li><a href="#${t.id}" class="tl">${esc(t.title)}</a>: ${esc(t.source)}</li>`).join("")}</ul>`}
+function sobre(){genMenu("sobre");const L=LLICONS.find(x=>x.id=="sobre");setHead(HOMEA,L?L.titol:"Qui som i per què","");
+ panel.innerHTML=L?`<div class="llico">${L.html}</div>`:`<p>Properament.</p>`}
 function llico(L){genMenu(L.id);setHead(HOMEA,L.titol,LLENG[L.llengua]);panel.innerHTML=`<div class="llico">${L.html}</div>`}
 let IX={lang:"",q:""};
 function index(l){genMenu("textos");IX.lang=l||"";

@@ -17,6 +17,8 @@ fitxes/cultura.js     fitxes de cultura (claus c-…)
 textos/*.js           un fitxer per text
 llicons/llati/*.js    lliçons d'introducció al llatí
 llicons/grec/*.js     lliçons d'introducció al grec
+llicons/metode.js     pàgina «El mètode»
+llicons/sobre.js      pàgina «Qui som i per què»
 PENDENT.md            feina pendent
 ```
 
@@ -38,9 +40,9 @@ Les pàgines generals tenen un menú lateral (al mòbil, una barra a dalt). Els 
 |---|---|
 | `#` | Inici (portada) |
 | `#textos`, `#textos-llati`, `#textos-grec` | Índex de textos |
-| `#metode` | El mètode |
+| `#metode` | El mètode (contingut a `llicons/metode.js`) |
 | `#llati-…`, `#grec-…` | Lliçons d'introducció (vegeu a sota) |
-| `#sobre` | Sobre el projecte |
+| `#sobre` | Qui som i per què (contingut a `llicons/sobre.js`) |
 | `#<id del text>` | Un text |
 
 ## Afegir o omplir una lliçó
