@@ -107,8 +107,8 @@ function home(){genMenu("");
  const group=l=>{const L=TEXTS.filter(t=>t.lang==l);if(!L.length)return"";const R=L.slice(-4).reverse();
   return `<section class="lang"><div class="lh"><h2>${l}</h2><a class="more" href="#textos-${slug(l)}">Tots els textos de ${l.toLowerCase()} (${L.length})</a></div><div class="cards">${R.map(t=>`<a class="tcard" href="#${t.id}"><span class="tt">${esc(t.title)}</span><span class="ts">${meta(t)}</span>${ambP(t)}</a>`).join("")}</div></section>`};
  panel.innerHTML=`${LANGS.map(group).join("")}`}
-function metode(){genMenu("metode");setHead(HOMEA,"El mètode","Com treballem cada text, pas a pas.");
- panel.innerHTML=`<ol class="notes method"><li><b>Oracions.</b> Separa el text per punts: una oració per línia.</li><li><b>Separadors.</b> Busca els verbs conjugats i les paraules que separen frases.</li><li><b>Frases simples.</b> Marca-les al text i numera-les.</li><li><b>Llista de frases.</b> Escriu-les una per línia.</li><li><b>Frases independents.</b> Converteix les subordinades i els participis en oracions simples.</li><li><b>Graella.</b> Per a cada frase: casos possibles, cas que és aquí, funció, significat i traducció en tres passos.</li><li><b>Traducció.</b> Torna a lligar-ho tot en un català natural.</li></ol>`}
+function metode(){genMenu("metode");const L=LLICONS.find(x=>x.id=="metode");setHead(HOMEA,L?L.titol:"El mètode","");
+ panel.innerHTML=L?`<div class="llico">${L.html}</div>`:`<p>Properament.</p>`}
 function sobre(){genMenu("sobre");setHead(HOMEA,"Sobre el projecte","");
  panel.innerHTML=`<p class="lead">Una web per traduir pas a pas textos de llatí i grec de la PAU: separadors, frases simples, frases independents, graella d'anàlisi i traducció.</p>
  <p>L'alumne treballa al paper i la pàgina mostra la solució de cada pas quan la demana. Feta per Ilan.</p>
