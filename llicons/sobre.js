@@ -20,7 +20,9 @@ registraLlico({
 <p>Llegir els clàssics és entrar en contacte directe amb les persones que van pensar per primera vegada moltes de les idees que encara són nostres.</p>
 
 <h3>Qui hi ha al darrere</h3>
-<p>La web l'ha creada <b>Ilan Sánchez Fernández</b>, professor de llatí i de grec de batxillerat a Catalunya, a partir del mètode que fa servir a classe.</p>
+<p>La web l'ha creada <b>Ilan Sánchez Fernández</b>, professor de geografia i història i d'història de l'art a Catalunya.</p>
+<p>En diverses substitucions breus de llatí i de grec a batxillerat, s'ha trobat amb grups que no coneixia, amb nivells molt diferents i poc temps per avançar. Aquest mètode és el resultat de buscar una manera de treballar els textos que funcionés amb tots els alumnes des del primer dia, fos quin fos el seu punt de partida.</p>
+<p>La seva formació d'historiador explica la importància que la web dona a la cultura: els textos clàssics s'entenen millor quan se'n coneix el món.</p>
 <p>La graella d'anàlisi (casos possibles, cas que és aquí, funció, significat i traducció) s'inspira en la que proposen alguns manuals escolars de llatí. Desmuntar el text en frases és un procediment clàssic de l'ensenyament de les llengües antigues; aquesta web l'organitza pas a pas i hi afegeix les frases independents, les fitxes de gramàtica i de cultura, i els textos de la PAU.</p>
 
 <h3>Fonts i ús</h3>
