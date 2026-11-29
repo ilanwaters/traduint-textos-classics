@@ -126,3 +126,11 @@ nav.steps button small{display:none}
 .ambp{display:inline-block;justify-self:start;font:600 12px "Source Sans 3";color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-top:2px}
 table.ix .ambp{margin-left:8px;vertical-align:middle}
 .preg a[data-go]{color:var(--terra);font-weight:600}
+.porig{margin-top:6px;font-size:13.5px;color:var(--mut)}
+.porig summary{list-style:none;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.porig summary::-webkit-details-marker{display:none}
+.porig summary{pointer-events:none}.porig .vo{pointer-events:auto}
+p.porig{margin-bottom:0}
+.porig .vo{color:var(--terra);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.porig[open] .vo::after{content:" (amaga)";font-weight:400}
+.porig .po{margin-top:6px;padding:8px 12px;border-left:3px solid var(--line);font-size:15px;color:var(--ink)}

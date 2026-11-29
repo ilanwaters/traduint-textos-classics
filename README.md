@@ -58,19 +58,23 @@ textos/*.js           un fitxer per text
 
 | Camp | Què és |
 |---|---|
-| `num` | número de la pregunta a l'examen, com a text: `"2"` |
+| `num` | número de la pregunta a l'examen, com a text: `"2"` o `"A.2"` |
 | `tipus` | tipus de pregunta: `"Morfologia"`, `"Sintaxi"`, `"Lèxic"`… |
 | `punts` | puntuació: `1`, `0.5`… |
 | `enunciat` | enunciat (admet `<i>` i `<b>`) |
 | `solucio` | solució (admet `<i>`, `<b>` i llistes `<ul><li>`) |
 | `frase` | (opcional) etiqueta de la frase simple relacionada, com `"2b"`: sota la solució surt un enllaç a la seva graella |
+| `adaptat` | (opcional) nota curta sobre l'enunciat, per exemple si s'ha traduït o adaptat: surt sota l'enunciat, en gris i petit |
+| `original` | (opcional) enunciat original de l'examen (per exemple, en castellà; admet `<i>` i `<b>`): surt un enllaç «Veure l'original» que el desplega |
 
 ```js
 preguntes: [
   {num: "2", tipus: "Morfologia", punts: 1,
    enunciat: "Analitza morfològicament <i>tempestates</i>.",
    solucio: "<i>tempestates</i>: nom, nom. pl. f. de <i>tempestas, -atis</i>.",
-   frase: "1a"}
+   frase: "1a",
+   adaptat: "Enunciat traduït de l'original en castellà.",
+   original: "Analice morfológicamente <i>tempestates</i>."}
 ]
 ```
 
@@ -80,3 +84,4 @@ preguntes: [
 - El mal temps a Britània: PAU 2021 (extraordinària), Comunitat Valenciana, Llatí II. Cèsar, *De bello Gallico* 4.34.
 - Les virtuts de l'emperador Tit: PAU 2021 (extraordinària), Comunitat Valenciana, Llatí II. Eutropi, *Breviari* 7.21.
 - Retrat del general Clearc: EvAU 2023-2024, Universidades Públicas de la Comunidad de Madrid, Griego II. Xenofont, *Anàbasi* 2.6.7-8.
+- Els filòsofs i els rics: EvAU 2022-2023, Universidades Públicas de la Comunidad de Madrid, Griego II, text A. Adaptat de Diògenes Laerci, *Vides dels filòsofs* 2.69.3.

@@ -86,7 +86,7 @@ ${btn?`<div class="btns"><button class="btn pri" data-act="fs">${btn}</button></
 
 function rPreg(){const P=CURT.preguntes,sh=st.preg||(st.preg=new Set());
  return `<h2>Preguntes de l'examen</h2>${P.map((q,k)=>{const fi=q.frase?LAB.indexOf(q.frase):-1;
-  return `<div class="card preg"><p class="pq">${esc(q.num)}. ${esc(q.tipus)} · ${esc(String(q.punts).replace(".",","))} ${q.punts==1?"punt":"punts"}</p><div class="pe">${q.enunciat}</div>
+  return `<div class="card preg"><p class="pq">${esc(q.num)}. ${esc(q.tipus)} · ${esc(String(q.punts).replace(".",","))} ${q.punts==1?"punt":"punts"}</p><div class="pe">${q.enunciat}</div>${q.original?`<details class="porig" data-po="${k}"${st.po&&st.po.has(k)?" open":""}><summary>${q.adaptat?`<span>${esc(q.adaptat)}</span>`:""}<span class="vo">Veure l'original</span></summary><div class="po">${q.original}</div></details>`:q.adaptat?`<p class="porig">${esc(q.adaptat)}</p>`:""}
   ${sh.has(k)?`<div class="psol r fade">${q.solucio}</div>${fi>=0?`<p class="hint" style="margin:8px 0 0"><a href="#" data-go="${fi+7}">Mira la graella de la frase ${esc(q.frase)}</a></p>`:""}`:`<div class="btns" style="margin-bottom:0"><button class="btn pri" data-act="preg" data-i="${k}">Mostra la solució</button></div>`}</div>`}).join("")}`}
 
 const nav=document.getElementById("steps"),panel=document.getElementById("panel");
@@ -135,6 +135,7 @@ document.addEventListener("click",e=>{
  else if(a=="stage"){const i=b.dataset.i;st.stage[i]=(st.stage[i]||0)+1}
  const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(e){}
 });
+panel.addEventListener("toggle",e=>{const d=e.target;if(!d.dataset||d.dataset.po===undefined)return;const S=st.po||(st.po=new Set());d.open?S.add(+d.dataset.po):S.delete(+d.dataset.po)},true);
 const modal=document.getElementById("modal"),mbox=document.getElementById("mbox");
 function openF(id){const f=FITXES[id];if(!f)return;mbox.className="box "+f.k;mbox.innerHTML=`<div class="kind">${f.k=="g"?"Gramàtica":"Cultura"}</div><h2>${esc(f.t)}</h2>${f.h}<div class="btns"><button class="btn" data-close="1">Tanca</button></div>`;modal.classList.add("open");mbox.querySelector("[data-close]").focus()}
 modal.addEventListener("click",e=>{if(e.target==modal||e.target.closest("[data-close]")){e.stopPropagation();modal.classList.remove("open")}});
