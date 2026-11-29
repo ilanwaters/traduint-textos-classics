@@ -3,6 +3,8 @@
    Format: vegeu README.md */
 registraText({
   id: "tit",
+  autor: "Eutropi",
+  prova: "PAU 2021 · Comunitat Valenciana",
   lang: "Llatí",
   title: "Les virtuts de l'emperador Tit",
   source: "PAU 2021 (convocatòria extraordinària), Comunitat Valenciana, Llatí II, opció 2. Eutropi, Breviari 7.21",

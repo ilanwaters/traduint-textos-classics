@@ -3,6 +3,8 @@
    Format: vegeu README.md */
 registraText({
   id: "cesar",
+  autor: "Juli Cèsar",
+  prova: "PAU 2021 · Comunitat Valenciana",
   lang: "Llatí",
   title: "El mal temps a Britània",
   source: "PAU 2021 (convocatòria extraordinària), Comunitat Valenciana, Llatí II, opció 1. Juli Cèsar, De bello Gallico 4.34",

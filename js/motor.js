@@ -9,7 +9,7 @@ function load(T){CURT=T;const O=T.order||T.units.map((u,i)=>i);
  UNITS=O.map(k=>T.units[k]);UVOC=O.map(k=>T.uvoc[k]);INDEP=O.map(k=>T.indep[k]);
  UMAP=T.umap.map(p=>p.map(v=>O.indexOf(v-1)+1));
  st={step:0,seen:new Set([0]),sep:false,units:false,stage:{}};
- STEPS=[["Text",rText],["1. Separadors",rSep],["2. Frases simples",rUnits],["3. Llista de frases",rList],["4. Frases independents",rIndep],...UNITS.map((u,i)=>[`Frase ${LAB[i]}`,()=>rUnit(i)]),["Traducció",rFull]];}
+ STEPS=[["Text",rText],["1. Separadors",rSep],["2. Frases simples",rUnits],["3. Llista de frases",rList],["4. Frases independents",rIndep],...UNITS.map((u,i)=>[`Frase ${LAB[i]}`,()=>rUnit(i)]),["6. Traducció",rFull]];}
 
 function textHTML(mode){return TEXT.map((p,pi)=>`<p class="num"><span class="pn">${pi+1}</span><span>${p.map(([w,m])=>{let s=esc(w);
  if(mode=="links"&&LINKS[w])s=fl(LINKS[w],s);
@@ -79,26 +79,41 @@ ${task?`<details class="task"><summary>Al paper</summary><div class="tb">${task}
 ${btn?`<div class="btns"><button class="btn pri" data-act="fs">${btn}</button></div>`:""}`}
 
 const nav=document.getElementById("steps"),panel=document.getElementById("panel");
-function home(){CURT=null;nav.hidden=true;nav.innerHTML="";
- document.getElementById("brand").textContent="Llatí i grec";document.getElementById("h1").textContent="Traduint textos clàssics";
- document.getElementById("sub").textContent="Traduir textos de llatí i grec de la PAU, pas a pas.";
- const group=l=>{const L=TEXTS.filter(t=>t.lang==l);return L.length?`<h2>${l}</h2><div class="cards">${L.map(t=>`<a class="tcard" href="#${t.id}"><span class="tt">${esc(t.title)}</span><span class="ts">${esc(t.source)}</span></a>`).join("")}</div>`:""};
- panel.innerHTML=`${group("Llatí")}${group("Grec")}
+const LANGS=["Llatí","Grec"],slug=l=>l=="Llatí"?"llati":"grec";
+function setHead(brand,h1,sub){document.getElementById("brand").innerHTML=brand;document.getElementById("h1").textContent=h1;document.getElementById("sub").textContent=sub}
+const meta=t=>[t.autor,t.prova].filter(Boolean).map(esc).join(" · ");
+function home(){CURT=null;nav.hidden=true;nav.innerHTML="";document.getElementById("layout").classList.remove("side");
+ setHead("Llatí i grec","Traduint textos clàssics","Traduir textos de llatí i grec de la PAU, pas a pas.");
+ const group=l=>{const L=TEXTS.filter(t=>t.lang==l);if(!L.length)return"";const R=L.slice(-4).reverse();
+  return `<section class="lang"><div class="lh"><h2>${l}</h2><a class="more" href="#textos-${slug(l)}">Tots els textos de ${l.toLowerCase()} (${L.length}) →</a></div><div class="cards">${R.map(t=>`<a class="tcard" href="#${t.id}"><span class="tt">${esc(t.title)}</span><span class="ts">${meta(t)}</span></a>`).join("")}</div></section>`};
+ panel.innerHTML=`${LANGS.map(group).join("")}
  <h2>El mètode</h2><ol class="notes method"><li><b>Separadors.</b> Busca els verbs conjugats i les paraules que separen frases.</li><li><b>Frases simples.</b> Marca-les al text i numera-les.</li><li><b>Llista de frases.</b> Escriu-les una per línia.</li><li><b>Frases independents.</b> Converteix les subordinades i els participis en oracions simples.</li><li><b>Graella.</b> Per a cada frase: casos possibles, cas que és aquí, funció, significat i traducció en tres passos.</li><li><b>Traducció.</b> Torna a lligar-ho tot en un català natural.</li></ol>`}
+let IX={lang:"",q:""};
+function index(l){CURT=null;nav.hidden=true;nav.innerHTML="";document.getElementById("layout").classList.remove("side");IX.lang=l||"";
+ setHead(`<a href="#" data-home="1" style="color:inherit">← Portada</a>`,"Índex de textos",`${TEXTS.length} textos de llatí i grec`);
+ panel.innerHTML=`<div class="ixbar"><input type="search" id="ixq" placeholder="Cerca per títol, autor o prova…" value="${esc(IX.q)}" aria-label="Cerca"><div class="seg">${[["","Tots"],...LANGS.map(x=>[x,x])].map(([v,t])=>`<button data-ix="${v}" class="${IX.lang==v?"on":""}">${t}</button>`).join("")}</div></div><div id="ixl"></div>`;
+ drawIx();document.getElementById("ixq").addEventListener("input",e=>{IX.q=e.target.value;drawIx()})}
+function drawIx(){const q=IX.q.trim().toLowerCase();
+ const L=TEXTS.filter(t=>(!IX.lang||t.lang==IX.lang)&&(!q||[t.title,t.autor,t.prova,t.source].join(" ").toLowerCase().includes(q)));
+ document.getElementById("ixl").innerHTML=L.length?`<table class="ix stack"><thead><tr><th>Text</th><th>Autor</th><th>Prova</th><th>Llengua</th></tr></thead><tbody>${L.map(t=>`<tr><td><a href="#${t.id}">${esc(t.title)}</a></td><td>${esc(t.autor||"")}</td><td>${esc(t.prova||"")}</td><td>${t.lang}</td></tr>`).join("")}</tbody></table>`:`<p class="hint">Cap text no coincideix amb la cerca.</p>`}
 function route(){const id=(location.hash||"").slice(1),T=TEXTS.find(t=>t.id==id);
+ if(id=="textos"||id.startsWith("textos-")){const l=LANGS.find(x=>"textos-"+slug(x)==id);index(l);return}
  if(!T){home();return}
  if(CURT!==T){load(T);document.getElementById("h1").textContent=T.title;document.getElementById("sub").textContent=T.lang;
   document.getElementById("brand").innerHTML=`<a href="#" data-home="1" style="color:inherit">← Tots els textos</a>`;nav.hidden=false}
  render()}
 window.addEventListener("hashchange",route);
 function render(){
- nav.innerHTML=STEPS.map((s,i)=>`<button class="${i==st.step?"cur":""} ${st.seen.has(i)?"seen":""}" data-go="${i}">${s[0]}</button>`).join("");
+ document.getElementById("layout").classList.add("side");
+ let g=false;nav.innerHTML=STEPS.map((s,i)=>{const fr=s[0].startsWith("Frase ");let pre="";if(fr&&!g){g=true;pre=`<span class="grp">5. Graelles</span>`}
+  return pre+`<button class="${i==st.step?"cur":""} ${st.seen.has(i)?"seen":""} ${fr?"sub":""}" data-go="${i}">${fr?`<span class="fw">Frase </span>`+s[0].replace("Frase ",""):s[0]}${fr?`<small>${esc(UNITS[i-5].type[1])}</small>`:""}</button>`}).join("");
  const last=st.step==STEPS.length-1;
  panel.innerHTML=STEPS[st.step][1]()+`<div class="btns" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:14px;margin-top:22px">${st.step?`<button class="btn" data-go="${st.step-1}">← Enrere</button>`:"<span></span>"}${last?"":`<button class="btn" data-go="${st.step+1}">Següent →</button>`}</div>`;
- try{nav.querySelector(".cur").scrollIntoView({block:"nearest",inline:"center"})}catch(e){}
+ if(window.innerWidth<900){try{nav.querySelector(".cur").scrollIntoView({block:"nearest",inline:"center"})}catch(e){}}
 }
-function go(i){st.step=i;st.seen.add(i);render();try{window.scrollTo({top:nav.offsetTop-8,behavior:"smooth"})}catch(e){}}
+function go(i){st.step=i;st.seen.add(i);render();try{window.scrollTo({top:document.getElementById("layout").offsetTop-8,behavior:"smooth"})}catch(e){}}
 document.addEventListener("click",e=>{
+ const ix=e.target.closest("[data-ix]");if(ix){IX.lang=ix.dataset.ix;panel.querySelectorAll("[data-ix]").forEach(b=>b.classList.toggle("on",b==ix));drawIx();return}
  const hm=e.target.closest("[data-home]");if(hm){e.preventDefault();try{history.replaceState(null,"",location.pathname+location.search)}catch(_){}home();return}
  const g=e.target.closest("[data-go]");if(g){e.preventDefault();go(+g.dataset.go);return}
  const f=e.target.closest("[data-f]");if(f){openF(f.dataset.f);return}

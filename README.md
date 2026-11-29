@@ -25,13 +25,14 @@ textos/*.js           un fitxer per text
 2. Canvia'n el contingut (vegeu el format a sota). L'`id` ha de ser únic: és l'adreça del text (`.../#catul`).
 3. Afegeix-ne la línia a `index.html`, al bloc de textos:
    `<script src="textos/catul.js"></script>`
-   L'ordre de les línies és l'ordre de la portada.
+   La portada mostra els 4 últims textos de cada llengua; l'índex (`#textos`) els mostra tots.
 
 ## Format d'un text
 
 | Camp | Què és |
 |---|---|
 | `id`, `lang`, `title` | identificador, llengua (`Llatí` o `Grec`) i títol |
+| `autor`, `prova` | línia curta de la portada i de l'índex: «Eutropi · PAU 2021 · Comunitat Valenciana» |
 | `source`, `sourceLink` | font i, si n'hi ha, fitxa de cultura que s'obre en clicar-la |
 | `context` | paràgraf de context de la primera pantalla |
 | `notes` | (opcional) notes de l'examen |
