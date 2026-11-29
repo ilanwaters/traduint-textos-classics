@@ -1,0 +1,58 @@
+# Traduint textos clàssics
+
+Web per traduir pas a pas textos de llatí i grec de la PAU: separadors, frases simples, frases independents, graella d'anàlisi i traducció.
+
+Autor: Ilan.
+Web: https://ilanwaters.github.io/traduint-textos-classics/
+
+## Estructura
+
+```
+index.html            pàgina base: capçalera, menú i la llista de scripts
+css/estils.css        estils
+js/registre.js        crea TEXTS i FITXES (es carrega primer)
+js/motor.js           dibuixa les pantalles; no cal tocar-lo per afegir textos
+fitxes/gramatica.js   fitxes de gramàtica (claus g-…)
+fitxes/cultura.js     fitxes de cultura (claus c-…)
+textos/*.js           un fitxer per text
+```
+
+És una web estàtica: no necessita servidor ni base de dades. Per provar-la, obre `index.html` al navegador (o fes servir l'extensió Live Server de VS Code).
+
+## Afegir un text
+
+1. Copia un fitxer de `textos/` (per exemple `tit.js`) amb un nom nou, com `textos/catul.js`.
+2. Canvia'n el contingut (vegeu el format a sota). L'`id` ha de ser únic: és l'adreça del text (`.../#catul`).
+3. Afegeix-ne la línia a `index.html`, al bloc de textos:
+   `<script src="textos/catul.js"></script>`
+   L'ordre de les línies és l'ordre de la portada.
+
+## Format d'un text
+
+| Camp | Què és |
+|---|---|
+| `id`, `lang`, `title` | identificador, llengua (`Llatí` o `Grec`) i títol |
+| `source`, `sourceLink` | font i, si n'hi ha, fitxa de cultura que s'obre en clicar-la |
+| `context` | paràgraf de context de la primera pantalla |
+| `notes` | (opcional) notes de l'examen |
+| `text` | una llista per oració; cada paraula és `["forma"]` o `["forma","marca"]`. Marca `"v"`: verb conjugat; `"s"`: element de separació |
+| `sepnotes` | notes de la pantalla «Separadors» (admet `<b>` i `<i>`) |
+| `vocab` | `["enunciat","significat"]` |
+| `units` | les frases simples, en l'ordre en què apareixen al text |
+| `units[].type` | `["princ","Principal"]`, `["sub","Subordinada de relatiu"]`, `["part","Ablatiu absolut"]`… |
+| `units[].rows` | graella: `[paraula, casos possibles, cas que és aquí, funció, significat, fitxa?]`. Una funció buida (`""`) s'uneix a la cel·la anterior; si la funció acaba amb ` →`, la fletxa no es mostra |
+| `units[].notes`, `units[].tr` | observacions i traducció `[literal, ajustada, natural]` |
+| `umap` | per a cada paraula de `text`, el número (1, 2…) de la frase simple a què pertany |
+| `uvoc` | per a cada frase simple, les paraules del vocabulari (la primera paraula de l'enunciat) |
+| `order` | (opcional) ordre d'anàlisi de les frases simples, si no és l'ordre del text |
+| `lab` | etiquetes de les frases simples, en l'ordre d'anàlisi: `1a`, `1b`, `2a`… |
+| `indep`, `indepTask` | versió independent de cada frase `[frase, regla]` i instrucció de la pantalla |
+| `otr`, `fulltr` | traducció de cada oració i del text sencer |
+| `links` | (opcional) paraules del text enllaçades a fitxes |
+
+## Fonts dels textos
+
+- Dèdal i Ícar: adaptat d'Higí, *Fàbules* 40.
+- El mal temps a Britània: PAU 2021 (extraordinària), Comunitat Valenciana, Llatí II. Cèsar, *De bello Gallico* 4.34.
+- Les virtuts de l'emperador Tit: PAU 2021 (extraordinària), Comunitat Valenciana, Llatí II. Eutropi, *Breviari* 7.21.
+- Retrat del general Clearc: EvAU 2023-2024, Universidades Públicas de la Comunidad de Madrid, Griego II. Xenofont, *Anàbasi* 2.6.7-8.
