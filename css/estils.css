@@ -138,3 +138,25 @@ nav.steps a{text-decoration:none;display:inline-flex;align-items:center}
 .layout.side nav.steps a{display:flex}
 a.tl{color:inherit;text-decoration-color:var(--terra);text-underline-offset:3px}
 .llico h3{margin:24px 0 6px}.llico table.t{margin:8px 0 12px}
+/* Menú general (portada, índex, mètode, lliçons) */
+nav.steps.gen{display:block;overflow:visible;padding:12px 0}
+nav.steps.gen .menubtn{border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:8px;padding:0 16px;min-height:44px;font:600 15px "Source Sans 3";display:inline-flex;align-items:center;gap:8px}
+nav.steps.gen .menubtn::before{content:"≡";font-size:18px}
+nav.steps.gen.open .menubtn{background:var(--ink);color:var(--bg)}
+nav.steps.gen .genlist{display:none}
+nav.steps.gen.open .genlist{display:block;margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:6px;background:var(--bg)}
+nav.steps.gen .genlist a{display:flex;align-items:center;text-align:left;border:0;border-radius:8px;background:none;padding:7px 12px;min-height:40px;color:var(--ink);font:600 14px "Source Sans 3";flex:none}
+nav.steps.gen .genlist a:hover{background:var(--pan)}
+nav.steps.gen .genlist a.cur{background:var(--ink);color:var(--bg)}
+nav.steps.gen details summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;border-radius:8px;padding:7px 12px;min-height:40px;font:600 14px "Source Sans 3";color:var(--ink)}
+nav.steps.gen details summary::-webkit-details-marker{display:none}
+nav.steps.gen details summary::before{content:"+";width:.9em;color:var(--mut);font-weight:600}
+nav.steps.gen details[open]>summary::before{content:"–"}
+nav.steps.gen details summary:hover{background:var(--pan)}
+nav.steps.gen details.mn summary{padding-left:24px;font-weight:600;font-size:13.5px;color:var(--mut)}
+nav.steps.gen details.mn a{padding-left:42px;font-weight:400}
+@media(min-width:900px){
+ nav.steps.gen .menubtn{display:none}
+ nav.steps.gen .genlist{display:block!important;margin:0;border:0;padding:0}
+ nav.steps.gen .genlist a,nav.steps.gen details summary{min-height:36px}
+}

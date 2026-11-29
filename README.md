@@ -34,7 +34,7 @@ PENDENT.md            feina pendent
 
 ## Pàgines i menú
 
-Les pàgines generals tenen un menú lateral (al mòbil, una barra a dalt). Els textos tenen el seu propi menú de passos.
+Les pàgines generals tenen un menú lateral. Al mòbil, el menú s'obre amb el botó «Menú». «Introducció al llatí» i «Introducció al grec» són plegables, i dins de cadascuna també ho són els tres nivells. Per defecte surten plegades; si ets dins d'una lliçó, la seva llengua i el seu nivell surten desplegats. Els textos tenen el seu propi menú de passos.
 
 | Adreça | Pàgina |
 |---|---|
@@ -51,15 +51,24 @@ Cada lliçó és un fitxer a `llicons/llati/` o `llicons/grec/`:
 
 ```js
 registraLlico({
-  id: "llati-declinacions",       // adreça: .../#llati-declinacions
+  id: "llati-relatiu",            // adreça: .../#llati-relatiu
   llengua: "Llatí",               // "Llatí" o "Grec": grup del menú
-  titol: "Les cinc declinacions",
-  ordre: 2,                       // posició dins del grup
+  nivell: 3,                      // 1, 2 o 3
+  titol: "El relatiu",
+  ordre: 1,                       // posició dins del nivell
   html: `<p>…</p>`                // contingut (HTML)
 });
 ```
 
-Per afegir-ne una de nova, crea el fitxer i afegeix-ne la línia a `index.html`, al bloc de lliçons. El menú es fa sol a partir de `llengua` i `ordre`. Ara mateix totes les lliçons diuen «Properament».
+Els nivells són els mateixos per a les dues llengües (els noms són a `NIVELLS`, a `js/motor.js`):
+
+1. Els senyals bàsics
+2. Temps i veus
+3. Les construccions de la PAU
+
+Per afegir una lliçó nova, crea el fitxer i afegeix-ne la línia a `index.html`, al bloc de lliçons. El menú es fa sol a partir de `llengua`, `nivell` i `ordre`. Ara mateix totes les lliçons diuen «Properament».
+
+`llicons/metode.js` i `llicons/sobre.js` fan servir el mateix format amb `llengua: "general"`: no surten als grups del menú, sinó a les seves entrades fixes.
 
 ## Format d'un text
 

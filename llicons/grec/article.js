@@ -1,9 +1,10 @@
-/* Lliçó: L'article (Grec)
+/* Lliçó: L'article et diu el cas (Grec, nivell 1)
    Format: vegeu README.md */
 registraLlico({
   id: "grec-article",
   llengua: "Grec",
-  titol: "L'article",
+  nivell: 1,
+  titol: "L'article et diu el cas",
   ordre: 2,
   html: `<p>Properament.</p>`
 });

@@ -1,9 +1,10 @@
-/* Lliçó: Casos i funcions (Llatí)
+/* Lliçó: El relatiu (Llatí, nivell 3)
    Format: vegeu README.md */
 registraLlico({
-  id: "llati-casos",
+  id: "llati-relatiu",
   llengua: "Llatí",
-  titol: "Casos i funcions",
+  nivell: 3,
+  titol: "El relatiu",
   ordre: 1,
   html: `<p>Properament.</p>`
 });

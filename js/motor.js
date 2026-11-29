@@ -96,12 +96,19 @@ const meta=t=>[t.autor,t.prova].filter(Boolean).map(esc).join(" · ");
 const ambP=t=>t.preguntes&&t.preguntes.length?`<span class="ambp">amb preguntes</span>`:"";
 const HOMEA=`<a href="#" data-home="1" style="color:inherit">Inici</a>`;
 const LLENG={"Llatí":"Introducció al llatí","Grec":"Introducció al grec"};
-function genMenu(cur){CURT=null;nav.hidden=false;document.getElementById("layout").classList.add("side");
- const it=(h,t,sub)=>`<a href="#${h}"${h==""?' data-home="1"':""} class="${h==cur?"cur seen":"seen"}${sub?" sub":""}"${h==cur?' aria-current="page"':""}>${esc(t)}</a>`;
- nav.innerHTML=it("","Inici")+it("textos","Textos")+it("metode","El mètode")+
-  LANGS.map(l=>`<span class="grp">${LLENG[l]}</span>`+LLICONS.filter(x=>x.llengua==l).sort((a,b)=>a.ordre-b.ordre).map(x=>it(x.id,x.titol,1)).join("")).join("")+
-  it("sobre",(LLICONS.find(x=>x.id=="sobre")||{titol:"Qui som i per què"}).titol);
- if(window.innerWidth<900){try{nav.querySelector(".cur").scrollIntoView({block:"nearest",inline:"center"})}catch(e){}}}
+const NIVELLS={1:"Els senyals bàsics",2:"Temps i veus",3:"Les construccions de la PAU"};
+const MOPEN=new Set();
+function genMenu(cur){CURT=null;nav.hidden=false;nav.classList.add("gen");nav.classList.remove("open");document.getElementById("layout").classList.add("side");
+ const it=(h,t)=>`<a href="#${h}"${h==""?' data-home="1"':""} class="${h==cur?"cur ":""}seen"${h==cur?' aria-current="page"':""}>${esc(t)}</a>`;
+ const C=LLICONS.find(x=>x.id==cur);
+ const grp=(key,cls,label,inner,has)=>`<details class="${cls}" data-mk="${key}"${has||MOPEN.has(key)?" open":""}><summary>${esc(label)}</summary>${inner}</details>`;
+ const lang=l=>{const L=LLICONS.filter(x=>x.llengua==l);if(!L.length)return"";
+  const lv=[...new Set(L.map(x=>x.nivell))].sort().map(n=>grp(l+"-"+n,"mn",`Nivell ${n}. ${NIVELLS[n]||""}`,
+   L.filter(x=>x.nivell==n).sort((a,b)=>a.ordre-b.ordre).map(x=>it(x.id,x.titol)).join(""),C&&C.llengua==l&&C.nivell==n)).join("");
+  return grp(l,"mg",LLENG[l],lv,C&&C.llengua==l)};
+ const sb=LLICONS.find(x=>x.id=="sobre");
+ nav.innerHTML=`<button class="menubtn" aria-expanded="false" data-menu="1">Menú</button><div class="genlist">`+it("","Inici")+it("textos","Textos")+it("metode","El mètode")+
+  LANGS.map(lang).join("")+it("sobre",sb?sb.titol:"Qui som i per què")+`</div>`}
 function home(){genMenu("");
  setHead("Llatí i grec","Traduint textos clàssics","Traduir textos de llatí i grec de la PAU, pas a pas.");
  const group=l=>{const L=TEXTS.filter(t=>t.lang==l);if(!L.length)return"";const R=L.slice(-4).reverse();
@@ -111,7 +118,7 @@ function metode(){genMenu("metode");const L=LLICONS.find(x=>x.id=="metode");setH
  panel.innerHTML=L?`<div class="llico">${L.html}</div>`:`<p>Properament.</p>`}
 function sobre(){genMenu("sobre");const L=LLICONS.find(x=>x.id=="sobre");setHead(HOMEA,L?L.titol:"Qui som i per què","");
  panel.innerHTML=L?`<div class="llico">${L.html}</div>`:`<p>Properament.</p>`}
-function llico(L){genMenu(L.id);setHead(HOMEA,L.titol,LLENG[L.llengua]);panel.innerHTML=`<div class="llico">${L.html}</div>`}
+function llico(L){genMenu(L.id);setHead(HOMEA,L.titol,`${LLENG[L.llengua]} · Nivell ${L.nivell}. ${NIVELLS[L.nivell]||""}`);panel.innerHTML=`<div class="llico">${L.html}</div>`}
 let IX={lang:"",q:""};
 function index(l){genMenu("textos");IX.lang=l||"";
  setHead(HOMEA,"Índex de textos",`${TEXTS.length} textos de llatí i grec`);
@@ -127,7 +134,7 @@ function route(){const id=(location.hash||"").slice(1),T=TEXTS.find(t=>t.id==id)
  const Ll=LLICONS.find(x=>x.id==id);if(Ll){llico(Ll);return}
  if(!T){home();return}
  if(CURT!==T){load(T);document.getElementById("h1").textContent=T.title;document.getElementById("sub").textContent="";
-  document.getElementById("brand").innerHTML=`<a href="#" data-home="1" style="color:inherit">Inici</a>`;nav.hidden=false}
+  document.getElementById("brand").innerHTML=`<a href="#" data-home="1" style="color:inherit">Inici</a>`;nav.hidden=false;nav.classList.remove("gen","open")}
  render()}
 window.addEventListener("hashchange",route);
 function render(){
@@ -140,6 +147,9 @@ function render(){
 }
 function go(i){st.step=i;st.seen.add(i);render();try{window.scrollTo({top:document.getElementById("layout").offsetTop-8,behavior:"smooth"})}catch(e){}}
 document.addEventListener("click",e=>{
+ const mb=e.target.closest("[data-menu]");if(mb){const o=nav.classList.toggle("open");mb.setAttribute("aria-expanded",o);return}
+ const sm=e.target.closest("nav.gen summary");if(sm){const d=sm.parentElement,k=d.dataset.mk;d.open?MOPEN.delete(k):MOPEN.add(k);return}
+ if(e.target.closest("nav.gen .genlist a"))nav.classList.remove("open");
  const ix=e.target.closest("[data-ix]");if(ix){IX.lang=ix.dataset.ix;panel.querySelectorAll("[data-ix]").forEach(b=>b.classList.toggle("on",b==ix));drawIx();return}
  const hm=e.target.closest("[data-home]");if(hm){e.preventDefault();try{history.replaceState(null,"",location.pathname+location.search)}catch(_){}home();return}
  const g=e.target.closest("[data-go]");if(g){e.preventDefault();go(+g.dataset.go);return}
