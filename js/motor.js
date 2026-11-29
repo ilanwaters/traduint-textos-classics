@@ -9,7 +9,7 @@ function load(T){CURT=T;const O=T.order||T.units.map((u,i)=>i);
  UNITS=O.map(k=>T.units[k]);UVOC=O.map(k=>T.uvoc[k]);INDEP=O.map(k=>T.indep[k]);
  UMAP=T.umap.map(p=>p.map(v=>O.indexOf(v-1)+1));
  st={step:0,seen:new Set([0]),sep:false,units:false,stage:{}};
- STEPS=[["Text",rText],["1. Separadors",rSep],["2. Frases simples",rUnits],["3. Llista de frases",rList],["4. Frases independents",rIndep],...UNITS.map((u,i)=>[`Frase ${LAB[i]}`,()=>rUnit(i)]),["6. Traducció",rFull]];}
+ STEPS=[["Text",rText],["Instruccions",rInstr],["1. Oracions",rOrac],["2. Separadors",rSep],["3. Frases simples",rUnits],["4. Llista de frases",rList],["5. Frases independents",rIndep],...UNITS.map((u,i)=>[`Frase ${LAB[i]}`,()=>rUnit(i)]),["7. Traducció",rFull]];}
 
 function textHTML(mode){return TEXT.map((p,pi)=>`<p class="num"><span class="pn">${pi+1}</span><span>${p.map(([w,m])=>{let s=esc(w);
  if(mode=="links"&&LINKS[w])s=fl(LINKS[w],s);
@@ -21,27 +21,34 @@ function rText(){return `<h2>El text</h2>
 ${CURT.notes?`<ol class="notes exn">${CURT.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ol>`:""}
 <div class="card"><h3>Context</h3><p style="margin:0">${esc(CURT.context)}</p><p class="hint" style="margin:8px 0 0">${CURT.sourceLink?fl(CURT.sourceLink,esc(CURT.source)):esc(CURT.source)}</p></div>`}
 
+function rInstr(){return `<h2>Com treballarem aquest text</h2>
+<p class="lead">L'objectiu és dividir el text en unitats simples, fàcils de traduir. Ho farem a poc a poc.</p>
+<div class="task"><b>Primer pas: separa per punts</b>Copia el text al paper i comença una línia nova cada cop que trobis un punt (.), un punt i coma (;) o dos punts (:). En grec, també el punt alt (·). Cada línia és una oració. Numera-les: 1, 2, 3…</div>
+<div class="btns"><button class="btn pri big" data-go="2">D'acord</button></div>`}
+function rOrac(){return `<h2>Separa el text en oracions</h2>
+${st.orac?`<div class="la fade">${textHTML("")}</div><p class="hint">${TEXT.length} oracions.</p>`:`<div class="la"><p>${TEXT.map(p=>p.map(([w])=>esc(w)).join(" ")).join(" ")}</p></div><div class="btns"><button class="btn pri" data-act="orac">Mostra la solució</button></div>`}`}
+
 function rSep(){return `<h2>Busca els elements de separació</h2>
-<div class="tasks"><details class="task"><summary>Objectiu</summary><div class="tb">Dividir les oracions llargues i complexes en unitats curtes, fàcils de treballar.</div></details><details class="task"><summary>Al paper</summary><div class="tb">Copia el text. Subratlla els verbs conjugats (cadascun és el nucli d'una frase) i encercla les paraules que poden separar frases: relatius, conjuncions, connectors i participis.</div></details></div>
+<details class="task"><summary>Al paper</summary><div class="tb">Al text copiat, subratlla els verbs conjugats (cadascun és el nucli d'una frase) i encercla les paraules que poden separar frases: relatius, conjuncions, connectors i participis.</div></details>
 <div class="la">${textHTML(st.sep?"sep":"")}</div>
 ${st.sep?`<div class="card fade"><div class="legend" style="margin-bottom:6px"><span><b class="lr">vermell</b> element de separació</span><span><u>subratllat</u> verb conjugat</span></div><ul class="notes">${SEPNOTES.map(n=>`<li>${n}</li>`).join("")}</ul></div>`:`<div class="btns"><button class="btn pri" data-act="sep">Mostra la solució</button></div>`}`}
 
 function splitHTML(hint){const seen=new Set();return TEXT.map((p,pi)=>{let out="",cur=null,buf=[];
  const flush=()=>{if(!buf.length)return;const u=UNITS[cur-1],br=!hint&&u.type[0]!="princ",first=!seen.has(cur);seen.add(cur);
   let tail="";if(br){const m=buf[buf.length-1].match(/[,.;:·]$/);if(m){tail=m[0];buf[buf.length-1]=buf[buf.length-1].slice(0,-1)}}
-  out+=hint?`${first?`<sup class="hn">${LAB[cur-1]}</sup>`:""}${buf.join(" ")}${tail} `:`<a class="seg ${u.type[0]}" data-go="${cur+4}">${first?`<sup>${LAB[cur-1]}</sup>`:""}${br?"[":""}${buf.join(" ")}${br?"]":""}</a>${tail} `;buf=[]};
+  out+=hint?`${first?`<sup class="hn">${LAB[cur-1]}</sup>`:""}${buf.join(" ")}${tail} `:`<a class="seg ${u.type[0]}" data-go="${cur+6}">${first?`<sup>${LAB[cur-1]}</sup>`:""}${br?"[":""}${buf.join(" ")}${br?"]":""}</a>${tail} `;buf=[]};
  p.forEach(([w,m],ti)=>{const u=UMAP[pi][ti];if(u!==cur){flush();cur=u}let x=esc(w);if(hint&&m){if(m.includes("v"))x=`<span class="vb">${x}</span>`;if(m.includes("s"))x=`<span class="sep">${x}</span>`}buf.push(x)});flush();return `<p>${out}</p>`}).join("")}
 function rUnits(){return `<h2>Marca les frases simples al text</h2>
 <details class="task"><summary>Al paper</summary><div class="tb">Al text copiat, posa entre claudàtors les subordinades i les construccions de participi, i numera cada frase simple: 1a, 1b, 2a…</div></details>
 ${st.units?`<div class="la fade">${splitHTML()}</div><div class="legend"><span>[ ] subordinades i construccions de participi</span><span>número = oració; lletra = frase simple</span></div>`:`<div class="la">${textHTML("sep")}</div><div class="btns"><button class="btn pri" data-act="units">Mostra la solució</button></div>`}`}
 function rList(){return `<h2>Escriu les ${UNITS.length} frases simples</h2>
 <details class="task"><summary>Al paper</summary><div class="tb">Escriu cada frase simple en una línia. Si una frase ha quedat partida per una altra, ajunta'n els trossos.</div></details>
-${st.list?`<div class="card fade">${UNITS.map((u,i)=>`<button class="unit" data-go="${i+5}" aria-label="Analitza la frase ${LAB[i]}"><span class="n">${LAB[i]}</span><span class="t">${esc(u.txt)}</span><span class="k"><span class="tag ${u.type[0]}">${u.type[1]}</span> <span class="go">Analitza →</span></span></button>`).join("")}</div>
+${st.list?`<div class="card fade">${UNITS.map((u,i)=>`<button class="unit" data-go="${i+7}" aria-label="Analitza la frase ${LAB[i]}"><span class="n">${LAB[i]}</span><span class="t">${esc(u.txt)}</span><span class="k"><span class="tag ${u.type[0]}">${u.type[1]}</span> <span class="go">Analitza</span></span></button>`).join("")}</div>
 <p class="hint">Toca una frase per obrir-ne la graella.</p>`:`<div class="la">${splitHTML()}</div><div class="btns"><button class="btn pri" data-act="list">Mostra la solució</button></div>`}`}
 
 function rIndep(){return `<h2>Converteix-les en frases independents</h2>
 <details class="task"><summary>Al paper</summary><div class="tb">${esc(CURT.indepTask)}</div></details>
-${st.indep?`<div class="card fade">${UNITS.map((u,i)=>`<button class="unit" data-go="${i+5}" aria-label="Analitza la frase ${LAB[i]}"><span class="n">${LAB[i]}</span><span class="t"><span style="color:var(--mut);font-size:18px">${esc(u.txt)}</span><br><span style="color:var(--red)">${esc(INDEP[i][0])}</span></span><span class="k">${esc(INDEP[i][1])}</span></button>`).join("")}</div>
+${st.indep?`<div class="card fade">${UNITS.map((u,i)=>`<button class="unit" data-go="${i+7}" aria-label="Analitza la frase ${LAB[i]}"><span class="n">${LAB[i]}</span><span class="t"><span style="color:var(--mut);font-size:18px">${esc(u.txt)}</span><br><span style="color:var(--red)">${esc(INDEP[i][0])}</span></span><span class="k">${esc(INDEP[i][1])}</span></button>`).join("")}</div>
 <p class="hint">Les frases independents serveixen per entendre el text. A la graella analitzarem la forma original, i a la traducció final tornarem a lligar les frases.</p>`:`<div class="card">${UNITS.map((u,i)=>`<div class="unit" style="cursor:default"><span class="n">${LAB[i]}</span><span class="t">${esc(u.txt)}</span></div>`).join("")}</div><div class="btns"><button class="btn pri" data-act="indep">Mostra la solució</button></div>`}`}
 function typeF(t){const L={"Ablatiu absolut":"g-ablabs","Participi concertat":CURT.lang=="Grec"?"g-partgr":"g-partconc","Subordinada de relatiu":"g-relatiu","Sub. de relatiu (consecutiva)":"g-relsubj","Sub. consecutiva":"g-consec"};return L[t]||""}
 const STAGES=["Casos","Funció i significat","Traducció"];
@@ -59,7 +66,7 @@ function rUnit(i){const u=UNITS[i],s=st.stage[i]||0;
  const task=done?"":filled?`Corregeix «${ITEMS[cur][0].toLowerCase()}» amb un altre color.`:TASKS[cur];
  const btn=done?"":filled?(cur+1<ITEMS.length?`Accepta: ${ITEMS[cur+1][0].toLowerCase()}`:"Accepta"):"Mostra la solució";
  const voc=UVOC[i].map(k=>VOCAB.find(v=>v[0].split(/[ ,]/)[0]==k)).filter(Boolean);
- return `<p class="hint" style="margin:14px 0 0"><a href="#" data-go="3" style="color:var(--mut)">← Totes les frases</a></p><h2>Frase ${LAB[i]} <span class="tag ${u.type[0]}" style="vertical-align:middle">${u.type[1]}</span></h2>${typeF(u.type[1])?`<p class="hint" style="margin:2px 0 0"><a class="g" data-f="${typeF(u.type[1])}">Què és ${esc(u.type[1].toLowerCase().startsWith("sub")?"una "+u.type[1].toLowerCase().replace(/^sub\. /,"subordinada "):"un "+u.type[1].toLowerCase())}? →</a></p>`:""}
+ return `<p class="hint" style="margin:14px 0 0"><a href="#" data-go="5" style="color:var(--mut)">Totes les frases</a></p><h2>Frase ${LAB[i]} <span class="tag ${u.type[0]}" style="vertical-align:middle">${u.type[1]}</span></h2>${typeF(u.type[1])?`<p class="hint" style="margin:2px 0 0"><a class="g" data-f="${typeF(u.type[1])}">Què és ${esc(u.type[1].toLowerCase().startsWith("sub")?"una "+u.type[1].toLowerCase().replace(/^sub\. /,"subordinada "):"un "+u.type[1].toLowerCase())}?</a></p>`:""}
  <p class="la" style="margin:6px 0">${esc(u.txt)}</p>
  ${voc.length?`<details class="card"><summary><h3 style="display:inline">Vocabulari de la frase</h3></summary><dl class="voc" style="margin-top:10px">${voc.map(v=>`<dt>${esc(v[0])}</dt><dd>${esc(v[1])}</dd>`).join("")}</dl></details>`:""}
  ${task?`<details class="task"><summary>Al paper</summary><div class="tb">${task}</div></details>`:""}
@@ -85,9 +92,9 @@ const meta=t=>[t.autor,t.prova].filter(Boolean).map(esc).join(" · ");
 function home(){CURT=null;nav.hidden=true;nav.innerHTML="";document.getElementById("layout").classList.remove("side");
  setHead("Llatí i grec","Traduint textos clàssics","Traduir textos de llatí i grec de la PAU, pas a pas.");
  const group=l=>{const L=TEXTS.filter(t=>t.lang==l);if(!L.length)return"";const R=L.slice(-4).reverse();
-  return `<section class="lang"><div class="lh"><h2>${l}</h2><a class="more" href="#textos-${slug(l)}">Tots els textos de ${l.toLowerCase()} (${L.length}) →</a></div><div class="cards">${R.map(t=>`<a class="tcard" href="#${t.id}"><span class="tt">${esc(t.title)}</span><span class="ts">${meta(t)}</span></a>`).join("")}</div></section>`};
+  return `<section class="lang"><div class="lh"><h2>${l}</h2><a class="more" href="#textos-${slug(l)}">Tots els textos de ${l.toLowerCase()} (${L.length})</a></div><div class="cards">${R.map(t=>`<a class="tcard" href="#${t.id}"><span class="tt">${esc(t.title)}</span><span class="ts">${meta(t)}</span></a>`).join("")}</div></section>`};
  panel.innerHTML=`${LANGS.map(group).join("")}
- <h2>El mètode</h2><ol class="notes method"><li><b>Separadors.</b> Busca els verbs conjugats i les paraules que separen frases.</li><li><b>Frases simples.</b> Marca-les al text i numera-les.</li><li><b>Llista de frases.</b> Escriu-les una per línia.</li><li><b>Frases independents.</b> Converteix les subordinades i els participis en oracions simples.</li><li><b>Graella.</b> Per a cada frase: casos possibles, cas que és aquí, funció, significat i traducció en tres passos.</li><li><b>Traducció.</b> Torna a lligar-ho tot en un català natural.</li></ol>`}
+ <h2>El mètode</h2><ol class="notes method"><li><b>Oracions.</b> Separa el text per punts: una oració per línia.</li><li><b>Separadors.</b> Busca els verbs conjugats i les paraules que separen frases.</li><li><b>Frases simples.</b> Marca-les al text i numera-les.</li><li><b>Llista de frases.</b> Escriu-les una per línia.</li><li><b>Frases independents.</b> Converteix les subordinades i els participis en oracions simples.</li><li><b>Graella.</b> Per a cada frase: casos possibles, cas que és aquí, funció, significat i traducció en tres passos.</li><li><b>Traducció.</b> Torna a lligar-ho tot en un català natural.</li></ol>`}
 let IX={lang:"",q:""};
 function index(l){CURT=null;nav.hidden=true;nav.innerHTML="";document.getElementById("layout").classList.remove("side");IX.lang=l||"";
  setHead(`<a href="#" data-home="1" style="color:inherit">Inici</a>`,"Índex de textos",`${TEXTS.length} textos de llatí i grec`);
@@ -105,10 +112,10 @@ function route(){const id=(location.hash||"").slice(1),T=TEXTS.find(t=>t.id==id)
 window.addEventListener("hashchange",route);
 function render(){
  document.getElementById("layout").classList.add("side");
- let g=false;nav.innerHTML=STEPS.map((s,i)=>{const fr=s[0].startsWith("Frase ");let pre="";if(fr&&!g){g=true;pre=`<span class="grp">5. Graelles</span>`}
-  return pre+`<button class="${i==st.step?"cur":""} ${st.seen.has(i)?"seen":""} ${fr?"sub":""}" data-go="${i}">${fr?`<span class="fw">Frase </span>`+s[0].replace("Frase ",""):s[0]}${fr?`<small>${esc(UNITS[i-5].type[1])}</small>`:""}</button>`}).join("");
+ let g=false;nav.innerHTML=STEPS.map((s,i)=>{const fr=s[0].startsWith("Frase ");let pre="";if(fr&&!g){g=true;pre=`<span class="grp">6. Graelles</span>`}
+  return pre+`<button class="${i==st.step?"cur":""} ${st.seen.has(i)?"seen":""} ${fr?"sub":""}" data-go="${i}">${fr?`<span class="fw">Frase </span>`+s[0].replace("Frase ",""):s[0]}${fr?`<small>${esc(UNITS[i-7].type[1])}</small>`:""}</button>`}).join("");
  const last=st.step==STEPS.length-1;
- panel.innerHTML=STEPS[st.step][1]()+`<div class="btns" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:14px;margin-top:22px">${st.step?`<button class="btn" data-go="${st.step-1}">← Enrere</button>`:"<span></span>"}${last?"":`<button class="btn" data-go="${st.step+1}">Següent →</button>`}</div>`;
+ panel.innerHTML=STEPS[st.step][1]()+(STEPS[st.step][1]==rInstr?"":`<div class="btns" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:14px;margin-top:22px">${st.step?`<button class="btn" data-go="${st.step-1}">Enrere</button>`:"<span></span>"}${last?"":`<button class="btn" data-go="${st.step+1}">Següent</button>`}</div>`);
  if(window.innerWidth<900){try{nav.querySelector(".cur").scrollIntoView({block:"nearest",inline:"center"})}catch(e){}}
 }
 function go(i){st.step=i;st.seen.add(i);render();try{window.scrollTo({top:document.getElementById("layout").offsetTop-8,behavior:"smooth"})}catch(e){}}
@@ -118,7 +125,7 @@ document.addEventListener("click",e=>{
  const g=e.target.closest("[data-go]");if(g){e.preventDefault();go(+g.dataset.go);return}
  const f=e.target.closest("[data-f]");if(f){openF(f.dataset.f);return}
  const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
- if(a=="sep")st.sep=true;else if(a=="indep")st.indep=true;else if(a=="list")st.list=true;else if(a=="hint")st.hint=true;else if(a=="units")st.units=true;else if(a=="full")st.full=true;else if(a=="fs")st.fs=(st.fs||0)+1;
+ if(a=="orac")st.orac=true;else if(a=="sep")st.sep=true;else if(a=="indep")st.indep=true;else if(a=="list")st.list=true;else if(a=="hint")st.hint=true;else if(a=="units")st.units=true;else if(a=="full")st.full=true;else if(a=="fs")st.fs=(st.fs||0)+1;
  else if(a=="stage"){const i=b.dataset.i;st.stage[i]=(st.stage[i]||0)+1}
  const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(e){}
 });

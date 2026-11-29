@@ -46,6 +46,8 @@ dl.voc dt{font:italic 18px "EB Garamond",serif}dl.voc dd{margin:0;color:var(--mu
 .btns{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
 .btn{font:600 16px "Source Sans 3";min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
 .btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn.big{font-size:20px;min-height:56px;padding:0 40px}
+.lead{font-size:19px;line-height:1.55}
 :focus-visible{outline:3px solid var(--blu);outline-offset:2px}
 .sep{color:var(--red);font-weight:600}
 .vb{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
