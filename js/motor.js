@@ -94,15 +94,29 @@ const LANGS=["Llatí","Grec"],slug=l=>l=="Llatí"?"llati":"grec";
 function setHead(brand,h1,sub){document.getElementById("brand").innerHTML=brand;document.getElementById("h1").textContent=h1;document.getElementById("sub").textContent=sub}
 const meta=t=>[t.autor,t.prova].filter(Boolean).map(esc).join(" · ");
 const ambP=t=>t.preguntes&&t.preguntes.length?`<span class="ambp">amb preguntes</span>`:"";
-function home(){CURT=null;nav.hidden=true;nav.innerHTML="";document.getElementById("layout").classList.remove("side");
+const HOMEA=`<a href="#" data-home="1" style="color:inherit">Inici</a>`;
+const LLENG={"Llatí":"Introducció al llatí","Grec":"Introducció al grec"};
+function genMenu(cur){CURT=null;nav.hidden=false;document.getElementById("layout").classList.add("side");
+ const it=(h,t,sub)=>`<a href="#${h}"${h==""?' data-home="1"':""} class="${h==cur?"cur seen":"seen"}${sub?" sub":""}"${h==cur?' aria-current="page"':""}>${esc(t)}</a>`;
+ nav.innerHTML=it("","Inici")+it("textos","Textos")+it("metode","El mètode")+
+  LANGS.map(l=>`<span class="grp">${LLENG[l]}</span>`+LLICONS.filter(x=>x.llengua==l).sort((a,b)=>a.ordre-b.ordre).map(x=>it(x.id,x.titol,1)).join("")).join("")+
+  it("sobre","Sobre el projecte");
+ if(window.innerWidth<900){try{nav.querySelector(".cur").scrollIntoView({block:"nearest",inline:"center"})}catch(e){}}}
+function home(){genMenu("");
  setHead("Llatí i grec","Traduint textos clàssics","Traduir textos de llatí i grec de la PAU, pas a pas.");
  const group=l=>{const L=TEXTS.filter(t=>t.lang==l);if(!L.length)return"";const R=L.slice(-4).reverse();
   return `<section class="lang"><div class="lh"><h2>${l}</h2><a class="more" href="#textos-${slug(l)}">Tots els textos de ${l.toLowerCase()} (${L.length})</a></div><div class="cards">${R.map(t=>`<a class="tcard" href="#${t.id}"><span class="tt">${esc(t.title)}</span><span class="ts">${meta(t)}</span>${ambP(t)}</a>`).join("")}</div></section>`};
- panel.innerHTML=`${LANGS.map(group).join("")}
- <h2>El mètode</h2><ol class="notes method"><li><b>Oracions.</b> Separa el text per punts: una oració per línia.</li><li><b>Separadors.</b> Busca els verbs conjugats i les paraules que separen frases.</li><li><b>Frases simples.</b> Marca-les al text i numera-les.</li><li><b>Llista de frases.</b> Escriu-les una per línia.</li><li><b>Frases independents.</b> Converteix les subordinades i els participis en oracions simples.</li><li><b>Graella.</b> Per a cada frase: casos possibles, cas que és aquí, funció, significat i traducció en tres passos.</li><li><b>Traducció.</b> Torna a lligar-ho tot en un català natural.</li></ol>`}
+ panel.innerHTML=`${LANGS.map(group).join("")}`}
+function metode(){genMenu("metode");setHead(HOMEA,"El mètode","Com treballem cada text, pas a pas.");
+ panel.innerHTML=`<ol class="notes method"><li><b>Oracions.</b> Separa el text per punts: una oració per línia.</li><li><b>Separadors.</b> Busca els verbs conjugats i les paraules que separen frases.</li><li><b>Frases simples.</b> Marca-les al text i numera-les.</li><li><b>Llista de frases.</b> Escriu-les una per línia.</li><li><b>Frases independents.</b> Converteix les subordinades i els participis en oracions simples.</li><li><b>Graella.</b> Per a cada frase: casos possibles, cas que és aquí, funció, significat i traducció en tres passos.</li><li><b>Traducció.</b> Torna a lligar-ho tot en un català natural.</li></ol>`}
+function sobre(){genMenu("sobre");setHead(HOMEA,"Sobre el projecte","");
+ panel.innerHTML=`<p class="lead">Una web per traduir pas a pas textos de llatí i grec de la PAU: separadors, frases simples, frases independents, graella d'anàlisi i traducció.</p>
+ <p>L'alumne treballa al paper i la pàgina mostra la solució de cada pas quan la demana. Feta per Ilan.</p>
+ <h2>Fonts dels textos</h2><ul class="notes">${TEXTS.map(t=>`<li><a href="#${t.id}" class="tl">${esc(t.title)}</a>: ${esc(t.source)}</li>`).join("")}</ul>`}
+function llico(L){genMenu(L.id);setHead(HOMEA,L.titol,LLENG[L.llengua]);panel.innerHTML=`<div class="llico">${L.html}</div>`}
 let IX={lang:"",q:""};
-function index(l){CURT=null;nav.hidden=true;nav.innerHTML="";document.getElementById("layout").classList.remove("side");IX.lang=l||"";
- setHead(`<a href="#" data-home="1" style="color:inherit">Inici</a>`,"Índex de textos",`${TEXTS.length} textos de llatí i grec`);
+function index(l){genMenu("textos");IX.lang=l||"";
+ setHead(HOMEA,"Índex de textos",`${TEXTS.length} textos de llatí i grec`);
  panel.innerHTML=`<div class="ixbar"><input type="search" id="ixq" placeholder="Cerca per títol, autor o prova…" value="${esc(IX.q)}" aria-label="Cerca"><div class="seg">${[["","Tots"],...LANGS.map(x=>[x,x])].map(([v,t])=>`<button data-ix="${v}" class="${IX.lang==v?"on":""}">${t}</button>`).join("")}</div></div><div id="ixl"></div>`;
  drawIx();document.getElementById("ixq").addEventListener("input",e=>{IX.q=e.target.value;drawIx()})}
 function drawIx(){const q=IX.q.trim().toLowerCase();
@@ -110,6 +124,9 @@ function drawIx(){const q=IX.q.trim().toLowerCase();
  document.getElementById("ixl").innerHTML=L.length?`<table class="ix stack"><thead><tr><th>Text</th><th>Autor</th><th>Prova</th><th>Llengua</th></tr></thead><tbody>${L.map(t=>`<tr><td><a href="#${t.id}">${esc(t.title)}</a>${ambP(t)}</td><td>${esc(t.autor||"")}</td><td>${esc(t.prova||"")}</td><td>${t.lang}</td></tr>`).join("")}</tbody></table>`:`<p class="hint">Cap text no coincideix amb la cerca.</p>`}
 function route(){const id=(location.hash||"").slice(1),T=TEXTS.find(t=>t.id==id);
  if(id=="textos"||id.startsWith("textos-")){const l=LANGS.find(x=>"textos-"+slug(x)==id);index(l);return}
+ if(id=="metode"){metode();return}
+ if(id=="sobre"){sobre();return}
+ const Ll=LLICONS.find(x=>x.id==id);if(Ll){llico(Ll);return}
  if(!T){home();return}
  if(CURT!==T){load(T);document.getElementById("h1").textContent=T.title;document.getElementById("sub").textContent="";
   document.getElementById("brand").innerHTML=`<a href="#" data-home="1" style="color:inherit">Inici</a>`;nav.hidden=false}

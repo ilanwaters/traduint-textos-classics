@@ -10,11 +10,14 @@ Web: https://ilanwaters.github.io/traduint-textos-classics/
 ```
 index.html            pàgina base: capçalera, menú i la llista de scripts
 css/estils.css        estils
-js/registre.js        crea TEXTS i FITXES (es carrega primer)
+js/registre.js        crea TEXTS, FITXES i LLICONS (es carrega primer)
 js/motor.js           dibuixa les pantalles; no cal tocar-lo per afegir textos
 fitxes/gramatica.js   fitxes de gramàtica (claus g-…)
 fitxes/cultura.js     fitxes de cultura (claus c-…)
 textos/*.js           un fitxer per text
+llicons/llati/*.js    lliçons d'introducció al llatí
+llicons/grec/*.js     lliçons d'introducció al grec
+PENDENT.md            feina pendent
 ```
 
 És una web estàtica: no necessita servidor ni base de dades. Per provar-la, obre `index.html` al navegador (o fes servir l'extensió Live Server de VS Code).
@@ -26,6 +29,35 @@ textos/*.js           un fitxer per text
 3. Afegeix-ne la línia a `index.html`, al bloc de textos:
    `<script src="textos/catul.js"></script>`
    La portada mostra els 4 últims textos de cada llengua; l'índex (`#textos`) els mostra tots.
+
+## Pàgines i menú
+
+Les pàgines generals tenen un menú lateral (al mòbil, una barra a dalt). Els textos tenen el seu propi menú de passos.
+
+| Adreça | Pàgina |
+|---|---|
+| `#` | Inici (portada) |
+| `#textos`, `#textos-llati`, `#textos-grec` | Índex de textos |
+| `#metode` | El mètode |
+| `#llati-…`, `#grec-…` | Lliçons d'introducció (vegeu a sota) |
+| `#sobre` | Sobre el projecte |
+| `#<id del text>` | Un text |
+
+## Afegir o omplir una lliçó
+
+Cada lliçó és un fitxer a `llicons/llati/` o `llicons/grec/`:
+
+```js
+registraLlico({
+  id: "llati-declinacions",       // adreça: .../#llati-declinacions
+  llengua: "Llatí",               // "Llatí" o "Grec": grup del menú
+  titol: "Les cinc declinacions",
+  ordre: 2,                       // posició dins del grup
+  html: `<p>…</p>`                // contingut (HTML)
+});
+```
+
+Per afegir-ne una de nova, crea el fitxer i afegeix-ne la línia a `index.html`, al bloc de lliçons. El menú es fa sol a partir de `llengua` i `ordre`. Ara mateix totes les lliçons diuen «Properament».
 
 ## Format d'un text
 
