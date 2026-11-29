@@ -21,7 +21,7 @@ registraLlico({
 
 <h3>Qui hi ha al darrere</h3>
 <p>La web l'ha creada <b>Ilan Sánchez Fernández</b>, professor de geografia i història i d'història de l'art a Catalunya.</p>
-<p>En diverses substitucions breus de llatí i de grec a batxillerat, s'ha trobat amb grups que no coneixia, amb nivells molt diferents i poc temps per avançar. Aquest mètode és el resultat de buscar una manera de treballar els textos que funcionés amb tots els alumnes des del primer dia, fos quin fos el seu punt de partida.</p>
+<p>El mètode va néixer per ajudar persones que s'acosten als textos clàssics per primera vegada, sense haver estudiat mai llatí ni grec o amb molt poca base. La idea era trobar una manera de llegir-los que funcionés des del primer dia, fos quin fos el punt de partida.</p>
 <p>La seva formació d'historiador explica la importància que la web dona a la cultura: els textos clàssics s'entenen millor quan se'n coneix el món.</p>
 <p>La graella d'anàlisi (casos possibles, cas que és aquí, funció, significat i traducció) s'inspira en la que proposen alguns manuals escolars de llatí. Desmuntar el text en frases és un procediment clàssic de l'ensenyament de les llengües antigues; aquesta web l'organitza pas a pas i hi afegeix les frases independents, les fitxes de gramàtica i de cultura, i els textos de la PAU.</p>
 
