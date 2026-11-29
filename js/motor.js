@@ -44,7 +44,7 @@ function textHTML(mode){return TEXT.map((p,pi)=>`<p class="num"><span class="pn"
 function rText(){return `<h2>El text</h2>
 <div class="la"><p>${lk(TEXT.map(p=>p.map(([w])=>esc(w)).join(" ")).join(" "))}</p></div>
 ${CURT.notes?`<ol class="notes exn">${CURT.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ol>`:""}
-<div class="card"><h3>Context</h3><p style="margin:0">${lk(esc(CURT.context),true)}</p><p class="hint" style="margin:8px 0 0">${CURT.sourceLink?fl(CURT.sourceLink,esc(CURT.source)):esc(CURT.source)}</p></div>`}
+<div class="card"><h3>Context</h3><p style="margin:0">${lk(esc(CURT.context),true)}</p><p class="hint" style="margin:8px 0 0">${CURT.sourceLink?fl(CURT.sourceLink,esc(CURT.source)):lk(esc(CURT.source),true)}</p></div>`}
 
 function rInstr(){return `<h2>Com treballarem aquest text</h2>
 <p class="lead">L'objectiu és dividir el text en unitats simples, fàcils de traduir. Ho farem a poc a poc.</p>
@@ -153,7 +153,7 @@ const lletra=t=>norm(t.replace(/^(el|la|els|les|l')\s*/i,"")).charAt(0).toUpperC
 const ccard=e=>{const im=e.imatges[0];return `<a class="ccard" href="#cultura-${e.id}">${im?`<img src="img/cultura/${esc(im.fitxer)}" alt="" loading="lazy">`:""}<span><span class="tt">${esc(e.titol)}</span><span class="ts">${esc(e.resum)}</span></span></a>`};
 let APAREIX=null;
 function apareix(id){if(!APAREIX){APAREIX={};for(const T of TEXTS){const ids=new Set();
-  const str=[T.title,T.context,T.fulltr,...(T.otr||[]),T.text.map(p=>p.map(w=>w[0]).join(" ")).join(" "),...T.units.map(u=>u.rows.map(r=>r[0]).join(" "))].join(" \n ");
+  const str=[T.title,T.context,T.source,T.fulltr,...(T.otr||[]),T.text.map(p=>p.map(w=>w[0]).join(" ")).join(" "),...T.units.map(u=>u.rows.map(r=>r[0]).join(" "))].join(" \n ");
   for(const m of findForms(str))ids.add(m.id);
   for(const m of JSON.stringify(T).matchAll(/"c-([a-z0-9-]+)"/g))ids.add(m[1]);
   for(const k of ids)(APAREIX[k]=APAREIX[k]||[]).push(T)}}
@@ -170,7 +170,7 @@ function cultCat(c){genMenu("cultura-cat-"+c.id);setHead(HOMEA,c.nom,"Diccionari
  panel.innerHTML=`${c.intro?`<p class="lead">${esc(c.intro)}</p>`:""}${L.length?`<div class="ccards">${L.map(ccard).join("")}</div>`:`<p class="hint">Encara no hi ha entrades en aquesta categoria.</p>`}<p class="hint"><a href="#cultura" class="tl">Totes les entrades (A–Z)</a></p>`}
 function entrada(e){const ci=CATID(e.categoria);genMenu(ci?"cultura-cat-"+ci:"cultura");setHead(HOMEA,e.titol,e.categoria?`Diccionari de cultura · ${e.categoria}`:"Diccionari de cultura");
  const A=apareix(e.id),Rl=e.relacionades.map(k=>ENTRADES[k]).filter(Boolean);
- panel.innerHTML=`${e.imatges.length?`<div class="cfigs">${e.imatges.map(im=>`<figure class="cimg"><img src="img/cultura/${esc(im.fitxer)}" alt="${esc(im.peu||e.titol)}"><figcaption>${im.peu||""}</figcaption></figure>`).join("")}</div>`:""}
+ panel.innerHTML=`${e.imatges.length?`<div class="cfigs">${e.imatges.map(im=>`<figure class="cimg"><img src="img/cultura/${esc(im.fitxer)}" alt="${esc((im.peu||e.titol).replace(/<[^>]+>/g,""))}"><figcaption>${im.peu||""}</figcaption></figure>`).join("")}</div>`:""}
  <div class="llico">${autoLink(e.html,{mode:"nav",once:true,skip:e.id})}</div>
  ${A.length?`<h3 class="csec">Apareix a</h3><ul class="notes">${A.map(T=>`<li><a href="#${T.id}" class="tl">${esc(T.title)}</a> <span class="ts">${esc(meta(T))} · ${T.lang}</span></li>`).join("")}</ul>`:""}
  ${Rl.length?`<h3 class="csec">Entrades relacionades</h3><div class="ccards">${Rl.map(ccard).join("")}</div>`:""}
@@ -223,7 +223,7 @@ panel.addEventListener("toggle",e=>{const d=e.target;if(!d.dataset||d.dataset.po
 const modal=document.getElementById("modal"),mbox=document.getElementById("mbox");
 function openF(id){
  if(id.startsWith("c-")){const e=ENTRADES[id.slice(2)];if(!e)return;const im=e.imatges[0];mbox.className="box c";
-  mbox.innerHTML=`<div class="kind">Cultura${e.categoria?" · "+esc(e.categoria):""}</div><h2>${esc(e.titol)}</h2>${im?`<figure class="cimg"><img src="img/cultura/${esc(im.fitxer)}" alt="${esc(im.peu||e.titol)}"><figcaption>${im.peu||""}</figcaption></figure>`:""}<p>${esc(e.resum)}</p><div class="btns"><a class="btn pri" href="#cultura-${e.id}" data-close="1">Llegeix l'entrada completa</a><button class="btn" data-close="1">Tanca</button></div>`;
+  mbox.innerHTML=`<div class="kind">Cultura${e.categoria?" · "+esc(e.categoria):""}</div><h2>${esc(e.titol)}</h2>${im?`<figure class="cimg"><img src="img/cultura/${esc(im.fitxer)}" alt="${esc((im.peu||e.titol).replace(/<[^>]+>/g,""))}"><figcaption>${im.peu||""}</figcaption></figure>`:""}<p>${esc(e.resum)}</p><div class="btns"><a class="btn pri" href="#cultura-${e.id}" data-close="1">Llegeix l'entrada completa</a><button class="btn" data-close="1">Tanca</button></div>`;
   modal.classList.add("open");mbox.querySelector("[data-close]").focus();return}
 const f=FITXES[id];if(!f)return;mbox.className="box "+f.k;mbox.innerHTML=`<div class="kind">${f.k=="g"?"Gramàtica":"Cultura"}</div><h2>${esc(f.t)}</h2>${f.h}<div class="btns"><button class="btn" data-close="1">Tanca</button></div>`;modal.classList.add("open");mbox.querySelector("[data-close]").focus()}
 modal.addEventListener("click",e=>{if(e.target==modal||e.target.closest("[data-close]")){e.stopPropagation();modal.classList.remove("open")}});
