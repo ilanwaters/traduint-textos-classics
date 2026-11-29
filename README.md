@@ -50,6 +50,29 @@ textos/*.js           un fitxer per text
 | `indep`, `indepTask` | versió independent de cada frase `[frase, regla]` i instrucció de la pantalla |
 | `otr`, `fulltr` | traducció de cada oració i del text sencer |
 | `links` | (opcional) paraules del text enllaçades a fitxes |
+| `preguntes` | (opcional) preguntes de l'examen. Si n'hi ha, apareix el pas «8. Preguntes» i l'etiqueta «amb preguntes» a la portada i a l'índex. Vegeu a sota |
+
+### Preguntes d'examen
+
+`preguntes` és una llista d'objectes:
+
+| Camp | Què és |
+|---|---|
+| `num` | número de la pregunta a l'examen, com a text: `"2"` |
+| `tipus` | tipus de pregunta: `"Morfologia"`, `"Sintaxi"`, `"Lèxic"`… |
+| `punts` | puntuació: `1`, `0.5`… |
+| `enunciat` | enunciat (admet `<i>` i `<b>`) |
+| `solucio` | solució (admet `<i>`, `<b>` i llistes `<ul><li>`) |
+| `frase` | (opcional) etiqueta de la frase simple relacionada, com `"2b"`: sota la solució surt un enllaç a la seva graella |
+
+```js
+preguntes: [
+  {num: "2", tipus: "Morfologia", punts: 1,
+   enunciat: "Analitza morfològicament <i>tempestates</i>.",
+   solucio: "<i>tempestates</i>: nom, nom. pl. f. de <i>tempestas, -atis</i>.",
+   frase: "1a"}
+]
+```
 
 ## Fonts dels textos
 

@@ -121,3 +121,8 @@ nav.steps button small{display:none}
  .layout.side main{min-width:0}
  .layout.side nav.steps .fw{display:none}
 }
+.preg .pq{font:600 14px "Source Sans 3";color:var(--mut);margin:0 0 6px}.preg .pe{font-size:17px}.preg .pe>:first-child{margin-top:0}
+.psol{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.psol.r{color:var(--red)}.psol ul{margin:4px 0;padding-left:20px}
+.ambp{display:inline-block;justify-self:start;font:600 12px "Source Sans 3";color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-top:2px}
+table.ix .ambp{margin-left:8px;vertical-align:middle}
+.preg a[data-go]{color:var(--terra);font-weight:600}

@@ -9,7 +9,7 @@ function load(T){CURT=T;const O=T.order||T.units.map((u,i)=>i);
  UNITS=O.map(k=>T.units[k]);UVOC=O.map(k=>T.uvoc[k]);INDEP=O.map(k=>T.indep[k]);
  UMAP=T.umap.map(p=>p.map(v=>O.indexOf(v-1)+1));
  st={step:0,seen:new Set([0]),sep:false,units:false,stage:{}};
- STEPS=[["Text",rText],["Instruccions",rInstr],["1. Oracions",rOrac],["2. Separadors",rSep],["3. Frases simples",rUnits],["4. Llista de frases",rList],["5. Frases independents",rIndep],...UNITS.map((u,i)=>[`Frase ${LAB[i]}`,()=>rUnit(i)]),["7. Traducció",rFull]];}
+ STEPS=[["Text",rText],["Instruccions",rInstr],["1. Oracions",rOrac],["2. Separadors",rSep],["3. Frases simples",rUnits],["4. Llista de frases",rList],["5. Frases independents",rIndep],...UNITS.map((u,i)=>[`Frase ${LAB[i]}`,()=>rUnit(i)]),["7. Traducció",rFull],...(T.preguntes&&T.preguntes.length?[["8. Preguntes",rPreg]]:[])];}
 
 function textHTML(mode){return TEXT.map((p,pi)=>`<p class="num"><span class="pn">${pi+1}</span><span>${p.map(([w,m])=>{let s=esc(w);
  if(mode=="links"&&LINKS[w])s=fl(LINKS[w],s);
@@ -84,14 +84,20 @@ function rFull(){const s=st.fs||0,O=CURT.otr;
 ${task?`<details class="task"><summary>Al paper</summary><div class="tb">${task}</div></details>`:""}${body}
 ${btn?`<div class="btns"><button class="btn pri" data-act="fs">${btn}</button></div>`:""}`}
 
+function rPreg(){const P=CURT.preguntes,sh=st.preg||(st.preg=new Set());
+ return `<h2>Preguntes de l'examen</h2>${P.map((q,k)=>{const fi=q.frase?LAB.indexOf(q.frase):-1;
+  return `<div class="card preg"><p class="pq">${esc(q.num)}. ${esc(q.tipus)} · ${esc(String(q.punts).replace(".",","))} ${q.punts==1?"punt":"punts"}</p><div class="pe">${q.enunciat}</div>
+  ${sh.has(k)?`<div class="psol r fade">${q.solucio}</div>${fi>=0?`<p class="hint" style="margin:8px 0 0"><a href="#" data-go="${fi+7}">Mira la graella de la frase ${esc(q.frase)}</a></p>`:""}`:`<div class="btns" style="margin-bottom:0"><button class="btn pri" data-act="preg" data-i="${k}">Mostra la solució</button></div>`}</div>`}).join("")}`}
+
 const nav=document.getElementById("steps"),panel=document.getElementById("panel");
 const LANGS=["Llatí","Grec"],slug=l=>l=="Llatí"?"llati":"grec";
 function setHead(brand,h1,sub){document.getElementById("brand").innerHTML=brand;document.getElementById("h1").textContent=h1;document.getElementById("sub").textContent=sub}
 const meta=t=>[t.autor,t.prova].filter(Boolean).map(esc).join(" · ");
+const ambP=t=>t.preguntes&&t.preguntes.length?`<span class="ambp">amb preguntes</span>`:"";
 function home(){CURT=null;nav.hidden=true;nav.innerHTML="";document.getElementById("layout").classList.remove("side");
  setHead("Llatí i grec","Traduint textos clàssics","Traduir textos de llatí i grec de la PAU, pas a pas.");
  const group=l=>{const L=TEXTS.filter(t=>t.lang==l);if(!L.length)return"";const R=L.slice(-4).reverse();
-  return `<section class="lang"><div class="lh"><h2>${l}</h2><a class="more" href="#textos-${slug(l)}">Tots els textos de ${l.toLowerCase()} (${L.length})</a></div><div class="cards">${R.map(t=>`<a class="tcard" href="#${t.id}"><span class="tt">${esc(t.title)}</span><span class="ts">${meta(t)}</span></a>`).join("")}</div></section>`};
+  return `<section class="lang"><div class="lh"><h2>${l}</h2><a class="more" href="#textos-${slug(l)}">Tots els textos de ${l.toLowerCase()} (${L.length})</a></div><div class="cards">${R.map(t=>`<a class="tcard" href="#${t.id}"><span class="tt">${esc(t.title)}</span><span class="ts">${meta(t)}</span>${ambP(t)}</a>`).join("")}</div></section>`};
  panel.innerHTML=`${LANGS.map(group).join("")}
  <h2>El mètode</h2><ol class="notes method"><li><b>Oracions.</b> Separa el text per punts: una oració per línia.</li><li><b>Separadors.</b> Busca els verbs conjugats i les paraules que separen frases.</li><li><b>Frases simples.</b> Marca-les al text i numera-les.</li><li><b>Llista de frases.</b> Escriu-les una per línia.</li><li><b>Frases independents.</b> Converteix les subordinades i els participis en oracions simples.</li><li><b>Graella.</b> Per a cada frase: casos possibles, cas que és aquí, funció, significat i traducció en tres passos.</li><li><b>Traducció.</b> Torna a lligar-ho tot en un català natural.</li></ol>`}
 let IX={lang:"",q:""};
@@ -101,7 +107,7 @@ function index(l){CURT=null;nav.hidden=true;nav.innerHTML="";document.getElement
  drawIx();document.getElementById("ixq").addEventListener("input",e=>{IX.q=e.target.value;drawIx()})}
 function drawIx(){const q=IX.q.trim().toLowerCase();
  const L=TEXTS.filter(t=>(!IX.lang||t.lang==IX.lang)&&(!q||[t.title,t.autor,t.prova,t.source].join(" ").toLowerCase().includes(q)));
- document.getElementById("ixl").innerHTML=L.length?`<table class="ix stack"><thead><tr><th>Text</th><th>Autor</th><th>Prova</th><th>Llengua</th></tr></thead><tbody>${L.map(t=>`<tr><td><a href="#${t.id}">${esc(t.title)}</a></td><td>${esc(t.autor||"")}</td><td>${esc(t.prova||"")}</td><td>${t.lang}</td></tr>`).join("")}</tbody></table>`:`<p class="hint">Cap text no coincideix amb la cerca.</p>`}
+ document.getElementById("ixl").innerHTML=L.length?`<table class="ix stack"><thead><tr><th>Text</th><th>Autor</th><th>Prova</th><th>Llengua</th></tr></thead><tbody>${L.map(t=>`<tr><td><a href="#${t.id}">${esc(t.title)}</a>${ambP(t)}</td><td>${esc(t.autor||"")}</td><td>${esc(t.prova||"")}</td><td>${t.lang}</td></tr>`).join("")}</tbody></table>`:`<p class="hint">Cap text no coincideix amb la cerca.</p>`}
 function route(){const id=(location.hash||"").slice(1),T=TEXTS.find(t=>t.id==id);
  if(id=="textos"||id.startsWith("textos-")){const l=LANGS.find(x=>"textos-"+slug(x)==id);index(l);return}
  if(!T){home();return}
@@ -125,6 +131,7 @@ document.addEventListener("click",e=>{
  const f=e.target.closest("[data-f]");if(f){openF(f.dataset.f);return}
  const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
  if(a=="orac")st.orac=true;else if(a=="sep")st.sep=true;else if(a=="indep")st.indep=true;else if(a=="list")st.list=true;else if(a=="hint")st.hint=true;else if(a=="units")st.units=true;else if(a=="full")st.full=true;else if(a=="fs")st.fs=(st.fs||0)+1;
+ else if(a=="preg")(st.preg||(st.preg=new Set())).add(+b.dataset.i);
  else if(a=="stage"){const i=b.dataset.i;st.stage[i]=(st.stage[i]||0)+1}
  const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(e){}
 });
