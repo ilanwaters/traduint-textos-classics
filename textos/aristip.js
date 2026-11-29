@@ -2,9 +2,6 @@
    Font: EvAU 2022-2023, Universidades Públicas de la Comunidad de Madrid, Griego II, text A. Adaptat de Diògenes Laerci, Vides dels filòsofs 2.69.3
    Format: vegeu README.md */
 registraFitxes({
-  "c-aristip": {k:"c", t:"Aristip de Cirene", h:`<p>Filòsof grec (c. 435 – c. 356 aC), nascut a Cirene, al nord d'Àfrica, i deixeble de Sòcrates. Va fundar l'escola cirenaica, que considerava el plaer el bé més alt.</p><p>Va passar temporades a la cort del tirà Dionís de Siracusa, on era famós per les seves respostes enginyoses.</p>`},
-  "c-dionis": {k:"c", t:"Dionís de Siracusa", h:`<p>Nom de dos tirans de Siracusa, a Sicília, al segle IV aC: Dionís I el Vell i el seu fill, Dionís II. A la seva cort hi van passar filòsofs com Plató i Aristip.</p>`},
-  "c-diogenes": {k:"c", t:"Diògenes Laerci", h:`<p>Autor grec del segle III dC. A les <i>Vides i opinions dels filòsofs il·lustres</i>, en deu llibres, recull la vida, les idees i moltes anècdotes dels filòsofs grecs, de Tales a Epicur.</p>`},
   "g-intind": {k:"g", t:"Interrogatives indirectes", h:`<p>Són preguntes que depenen d'un verb de preguntar, dir o saber: «li va preguntar <b>per què</b> els filòsofs van a casa dels rics».</p><p>Comencen amb un interrogatiu (<i>τίς, τί, διὰ τί, πῶς, ποῦ</i>…) o amb <i>εἰ</i> («si»). Fan de complement directe del verb del qual depenen.</p>`}
 });
 registraText({

@@ -3,12 +3,37 @@
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fl=(id,txt)=>`<a class="${id[0]}" data-f="${id}">${txt}</a>`;
-let TEXT,SEPNOTES,VOCAB,UNITS,UMAP,UVOC,FULLTR,LINKS,INDEP,LAB,STEPS,CURT=null,st={};
+/* ---- Diccionari de cultura: enllaços automàtics ----
+   Les paraules es comparen sense accents, esperits ni majúscules, i es proven grups de fins a 3 paraules
+   (per a formes com «Diògenes Laerci»). */
+const norm=w=>w.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/ς/g,"σ");
+const FMAP=new Map();for(const e of Object.values(ENTRADES))for(const f of e.formes)FMAP.set(f.split(/\s+/).map(norm).join(" "),e.id);
+const WRE=/[\p{L}\p{M}]+(?:·[\p{L}\p{M}]+)*/gu;
+function findForms(str,skip){const T=[...str.matchAll(WRE)],out=[];
+ for(let i=0;i<T.length;i++){for(let n=Math.min(3,T.length-i);n>=1;n--){
+  let ok=true;for(let j=i;j<i+n-1;j++)if(!/^\s+$/.test(str.slice(T[j].index+T[j][0].length,T[j+1].index))){ok=false;break}
+  if(!ok)continue;const id=FMAP.get(T.slice(i,i+n).map(t=>norm(t[0])).join(" "));
+  if(id&&id!==skip){out.push({a:T[i].index,b:T[i+n-1].index+T[i+n-1][0].length,id});i+=n-1;break}}}
+ return out}
+/* Enllaça les formes dins d'un HTML. mode "popup" (als textos: obre la finestreta) o "nav" (a les entrades: hi porta).
+   once: només la primera vegada de cada entrada (comparteix el Set «used» entre blocs). skip: id que no s'enllaça mai. */
+function autoLink(html,o={}){if(!FMAP.size)return html;const tpl=document.createElement("template");tpl.innerHTML=html;const used=o.used||new Set();
+ const W=document.createTreeWalker(tpl.content,NodeFilter.SHOW_TEXT),nodes=[];while(W.nextNode())nodes.push(W.currentNode);
+ for(const nd of nodes){if(nd.parentElement&&nd.parentElement.closest("a,h1,h2,h3,.btn"))continue;
+  const M=findForms(nd.data,o.skip).filter(m=>!(o.once&&used.has(m.id)));if(!M.length)continue;
+  const fr=document.createDocumentFragment();let pos=0;const seen=new Set();
+  for(const m of M){if(o.once&&(used.has(m.id)||seen.has(m.id)))continue;seen.add(m.id);if(o.once)used.add(m.id);
+   fr.append(nd.data.slice(pos,m.a));const a=document.createElement("a");a.className="c";a.textContent=nd.data.slice(m.a,m.b);
+   if(o.mode=="nav")a.href="#cultura-"+m.id;else a.dataset.f="c-"+m.id;fr.append(a);pos=m.b}
+  fr.append(nd.data.slice(pos));nd.replaceWith(fr)}
+ return tpl.innerHTML}
+const lk=(html,once)=>autoLink(html,{mode:"popup",once});
+let TEXT,SEPNOTES,VOCAB,UNITS,UMAP,UVOC,FULLTR,LINKS,INDEP,LAB,STEPS,CURT=null,st={};const SAVED={};
 function load(T){CURT=T;const O=T.order||T.units.map((u,i)=>i);
  TEXT=T.text;SEPNOTES=T.sepnotes;VOCAB=T.vocab;FULLTR=T.fulltr;LINKS=T.links;LAB=T.lab;
  UNITS=O.map(k=>T.units[k]);UVOC=O.map(k=>T.uvoc[k]);INDEP=O.map(k=>T.indep[k]);
  UMAP=T.umap.map(p=>p.map(v=>O.indexOf(v-1)+1));
- st={step:0,seen:new Set([0]),sep:false,units:false,stage:{}};
+ st=SAVED[T.id]||(SAVED[T.id]={step:0,seen:new Set([0]),sep:false,units:false,stage:{}});
  STEPS=[["Text",rText],["Instruccions",rInstr],["1. Oracions",rOrac],["2. Separadors",rSep],["3. Frases simples",rUnits],["4. Llista de frases",rList],["5. Frases independents",rIndep],...UNITS.map((u,i)=>[`Frase ${LAB[i]}`,()=>rUnit(i)]),["7. Traducció",rFull],...(T.preguntes&&T.preguntes.length?[["8. Preguntes",rPreg]]:[])];}
 
 function textHTML(mode){return TEXT.map((p,pi)=>`<p class="num"><span class="pn">${pi+1}</span><span>${p.map(([w,m])=>{let s=esc(w);
@@ -17,9 +42,9 @@ function textHTML(mode){return TEXT.map((p,pi)=>`<p class="num"><span class="pn"
  return s}).join(" ")}</span></p>`).join("")}
 
 function rText(){return `<h2>El text</h2>
-<div class="la"><p>${TEXT.map(p=>p.map(([w])=>esc(w)).join(" ")).join(" ")}</p></div>
+<div class="la"><p>${lk(TEXT.map(p=>p.map(([w])=>esc(w)).join(" ")).join(" "))}</p></div>
 ${CURT.notes?`<ol class="notes exn">${CURT.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ol>`:""}
-<div class="card"><h3>Context</h3><p style="margin:0">${esc(CURT.context)}</p><p class="hint" style="margin:8px 0 0">${CURT.sourceLink?fl(CURT.sourceLink,esc(CURT.source)):esc(CURT.source)}</p></div>`}
+<div class="card"><h3>Context</h3><p style="margin:0">${lk(esc(CURT.context),true)}</p><p class="hint" style="margin:8px 0 0">${CURT.sourceLink?fl(CURT.sourceLink,esc(CURT.source)):esc(CURT.source)}</p></div>`}
 
 function rInstr(){return `<h2>Com treballarem aquest text</h2>
 <p class="lead">L'objectiu és dividir el text en unitats simples, fàcils de traduir. Ho farem a poc a poc.</p>
@@ -61,7 +86,7 @@ function rUnit(i){const u=UNITS[i],s=st.stage[i]||0;
  const td=(v,on,cs,al)=>`<td${cs>1?` colspan="${cs}"`:""}${al?` style="text-align:left"`:""} class="${on?"r":"e"}${on&&!done?" fade":""}">${on?esc(v):""}</td>`;
  const line=(it,idx)=>{const on=s>idx,k=it[1];if(typeof k=="string")return `<tr><th scope="row">${it[0]}</th>${td(u.tr[+k[1]],on,n,1)}</tr>`;
   let c="";for(let j=0;j<n;j++){let cs=1;if(k==3){while(j+cs<n&&R[j+cs][3]==="")cs++}c+=td(k==3?R[j][3].replace(/ →$/,""):R[j][k],on,cs);j+=cs-1}return `<tr><th scope="row">${it[0]}</th>${c}</tr>`};
- const head=`<tr><th scope="row">Paraules</th>${R.map(r=>`<td class="w">${r[5]?fl(r[5],esc(r[0])):esc(r[0])}</td>`).join("")}</tr>`;
+ const head=`<tr><th scope="row">Paraules</th>${R.map(r=>`<td class="w">${r[5]?fl(r[5],esc(r[0])):lk(esc(r[0]))}</td>`).join("")}</tr>`;
  const body=ITEMS.filter((it,idx)=>idx<=s).map((it,idx)=>line(it,idx)).join("");
  const task=done?TASKS[ITEMS.length]:TASKS[s];
  const voc=UVOC[i].map(k=>VOCAB.find(v=>v[0].split(/[ ,]/)[0]==k)).filter(Boolean);
@@ -70,7 +95,7 @@ function rUnit(i){const u=UNITS[i],s=st.stage[i]||0;
  ${voc.length?`<details class="card"><summary><h3 style="display:inline">Vocabulari de la frase</h3></summary><dl class="voc" style="margin-top:10px">${voc.map(v=>`<dt>${esc(v[0])}</dt><dd>${esc(v[1])}</dd>`).join("")}</dl></details>`:""}
  <div class="task fade" aria-live="polite">${task}</div>
  <div class="scroll"><table class="gr">${head}${body}</table></div>
- ${s>=3?`<div class="card"><h3>Observacions</h3><ul class="notes">${u.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></div>`:""}
+ ${s>=3?`<div class="card"><h3>Observacions</h3><ul class="notes">${(()=>{const used=new Set();return u.notes.map(n=>`<li>${autoLink(esc(n),{mode:"popup",once:true,used})}</li>`).join("")})()}</ul></div>`:""}
  ${done?"":`<div class="btns"><button class="btn pri" data-act="stage" data-i="${i}">Accepta</button></div>`}`}
 
 function rFull(){const s=st.fs||0,O=CURT.otr;
@@ -79,7 +104,7 @@ function rFull(){const s=st.fs||0,O=CURT.otr;
  let body="";
  if(s<=1)body=`<div class="card">${UNITS.map((u,i)=>`<div class="unit tr2" style="cursor:default"><span class="n">${LAB[i]}</span><span class="t">${esc(u.txt)}</span>${s>=1?`<span class="k r fade">${esc(u.tr[2])}</span>`:""}</div>`).join("")}</div>`;
  else if(s<=3)body=`<div class="card">${TEXT.map((p,pi)=>`<div class="unit" style="cursor:default"><span class="n">${pi+1}</span><span class="t">${p.map(([w])=>esc(w)).join(" ")}</span>${s>=3?`<span class="k r fade" style="font-size:16px">${esc(O[pi])}</span>`:""}</div>`).join("")}</div>`;
- else body=`<div class="la"><p>${TEXT.map(p=>p.map(([w])=>esc(w)).join(" ")).join(" ")}</p></div>${s>=5?`<div class="card fade"><p style="font:20px/1.6 'EB Garamond',serif;margin:0;color:var(--red)">${esc(FULLTR)}</p></div>`:""}`;
+ else body=`<div class="la"><p>${TEXT.map(p=>p.map(([w])=>esc(w)).join(" ")).join(" ")}</p></div>${s>=5?`<div class="card fade"><p style="font:20px/1.6 'EB Garamond',serif;margin:0;color:var(--red)">${lk(esc(FULLTR),true)}</p></div>`:""}`;
  return `<h2>${s<=1?"Tradueix les frases simples":s<=3?"Torna a muntar les oracions":"El text sencer"}</h2>
 ${task?`<details class="task"><summary>Al paper</summary><div class="tb">${task}</div></details>`:""}${body}
 ${btn?`<div class="btns"><button class="btn pri" data-act="fs">${btn}</button></div>`:""}`}
@@ -108,7 +133,9 @@ function genMenu(cur){CURT=null;nav.hidden=false;nav.classList.add("gen");nav.cl
   return grp(l,"mg",LLENG[l],lv,C&&C.llengua==l)};
  const sb=LLICONS.find(x=>x.id=="sobre");
  nav.innerHTML=`<button class="menubtn" aria-expanded="false" data-menu="1">Menú</button><div class="genlist">`+it("","Inici")+it("textos","Textos")+it("metode","El mètode")+
-  LANGS.map(lang).join("")+it("sobre",sb?sb.titol:"Qui som i per què")+`</div>`}
+  LANGS.map(lang).join("")+
+  grp("Cultura","mg","Cultura",it("cultura","Totes les entrades (A–Z)")+CATEGORIES.map(c=>it("cultura-cat-"+c.id,c.nom)).join(""),cur.startsWith("cultura"))+
+  it("sobre",sb?sb.titol:"Qui som i per què")+`</div>`}
 function home(){genMenu("");
  setHead("Llatí i grec","Traduint textos clàssics","Traduir textos de llatí i grec de la PAU, pas a pas.");
  const group=l=>{const L=TEXTS.filter(t=>t.lang==l);if(!L.length)return"";const R=L.slice(-4).reverse();
@@ -119,6 +146,35 @@ function metode(){genMenu("metode");const L=LLICONS.find(x=>x.id=="metode");setH
 function sobre(){genMenu("sobre");const L=LLICONS.find(x=>x.id=="sobre");setHead(HOMEA,L?L.titol:"Qui som i per què","");
  panel.innerHTML=L?`<div class="llico">${L.html}</div>`:`<p>Properament.</p>`}
 function llico(L){genMenu(L.id);setHead(HOMEA,L.titol,`${LLENG[L.llengua]} · Nivell ${L.nivell}. ${NIVELLS[L.nivell]||""}`);panel.innerHTML=`<div class="llico">${L.html}</div>`}
+/* ---- Diccionari de cultura: pàgines ---- */
+const CATID=nom=>(CATEGORIES.find(c=>c.nom==nom)||{}).id;
+const ENTS=()=>Object.values(ENTRADES).sort((a,b)=>a.titol.localeCompare(b.titol,"ca"));
+const lletra=t=>norm(t.replace(/^(el|la|els|les|l')\s*/i,"")).charAt(0).toUpperCase();
+const ccard=e=>{const im=e.imatges[0];return `<a class="ccard" href="#cultura-${e.id}">${im?`<img src="img/cultura/${esc(im.fitxer)}" alt="" loading="lazy">`:""}<span><span class="tt">${esc(e.titol)}</span><span class="ts">${esc(e.resum)}</span></span></a>`};
+let APAREIX=null;
+function apareix(id){if(!APAREIX){APAREIX={};for(const T of TEXTS){const ids=new Set();
+  const str=[T.title,T.context,T.fulltr,...(T.otr||[]),T.text.map(p=>p.map(w=>w[0]).join(" ")).join(" "),...T.units.map(u=>u.rows.map(r=>r[0]).join(" "))].join(" \n ");
+  for(const m of findForms(str))ids.add(m.id);
+  for(const m of JSON.stringify(T).matchAll(/"c-([a-z0-9-]+)"/g))ids.add(m[1]);
+  for(const k of ids)(APAREIX[k]=APAREIX[k]||[]).push(T)}}
+ return APAREIX[id]||[]}
+let CX={cat:"",q:""};
+function cultIndex(){genMenu("cultura");setHead(HOMEA,"Diccionari de cultura",`${Object.keys(ENTRADES).length} entrades · totes, de la A a la Z`);
+ panel.innerHTML=`<div class="ixbar"><input type="search" id="cxq" placeholder="Cerca un nom, un lloc, una obra…" value="${esc(CX.q)}" aria-label="Cerca"><select id="cxc" aria-label="Categoria"><option value="">Totes les categories</option>${CATEGORIES.map(c=>`<option value="${esc(c.nom)}"${CX.cat==c.nom?" selected":""}>${esc(c.nom)}</option>`).join("")}</select></div><div id="cxl"></div>`;
+ drawCx();document.getElementById("cxq").addEventListener("input",e=>{CX.q=e.target.value;drawCx()});document.getElementById("cxc").addEventListener("change",e=>{CX.cat=e.target.value;drawCx()})}
+function drawCx(){const q=norm(CX.q.trim());
+ const L=ENTS().filter(e=>(!CX.cat||e.categoria==CX.cat)&&(!q||norm([e.titol,e.resum,e.categoria,...e.formes].join(" ")).includes(q)));
+ const G={};for(const e of L)(G[lletra(e.titol)]=G[lletra(e.titol)]||[]).push(e);
+ document.getElementById("cxl").innerHTML=L.length?Object.keys(G).sort((a,b)=>a.localeCompare(b,"ca")).map(k=>`<h2 class="az">${k}</h2><ul class="azl">${G[k].map(e=>`<li><a href="#cultura-${e.id}">${esc(e.titol)}</a>${e.categoria?`<span class="ambp">${esc(e.categoria)}</span>`:""}<span class="ts">${esc(e.resum)}</span></li>`).join("")}</ul>`).join(""):`<p class="hint">Cap entrada no coincideix amb la cerca.</p>`}
+function cultCat(c){genMenu("cultura-cat-"+c.id);setHead(HOMEA,c.nom,"Diccionari de cultura");const L=ENTS().filter(e=>e.categoria==c.nom);
+ panel.innerHTML=`${c.intro?`<p class="lead">${esc(c.intro)}</p>`:""}${L.length?`<div class="ccards">${L.map(ccard).join("")}</div>`:`<p class="hint">Encara no hi ha entrades en aquesta categoria.</p>`}<p class="hint"><a href="#cultura" class="tl">Totes les entrades (A–Z)</a></p>`}
+function entrada(e){const ci=CATID(e.categoria);genMenu(ci?"cultura-cat-"+ci:"cultura");setHead(HOMEA,e.titol,e.categoria?`Diccionari de cultura · ${e.categoria}`:"Diccionari de cultura");
+ const A=apareix(e.id),Rl=e.relacionades.map(k=>ENTRADES[k]).filter(Boolean);
+ panel.innerHTML=`${e.imatges.length?`<div class="cfigs">${e.imatges.map(im=>`<figure class="cimg"><img src="img/cultura/${esc(im.fitxer)}" alt="${esc(im.peu||e.titol)}"><figcaption>${im.peu||""}</figcaption></figure>`).join("")}</div>`:""}
+ <div class="llico">${autoLink(e.html,{mode:"nav",once:true,skip:e.id})}</div>
+ ${A.length?`<h3 class="csec">Apareix a</h3><ul class="notes">${A.map(T=>`<li><a href="#${T.id}" class="tl">${esc(T.title)}</a> <span class="ts">${esc(meta(T))} · ${T.lang}</span></li>`).join("")}</ul>`:""}
+ ${Rl.length?`<h3 class="csec">Entrades relacionades</h3><div class="ccards">${Rl.map(ccard).join("")}</div>`:""}
+ <p class="hint" style="margin-top:22px">${ci?`<a href="#cultura-cat-${ci}" class="tl">${esc(e.categoria)}</a> · `:""}<a href="#cultura" class="tl">Totes les entrades (A–Z)</a></p>`}
 let IX={lang:"",q:""};
 function index(l){genMenu("textos");IX.lang=l||"";
  setHead(HOMEA,"Índex de textos",`${TEXTS.length} textos de llatí i grec`);
@@ -131,6 +187,9 @@ function route(){const id=(location.hash||"").slice(1),T=TEXTS.find(t=>t.id==id)
  if(id=="textos"||id.startsWith("textos-")){const l=LANGS.find(x=>"textos-"+slug(x)==id);index(l);return}
  if(id=="metode"){metode();return}
  if(id=="sobre"){sobre();return}
+ if(id=="cultura"){cultIndex();return}
+ if(id.startsWith("cultura-cat-")){const c=CATEGORIES.find(x=>"cultura-cat-"+x.id==id);if(c){cultCat(c);return}}
+ if(id.startsWith("cultura-")&&ENTRADES[id.slice(8)]){entrada(ENTRADES[id.slice(8)]);return}
  const Ll=LLICONS.find(x=>x.id==id);if(Ll){llico(Ll);return}
  if(!T){home();return}
  if(CURT!==T){load(T);document.getElementById("h1").textContent=T.title;document.getElementById("sub").textContent="";
@@ -162,7 +221,11 @@ document.addEventListener("click",e=>{
 });
 panel.addEventListener("toggle",e=>{const d=e.target;if(!d.dataset||d.dataset.po===undefined)return;const S=st.po||(st.po=new Set());d.open?S.add(+d.dataset.po):S.delete(+d.dataset.po)},true);
 const modal=document.getElementById("modal"),mbox=document.getElementById("mbox");
-function openF(id){const f=FITXES[id];if(!f)return;mbox.className="box "+f.k;mbox.innerHTML=`<div class="kind">${f.k=="g"?"Gramàtica":"Cultura"}</div><h2>${esc(f.t)}</h2>${f.h}<div class="btns"><button class="btn" data-close="1">Tanca</button></div>`;modal.classList.add("open");mbox.querySelector("[data-close]").focus()}
+function openF(id){
+ if(id.startsWith("c-")){const e=ENTRADES[id.slice(2)];if(!e)return;const im=e.imatges[0];mbox.className="box c";
+  mbox.innerHTML=`<div class="kind">Cultura${e.categoria?" · "+esc(e.categoria):""}</div><h2>${esc(e.titol)}</h2>${im?`<figure class="cimg"><img src="img/cultura/${esc(im.fitxer)}" alt="${esc(im.peu||e.titol)}"><figcaption>${im.peu||""}</figcaption></figure>`:""}<p>${esc(e.resum)}</p><div class="btns"><a class="btn pri" href="#cultura-${e.id}" data-close="1">Llegeix l'entrada completa</a><button class="btn" data-close="1">Tanca</button></div>`;
+  modal.classList.add("open");mbox.querySelector("[data-close]").focus();return}
+const f=FITXES[id];if(!f)return;mbox.className="box "+f.k;mbox.innerHTML=`<div class="kind">${f.k=="g"?"Gramàtica":"Cultura"}</div><h2>${esc(f.t)}</h2>${f.h}<div class="btns"><button class="btn" data-close="1">Tanca</button></div>`;modal.classList.add("open");mbox.querySelector("[data-close]").focus()}
 modal.addEventListener("click",e=>{if(e.target==modal||e.target.closest("[data-close]")){e.stopPropagation();modal.classList.remove("open")}});
 document.addEventListener("keydown",e=>{if(e.key=="Escape")modal.classList.remove("open")});
 route();

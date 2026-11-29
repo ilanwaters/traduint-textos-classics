@@ -163,3 +163,23 @@ nav.steps.gen details.mn a{padding-left:42px;font-weight:400}
 /* Alineació: el text de les entrades fixes i de les lliçons comença on comença el dels títols plegables */
 nav.steps.gen .genlist>a{padding-left:calc(12px + .9em + 6px)}
 nav.steps.gen details.mn a{padding-left:calc(24px + 13.5px * .9 + 6px)}
+/* Diccionari de cultura */
+nav.steps.gen details.mg>a{padding-left:calc(24px + 13.5px * .9 + 6px);font-weight:400}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.ccards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:10px 0}
+.ccard{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:10px;color:inherit;text-decoration:none;background:var(--bg)}
+.ccard:hover{border-color:var(--gold)}
+.ccard img{width:64px;height:64px;object-fit:cover;border-radius:6px;flex:none}
+.ccard .tt{display:block;font:600 19px/1.2 "EB Garamond",serif;margin-bottom:3px}
+.ccard .ts,.azl .ts,.notes .ts{color:var(--mut);font-size:14px}
+.azl{list-style:none;margin:0;padding:0}
+.azl li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+.azl li a{color:inherit;font:600 18px "EB Garamond",serif;text-decoration:none}.azl li a:hover{color:var(--terra)}
+.azl .ts{flex-basis:100%}
+h2.az{font-size:24px;color:var(--gold);margin:20px 0 2px;border-bottom:1px solid var(--line);padding-bottom:2px}
+.ixbar select{font:15px "Source Sans 3";min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.cfigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:10px 0 6px}
+figure.cimg{margin:0 0 10px}figure.cimg img{display:block;width:100%;max-height:420px;object-fit:contain;border-radius:8px;background:var(--pan)}
+figure.cimg figcaption{color:var(--mut);font-size:13.5px;margin-top:4px}
+#modal figure.cimg img{max-height:240px}
+h3.csec{margin-top:26px}

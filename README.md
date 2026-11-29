@@ -10,10 +10,12 @@ Web: https://ilanwaters.github.io/traduint-textos-classics/
 ```
 index.html            pàgina base: capçalera, menú i la llista de scripts
 css/estils.css        estils
-js/registre.js        crea TEXTS, FITXES i LLICONS (es carrega primer)
+js/registre.js        crea TEXTS, FITXES, LLICONS, ENTRADES i CATEGORIES (es carrega primer)
 js/motor.js           dibuixa les pantalles; no cal tocar-lo per afegir textos
 fitxes/gramatica.js   fitxes de gramàtica (claus g-…)
-fitxes/cultura.js     fitxes de cultura (claus c-…)
+cultura/*.js          entrades del Diccionari de cultura (un fitxer per entrada)
+cultura/categories.js categories del Diccionari, amb la seva introducció
+img/cultura/          imatges de les entrades
 textos/*.js           un fitxer per text
 llicons/llati/*.js    lliçons d'introducció al llatí
 llicons/grec/*.js     lliçons d'introducció al grec
@@ -42,6 +44,9 @@ Les pàgines generals tenen un menú lateral. Al mòbil, el menú s'obre amb el 
 | `#textos`, `#textos-llati`, `#textos-grec` | Índex de textos |
 | `#metode` | El mètode (contingut a `llicons/metode.js`) |
 | `#llati-…`, `#grec-…` | Lliçons d'introducció (vegeu a sota) |
+| `#cultura` | Diccionari de cultura: totes les entrades (A–Z), amb cercador i filtre per categoria |
+| `#cultura-cat-<categoria>` | Una categoria: `#cultura-cat-mitologia`, `#cultura-cat-autors-i-obres`… |
+| `#cultura-<id>` | Una entrada: `#cultura-dedal` |
 | `#sobre` | Qui som i per què (contingut a `llicons/sobre.js`) |
 | `#<id del text>` | Un text |
 
@@ -70,13 +75,41 @@ Per afegir una lliçó nova, crea el fitxer i afegeix-ne la línia a `index.html
 
 `llicons/metode.js` i `llicons/sobre.js` fan servir el mateix format amb `llengua: "general"`: no surten als grups del menú, sinó a les seves entrades fixes.
 
+## Diccionari de cultura
+
+Cada entrada és un fitxer a `cultura/` (per exemple `cultura/dedal.js`), que s'afegeix a `index.html` al bloc del Diccionari:
+
+```js
+registraEntrada({
+  id: "dedal",                         // adreça: .../#cultura-dedal
+  titol: "Dèdal",
+  categoria: "Mitologia",              // una de les de cultura/categories.js
+  formes: ["Dèdal", "Daedalus", "Daedalum", "Δαίδαλος", "Δαίδαλον"],
+  resum: "Arquitecte i inventor mític…", // 2-3 línies: fitxes petites, índex i finestreta
+  html: `<p>…</p>`,                    // text complet de l'entrada
+  imatges: [{fitxer: "dedal-vas.jpg", peu: "Dèdal i Ícar en un vas grec."}], // fitxers a img/cultura/
+  relacionades: ["icar", "minos", "laberint"] // id d'altres entrades
+});
+```
+
+**Categories** (a `cultura/categories.js`, amb `id`, `nom` i `intro` opcional): Mitologia, Religió, Història, Art, Autors i obres, Llocs i Vida quotidiana. Cada una té la seva pàgina (`#cultura-cat-<id>`) amb la introducció i les entrades com a fitxes petites (títol, resum i la primera imatge en petit).
+
+**Formes i enllaços automàtics.** `formes` són les paraules (llatines, gregues o catalanes) que s'enllacen a l'entrada. Cal posar-hi les formes declinades que surtin als textos (`Daedalus`, `Daedalum`…). La comparació no té en compte majúscules, accents ni esperits, i accepta formes de fins a tres paraules (`"Diògenes Laerci"`).
+
+- **Als textos** s'enllacen al text original (pas «Text»), al context i a la font, a les paraules de les graelles i a les observacions, i a la traducció final. En clicar-les surt una finestreta amb el títol, el resum, la primera imatge i el botó «Llegeix l'entrada completa».
+- **Dins de les entrades** s'enllacen només la primera vegada que surten, i mai a l'entrada mateixa. Hi porten directament.
+
+**Generat automàticament:** «Apareix a» (els textos on surt alguna de les formes, o que enllacen l'entrada amb `c-<id>`) i els grups de l'índex A–Z.
+
+**Enllaços antics.** Les claus `c-<id>` (a `sourceLink` i a la sisena columna de les graelles) continuen funcionant i obren la finestreta de l'entrada `<id>`. Si un fitxer de text porta encara una fitxa de cultura amb `registraFitxes({"c-…": {k:"c", t, h}})`, es converteix sola en una entrada sense categoria (només surt a l'índex A–Z), tret que ja n'hi hagi una amb el mateix id. El millor és passar-la a `cultura/`.
+
 ## Format d'un text
 
 | Camp | Què és |
 |---|---|
 | `id`, `lang`, `title` | identificador, llengua (`Llatí` o `Grec`) i títol |
 | `autor`, `prova` | línia curta de la portada i de l'índex: «Eutropi · PAU 2021 · Comunitat Valenciana» |
-| `source`, `sourceLink` | font i, si n'hi ha, fitxa de cultura que s'obre en clicar-la |
+| `source`, `sourceLink` | font i, si n'hi ha, entrada de cultura (`c-<id>`) que s'obre en clicar-la |
 | `context` | paràgraf de context de la primera pantalla |
 | `notes` | (opcional) notes de l'examen |
 | `text` | una llista per oració; cada paraula és `["forma"]` o `["forma","marca"]`. Marca `"v"`: verb conjugat; `"s"`: element de separació |
@@ -84,7 +117,7 @@ Per afegir una lliçó nova, crea el fitxer i afegeix-ne la línia a `index.html
 | `vocab` | `["enunciat","significat"]` |
 | `units` | les frases simples, en l'ordre en què apareixen al text |
 | `units[].type` | `["princ","Principal"]`, `["sub","Subordinada de relatiu"]`, `["part","Ablatiu absolut"]`… |
-| `units[].rows` | graella: `[paraula, casos possibles, cas que és aquí, funció, significat, fitxa?]`. Una funció buida (`""`) s'uneix a la cel·la anterior; si la funció acaba amb ` →`, la fletxa no es mostra |
+| `units[].rows` | graella: `[paraula, casos possibles, cas que és aquí, funció, significat, fitxa?]` (fitxa de gramàtica `g-…` o entrada de cultura `c-<id>`; si no n'hi ha, la paraula s'enllaça sola si és una forma del Diccionari). Una funció buida (`""`) s'uneix a la cel·la anterior; si la funció acaba amb ` →`, la fletxa no es mostra |
 | `units[].notes`, `units[].tr` | observacions i traducció `[literal, ajustada, natural]` |
 | `umap` | per a cada paraula de `text`, el número (1, 2…) de la frase simple a què pertany |
 | `uvoc` | per a cada frase simple, les paraules del vocabulari (la primera paraula de l'enunciat) |
@@ -92,7 +125,7 @@ Per afegir una lliçó nova, crea el fitxer i afegeix-ne la línia a `index.html
 | `lab` | etiquetes de les frases simples, en l'ordre d'anàlisi: `1a`, `1b`, `2a`… |
 | `indep`, `indepTask` | versió independent de cada frase `[frase, regla]` i instrucció de la pantalla |
 | `otr`, `fulltr` | traducció de cada oració i del text sencer |
-| `links` | (opcional) paraules del text enllaçades a fitxes |
+| `links` | (opcional, en desús) ja no es fa servir: les paraules de cultura s'enllacen soles a partir de les `formes` del Diccionari |
 | `preguntes` | (opcional) preguntes de l'examen. Si n'hi ha, apareix el pas «8. Preguntes» i l'etiqueta «amb preguntes» a la portada i a l'índex. Vegeu a sota |
 
 ### Preguntes d'examen
