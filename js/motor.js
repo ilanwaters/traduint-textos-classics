@@ -90,7 +90,7 @@ function home(){CURT=null;nav.hidden=true;nav.innerHTML="";document.getElementBy
  <h2>El mètode</h2><ol class="notes method"><li><b>Separadors.</b> Busca els verbs conjugats i les paraules que separen frases.</li><li><b>Frases simples.</b> Marca-les al text i numera-les.</li><li><b>Llista de frases.</b> Escriu-les una per línia.</li><li><b>Frases independents.</b> Converteix les subordinades i els participis en oracions simples.</li><li><b>Graella.</b> Per a cada frase: casos possibles, cas que és aquí, funció, significat i traducció en tres passos.</li><li><b>Traducció.</b> Torna a lligar-ho tot en un català natural.</li></ol>`}
 let IX={lang:"",q:""};
 function index(l){CURT=null;nav.hidden=true;nav.innerHTML="";document.getElementById("layout").classList.remove("side");IX.lang=l||"";
- setHead(`<a href="#" data-home="1" style="color:inherit">← Portada</a>`,"Índex de textos",`${TEXTS.length} textos de llatí i grec`);
+ setHead(`<a href="#" data-home="1" style="color:inherit">Inici</a>`,"Índex de textos",`${TEXTS.length} textos de llatí i grec`);
  panel.innerHTML=`<div class="ixbar"><input type="search" id="ixq" placeholder="Cerca per títol, autor o prova…" value="${esc(IX.q)}" aria-label="Cerca"><div class="seg">${[["","Tots"],...LANGS.map(x=>[x,x])].map(([v,t])=>`<button data-ix="${v}" class="${IX.lang==v?"on":""}">${t}</button>`).join("")}</div></div><div id="ixl"></div>`;
  drawIx();document.getElementById("ixq").addEventListener("input",e=>{IX.q=e.target.value;drawIx()})}
 function drawIx(){const q=IX.q.trim().toLowerCase();
@@ -99,8 +99,8 @@ function drawIx(){const q=IX.q.trim().toLowerCase();
 function route(){const id=(location.hash||"").slice(1),T=TEXTS.find(t=>t.id==id);
  if(id=="textos"||id.startsWith("textos-")){const l=LANGS.find(x=>"textos-"+slug(x)==id);index(l);return}
  if(!T){home();return}
- if(CURT!==T){load(T);document.getElementById("h1").textContent=T.title;document.getElementById("sub").textContent=T.lang;
-  document.getElementById("brand").innerHTML=`<a href="#" data-home="1" style="color:inherit">← Tots els textos</a>`;nav.hidden=false}
+ if(CURT!==T){load(T);document.getElementById("h1").textContent=T.title;document.getElementById("sub").textContent="";
+  document.getElementById("brand").innerHTML=`<a href="#" data-home="1" style="color:inherit">Inici</a>`;nav.hidden=false}
  render()}
 window.addEventListener("hashchange",route);
 function render(){
