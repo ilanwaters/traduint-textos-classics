@@ -256,3 +256,20 @@ ul.htx{list-style:none;margin:8px 0 0;padding:0;font-size:15px}ul.htx li+li{marg
 .htags+ul.htx{margin-top:10px}
 .hsit{margin:22px 0 0;font-weight:600}
 .htx .ts{color:var(--mut);font-size:14px}
+/* Mapes de localització (Leaflet) */
+.cmap{position:relative;isolation:isolate;z-index:0;height:220px;border-radius:10px;border:1px solid var(--line);background:#b2c4d4;margin:10px 0 4px;overflow:hidden}
+.cmap.big{height:min(70vh,620px);min-height:340px}
+.cmapl{font-size:14px;margin:0 0 12px}
+.cmap .leaflet-container,.cmap.leaflet-container{font:14px/1.4 "Source Sans 3",system-ui,sans-serif}
+.pin span{display:block;width:22px;height:22px;margin:0 2px;border-radius:50% 50% 50% 0;background:var(--terra);border:2px solid #fff;transform:rotate(-45deg);box-shadow:0 1px 4px rgb(0 0 0/.4)}
+.pin span::after{content:"";position:absolute;left:6px;top:6px;width:6px;height:6px;border-radius:50%;background:#fff}
+.leaflet-popup-content .pt{display:block;font:600 18px/1.2 "EB Garamond",serif;margin-bottom:4px}
+.leaflet-popup-content .ps{display:block;color:#5d6168;margin-bottom:6px}
+.leaflet-popup-content a.tl{color:#9a5b4f;font-weight:600}
+.maphint{position:absolute;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;background:rgb(0 0 0/.5);color:#fff;font:600 16px "Source Sans 3";opacity:0;pointer-events:none;transition:opacity .2s}
+.maphint.on{opacity:1}
+.maplist{margin-top:14px}
+/* Mapes històrics de la guia d'història */
+figure.hmap{margin:10px 0 4px}figure.hmap img{max-height:none}
+.cmap.leaflet-container{background:#b2c4d4}.cmap.osm.leaflet-container{background:#aad3df}
+@media(max-width:600px){.cmap .leaflet-control-attribution{font-size:10.5px;line-height:1.3}}

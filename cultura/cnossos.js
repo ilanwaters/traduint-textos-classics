@@ -3,6 +3,7 @@ registraEntrada({
   "id": "cnossos",
   "titol": "Cnossos",
   "categoria": "Llocs",
+  "lloc": {"lat": 35.2978, "lng": 25.1631, "zoom": 9},
   "formes": [
     "Cnossos",
     "Knossos",

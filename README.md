@@ -17,6 +17,7 @@ cultura/*.js          entrades del Diccionari de cultura (un fitxer per entrada)
 cultura/categories.js categories del Diccionari, amb la seva introducció
 historia/*.js         guies d'història (un fitxer per història: roma.js, grecia.js)
 img/cultura/          imatges de les entrades
+img/historia/         mapes històrics de la guia d'història
 textos/*.js           un fitxer per text
 llicons/llati/*.js    lliçons d'introducció al llatí
 llicons/grec/*.js     lliçons d'introducció al grec
@@ -46,6 +47,7 @@ Les pàgines generals tenen un menú lateral. Al mòbil, el menú s'obre amb el 
 | `#metode` | El mètode (contingut a `llicons/metode.js`) |
 | `#llati-…`, `#grec-…` | Lliçons d'introducció (vegeu a sota) |
 | `#cultura` | Diccionari de cultura: totes les entrades (A–Z), amb cercador i filtre per categoria |
+| `#cultura-mapa` | Mapa dels textos: totes les entrades amb `lloc` en un mapa gran |
 | `#cultura-cat-<categoria>` | Una categoria: `#cultura-cat-mitologia`, `#cultura-cat-autors-i-obres`… |
 | `#cultura-<id>` | Una entrada: `#cultura-dedal` |
 | `#historia-roma`, `#historia-grecia` | Guia d'història: línia del temps per èpoques |
@@ -91,9 +93,16 @@ registraEntrada({
   resum: "Arquitecte i inventor mític…", // 2-3 línies: fitxes petites, índex i finestreta
   html: `<p>…</p>`,                    // text complet de l'entrada
   imatges: [{fitxer: "dedal-vas.jpg", peu: "Dèdal i Ícar en un vas grec."}], // fitxers a img/cultura/
-  relacionades: ["icar", "minos", "laberint"] // id d'altres entrades
+  relacionades: ["icar", "minos", "laberint"], // id d'altres entrades
+  lloc: {lat: 35.2978, lng: 25.1631, zoom: 9}  // (opcional) on és: mapa petit a l'entrada i xinxeta al Mapa dels textos
 });
 ```
+
+**Lloc i mapes.** Si una entrada té `lloc`, la seva pàgina mostra, després de les imatges, un mapa petit amb una xinxeta, i l'entrada surt al **Mapa dels textos** (`#cultura-mapa`), on la xinxeta obre el títol, el resum i l'enllaç a l'entrada. `zoom` va de 4 (tota la Mediterrània) a 11 (una ciutat); per a una regió, 5; per a una ciutat, 8 o 9. Les coordenades dels llocs antics es prenen de [Pleiades](https://pleiades.stoa.org) (camp *Representative point*). La finestreta de cultura dels textos no porta mapa.
+
+- Els mapes fan servir [Leaflet](https://leafletjs.com) 1.9.4, carregat des d'unpkg amb `integrity`, i només a les pàgines que tenen mapa.
+- Fons: el **Digital Atlas of the Roman Empire (DARE)**, de Johan Åhlfeldt, CC BY 4.0 (`https://dh.gu.se/tiles/imperium/{z}/{x}/{y}.png`, zoom 4-11). L'atribució surt al peu del mapa: «Mapa: Digital Atlas of the Roman Empire (DARE), CC BY 4.0», amb enllaç a https://imperium.ahlfeldt.se. El DARE no té tessel·les fora de l'Imperi (a l'Atlàntic surt el color del mar). Si no se'n carrega cap, el mapa passa sol a OpenStreetMap, amb la seva atribució.
+- Al mòbil, un dit desplaça la pàgina i dos dits mouen i amplien el mapa. A l'ordinador, la rodeta no amplia fins que no s'ha clicat el mapa.
 
 **Categories** (a `cultura/categories.js`, amb `id`, `nom` i `intro` opcional): Mitologia, Religió, Història, Art, Autors i obres, Llocs i Vida quotidiana. Cada una té la seva pàgina (`#cultura-cat-<id>`) amb la introducció i les entrades com a fitxes petites (títol, resum i la primera imatge en petit).
 
@@ -123,7 +132,9 @@ registraHistoria({
       dates: "264-146 aC",
       html: `<p>…</p>`,                // 1-2 paràgrafs curts
       entrades: ["hannibal", "fabi-maxim"], // ids del Diccionari d'aquesta època
-      textos: ["fabi-tarent"] }        // ids dels textos d'aquesta època
+      textos: ["fabi-tarent"],         // ids dels textos d'aquesta època
+      mapa: {fitxer: "puniques.png",   // (opcional) mapa històric, a img/historia/
+             peu: `Mapa: <a href="https://commons.wikimedia.org/wiki/File:…">Atlasabierto</a>, CC BY 4.0, via Wikimedia Commons.`} }
   ]
 });
 ```
@@ -132,6 +143,7 @@ registraHistoria({
 - Dins dels resums, les formes del Diccionari s'enllacen soles (la primera vegada de cada època).
 - Una entrada pot sortir en més d'una època o en totes dues guies (Tàrent hi és dues vegades). A la seva pàgina surt, al final, «Situa-ho a la Història de …: <època>», amb l'enllaç a l'època.
 - Les entrades mitològiques no hi van.
+- `mapa` (opcional): imatge a `img/historia/`, d'uns 1400 px d'ample, que surt sota el resum de l'època; en clicar-la s'obre a mida completa. Només mapes amb llicència lliure (domini públic, CC BY o CC BY-SA). El peu ha de dir l'autor, la llicència i l'enllaç a la pàgina de Commons.
 
 ## Criteris de traducció
 

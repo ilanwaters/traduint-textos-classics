@@ -3,6 +3,7 @@ registraEntrada({
   "id": "asclepi",
   "titol": "Asclepi",
   "categoria": "Religió",
+  "lloc": {"lat": 37.5983, "lng": 23.0743, "zoom": 9},
   "formes": [
     "Asclepi",
     "Asklepios",

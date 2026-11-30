@@ -210,7 +210,7 @@ function genMenu(cur){CURT=null;nav.hidden=false;nav.classList.add("gen");nav.cl
  const hist=grp("Cultura-historia","mn","Història",HISTORIES.map(h=>it("historia-"+h.id,h.titol)).join("")+it("cultura-cat-historia","Personatges i fets (A–Z)"),cur.startsWith("historia")||cur=="cultura-cat-historia");
  nav.innerHTML=`<button class="menubtn" aria-expanded="false" data-menu="1">Menú</button><div class="genlist">`+it("","Inici")+it("textos","Textos")+it("metode","El mètode")+
   LANGS.map(lang).join("")+
-  grp("Cultura","mg","Cultura",it("cultura","Totes les entrades (A–Z)")+CATEGORIES.map(c=>c.id=="historia"?hist:it("cultura-cat-"+c.id,c.nom)).join(""),cur.startsWith("cultura")||cur.startsWith("historia"))+
+  grp("Cultura","mg","Cultura",it("cultura","Totes les entrades (A–Z)")+it("cultura-mapa","Mapa dels textos")+CATEGORIES.map(c=>c.id=="historia"?hist:it("cultura-cat-"+c.id,c.nom)).join(""),cur.startsWith("cultura")||cur.startsWith("historia"))+
   it("sobre",sb?sb.titol:"Qui som i per què")+`</div>`}
 function home(){genMenu("");
  setHead("Llatí i grec","Traduint textos clàssics","Traduir textos de llatí i grec de la PAU, pas a pas.");
@@ -247,11 +247,46 @@ function cultCat(c){genMenu("cultura-cat-"+c.id);setHead(HOMEA,c.nom,"Diccionari
 function entrada(e){const ci=CATID(e.categoria);genMenu(ci?"cultura-cat-"+ci:"cultura");setHead(HOMEA,e.titol,e.categoria?`Diccionari de cultura · ${e.categoria}`:"Diccionari de cultura");
  const A=apareix(e.id),Rl=e.relacionades.map(k=>ENTRADES[k]).filter(Boolean);
  panel.innerHTML=`${e.imatges.length?`<div class="cfigs">${e.imatges.map(im=>`<figure class="cimg"><img src="img/cultura/${esc(im.fitxer)}" alt="${esc((im.peu||e.titol).replace(/<[^>]+>/g,""))}"><figcaption>${im.peu||""}</figcaption></figure>`).join("")}</div>`:""}
+ ${e.lloc?`<div class="cmap" id="cmap" role="region" aria-label="Mapa: ${esc(e.titol)}"></div><p class="hint cmapl"><a href="#cultura-mapa" class="tl">Mapa dels textos</a></p>`:""}
  <div class="llico">${autoLink(e.html,{mode:"nav",once:true,skip:e.id})}</div>
  ${A.length?`<h3 class="csec">Apareix a</h3><ul class="notes">${A.map(T=>`<li><a href="#${T.id}" class="tl">${esc(T.title)}</a> <span class="ts">${esc(meta(T))} · ${T.lang}</span></li>`).join("")}</ul>`:""}
  ${Rl.length?`<h3 class="csec">Entrades relacionades</h3><div class="ccards">${Rl.map(ccard).join("")}</div>`:""}
  ${hEpoques(e.id).map(([H,p])=>`<p class="hsit"><a href="#historia-${H.id}-${p.id}" class="tl">Situa-ho a la ${esc(H.titol)}: ${esc(p.titol)}</a></p>`).join("")}
- <p class="hint" style="margin-top:22px">${ci?`<a href="#cultura-cat-${ci}" class="tl">${esc(e.categoria)}</a> · `:""}<a href="#cultura" class="tl">Totes les entrades (A–Z)</a></p>`}
+ <p class="hint" style="margin-top:22px">${ci?`<a href="#cultura-cat-${ci}" class="tl">${esc(e.categoria)}</a> · `:""}<a href="#cultura" class="tl">Totes les entrades (A–Z)</a></p>`;
+ if(e.lloc){const el=document.getElementById("cmap");leaflet().then(L=>{if(!el.isConnected)return;
+  const m=mkMap(el).setView([e.lloc.lat,e.lloc.lng],e.lloc.zoom||7);L.marker([e.lloc.lat,e.lloc.lng],{icon:pin(),keyboard:false,title:e.titol}).addTo(m)}).catch(()=>{el.remove();document.querySelector(".cmapl")?.remove()})}}
+/* ---- Mapes de localització (camp «lloc» de les entrades) ----
+   Leaflet es carrega des del CDN només quan una pàgina té mapa. Fons: DARE; si les tessel·les fallen, OpenStreetMap.
+   Al mòbil, un dit desplaça la pàgina i dos dits mouen i amplien el mapa. */
+const LEAFLET={js:["https://unpkg.com/leaflet@1.9.4/dist/leaflet.js","sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="],
+ css:["https://unpkg.com/leaflet@1.9.4/dist/leaflet.css","sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="]};
+let LP=null;
+function leaflet(){if(window.L)return Promise.resolve(window.L);if(LP)return LP;
+ const css=new Promise(ok=>{const c=document.createElement("link");c.rel="stylesheet";[c.href,c.integrity]=LEAFLET.css;c.crossOrigin="";c.onload=c.onerror=ok;document.head.append(c)});
+ const js=new Promise((ok,ko)=>{const x=document.createElement("script");[x.src,x.integrity]=LEAFLET.js;x.crossOrigin="";x.onload=()=>ok(window.L);x.onerror=()=>{LP=null;ko()};document.head.append(x)});
+ return LP=Promise.all([js,css]).then(([L])=>L)}
+const FONS={dare:["https://dh.gu.se/tiles/imperium/{z}/{x}/{y}.png",{minNativeZoom:4,maxNativeZoom:11,maxZoom:11,attribution:'Mapa: <a href="https://imperium.ahlfeldt.se">Digital Atlas of the Roman Empire (DARE)</a>, CC BY 4.0'}],
+ osm:["https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:11,attribution:'Mapa: © <a href="https://www.openstreetmap.org/copyright">col·laboradors d\'OpenStreetMap</a>'}]};
+/* El DARE no té tessel·les fora de l'Imperi (l'Atlàntic dona 404): només es canvia a OSM si, quan la primera vista
+   ha acabat de carregar, no ha arribat cap tessel·la, o si el servidor no respon en 8 segons. El 404 deixa veure el fons (color del mar). */
+function fons(m){const l=L.tileLayer(...FONS.dare);let ok=0;l.on("tileload",()=>ok++);
+ const osm=()=>{if(!ok&&m.hasLayer(l)){m.removeLayer(l);m.getContainer().classList.add("osm");L.tileLayer(...FONS.osm).addTo(m)}};
+ l.once("load",osm);setTimeout(osm,8000);l.addTo(m)}
+const pin=()=>L.divIcon({className:"pin",html:"<span></span>",iconSize:[26,26],iconAnchor:[13,26],popupAnchor:[0,-24]});
+function mkMap(el){const touch=L.Browser.mobile||matchMedia("(pointer:coarse)").matches;
+ const m=L.map(el,{minZoom:3.5,zoomSnap:.25,zoomDelta:.5,maxZoom:11,scrollWheelZoom:false,dragging:!touch,tap:false});fons(m);
+ if(touch){const h=document.createElement("div");h.className="maphint";h.textContent="Fes servir dos dits per moure el mapa";el.append(h);let t;
+  el.addEventListener("touchmove",e=>{if(e.touches.length==1){h.classList.add("on");clearTimeout(t);t=setTimeout(()=>h.classList.remove("on"),1300)}else h.classList.remove("on")},{passive:true})}
+ else{m.on("click",()=>m.scrollWheelZoom.enable());m.on("mouseout",()=>m.scrollWheelZoom.disable())}
+ return m}
+function cultMapa(){genMenu("cultura-mapa");setHead(HOMEA,"Mapa dels textos","Diccionari de cultura");const L0=ENTS().filter(e=>e.lloc);
+ panel.innerHTML=`<p class="lead">Els llocs del Diccionari que surten als textos. Clica una xinxeta per veure'n el resum i anar a l'entrada.</p>
+ <div class="cmap big" id="cmap" role="region" aria-label="Mapa dels textos"></div>
+ <ul class="notes maplist">${L0.map(e=>`<li><a href="#cultura-${e.id}" class="tl">${esc(e.titol)}</a> <span class="ts">${esc(e.resum)}</span></li>`).join("")}</ul>`;
+ const el=document.getElementById("cmap");
+ leaflet().then(L=>{if(!el.isConnected)return;const m=mkMap(el);
+  const M=L0.map(e=>L.marker([e.lloc.lat,e.lloc.lng],{icon:pin(),title:e.titol}).bindPopup(`<b class="pt">${esc(e.titol)}</b><span class="ps">${esc(e.resum)}</span><a href="#cultura-${e.id}" class="tl">Llegeix l'entrada</a>`).addTo(m));
+  M.length?m.fitBounds(L.featureGroup(M).getBounds(),{padding:[24,24],maxZoom:6}):m.setView([40,15],4)}).catch(()=>{el.outerHTML=`<p class="hint">No s'ha pogut carregar el mapa.</p>`})}
 /* ---- Guies d'història (historia/*.js): línia del temps vertical, una època per bloc ----
    Cada època té ancoratge propi: #historia-<id>-<època>. */
 const hEpoques=id=>{const r=[];for(const H of HISTORIES)for(const p of H.epoques)if((p.entrades||[]).includes(id))r.push([H,p]);return r};
@@ -259,6 +294,7 @@ function historia(H,id){genMenu("historia-"+H.id);setHead(HOMEA,H.titol,"Cultura
  panel.innerHTML=`<p class="lead">${H.intro}</p><ol class="hline">${H.epoques.map(p=>{
   const E=(p.entrades||[]).map(k=>ENTRADES[k]).filter(Boolean),T=(p.textos||[]).map(k=>TEXTS.find(t=>t.id==k)).filter(Boolean);
   return `<li class="hep" id="historia-${H.id}-${p.id}"><h2>${esc(p.titol)}</h2><p class="hdt">${esc(p.dates)}</p><div class="llico">${autoLink(p.html,{mode:"nav",once:true})}</div>
+  ${p.mapa?`<figure class="cimg hmap"><a href="img/historia/${esc(p.mapa.fitxer)}" target="_blank" rel="noopener"><img src="img/historia/${esc(p.mapa.fitxer)}" alt="${esc("Mapa: "+p.titol)}" loading="lazy"></a><figcaption>${p.mapa.peu||""}</figcaption></figure>`:""}
   ${E.length||T.length?`<div class="hal"><p class="hk">Als textos</p>${E.length?`<div class="htags">${E.map(e=>`<a class="htag" href="#cultura-${e.id}">${esc(e.titol)}</a>`).join("")}</div>`:""}${T.length?`<ul class="htx">${T.map(t=>`<li><a href="#${t.id}" class="tl">${esc(t.title)}</a> <span class="ts">${esc(meta(t))} · ${t.lang}</span></li>`).join("")}</ul>`:""}</div>`:""}</li>`}).join("")}</ol>`;
  const el=id!="historia-"+H.id&&document.getElementById(id);if(el)try{el.scrollIntoView()}catch(e){}}
 let IX={lang:"",q:""};
@@ -274,6 +310,7 @@ function route(){const id=(location.hash||"").slice(1),T=TEXTS.find(t=>t.id==id)
  if(id=="metode"){metode();return}
  if(id=="sobre"){sobre();return}
  if(id=="cultura"){cultIndex();return}
+ if(id=="cultura-mapa"){cultMapa();return}
  if(id.startsWith("cultura-cat-")){const c=CATEGORIES.find(x=>"cultura-cat-"+x.id==id);if(c){cultCat(c);return}}
  if(id.startsWith("cultura-")&&ENTRADES[id.slice(8)]){entrada(ENTRADES[id.slice(8)]);return}
  if(id.startsWith("historia-")){const H=HISTORIES.find(h=>id=="historia-"+h.id||id.startsWith("historia-"+h.id+"-"));if(H){historia(H,id);return}}
