@@ -15,8 +15,8 @@ registraText({
   context: "Aristip de Cirene, deixeble de Sòcrates, va passar una temporada a la cort de Dionís, el tirà de Siracusa. Diògenes Laerci en recull aquesta resposta enginyosa.",
   notes: ["Ἀρίστιππος, -ου ὁ: «Aristip».","ἐρωτηθείς: d'ἐρωτάω, participi d'aorist passiu, nominatiu masculí singular.","Διονύσιος, -ου ὁ: «Dionís».","διὰ τί: «per què».","ἔφη: de φημί, 3a persona singular de l'imperfet d'indicatiu.","ἴσασιν: d'οἶδα, 3a persona plural.","δέονται: de δέω, «necessitar». Regeix genitiu."],
   text: [
-    [["Ἀρίστιππος"],["ὁ"],["φιλόσοφος,"],["ἐρωτηθεὶς","s"],["ὑπὸ"],["Διονυσίου"],["διὰ","s"],["τί","s"],["οἱ"],["μὲν","s"],["φιλόσοφοι"],["ἐπὶ"],["τὰς"],["τῶν"],["πλουσίων"],["θύρας"],["ἔρχονται,","v"],["οἱ"],["δὲ","s"],["πλούσιοι"],["ἐπὶ"],["τὰς"],["τῶν"],["φιλοσόφων"],["οὐκ"],["ἔρχονται,","v"],["ἔφη:","v"]],
-    [["«διότι","s"],["οἱ"],["μὲν","s"],["ἴσασιν","v"],["ταῦτα"],["ὧν","s"],["δέονται,","v"],["οἱ"],["δ᾽","s"],["οὐκ"],["ἴσασιν».","v"]]
+    [["Ἀρίστιππος"],["ὁ"],["φιλόσοφος,"],["ἐρωτηθεὶς","s"],["ὑπὸ"],["Διονυσίου"],["διὰ","s"],["τί","s"],["οἱ"],["μὲν","p"],["φιλόσοφοι"],["ἐπὶ"],["τὰς"],["τῶν"],["πλουσίων"],["θύρας"],["ἔρχονται,","v"],["οἱ"],["δὲ","p"],["πλούσιοι"],["ἐπὶ"],["τὰς"],["τῶν"],["φιλοσόφων"],["οὐκ"],["ἔρχονται,","v"],["ἔφη:","v"]],
+    [["«διότι","s"],["οἱ"],["μὲν","p"],["ἴσασιν","v"],["ταῦτα"],["ὧν","s"],["δέονται,","v"],["οἱ"],["δ᾽","p"],["οὐκ"],["ἴσασιν».","v"]]
   ],
   sepnotes: [
     "<b>Verbs conjugats</b> (subratllats): ἔρχονται, ἔρχονται, ἔφη, ἴσασιν, δέονται, ἴσασιν. Sis verbs, i a més un participi: ἐρωτηθείς.",
@@ -152,9 +152,9 @@ registraText({
     ["Ἀρίστιππος ἠρωτήθη ὑπὸ Διονυσίου.","Conjuga el participi amb el mateix subjecte: ἐρωτηθείς passa a ser ἠρωτήθη (aorist passiu), «va ser preguntat»."],
     ["Οἱ φιλόσοφοι ἐπὶ τὰς τῶν πλουσίων θύρας ἔρχονται.","Treu l'interrogatiu διὰ τί i la partícula μέν."],
     ["Οἱ πλούσιοι ἐπὶ τὰς τῶν φιλοσόφων θύρας οὐκ ἔρχονται.","Treu δέ i afegeix el nom que se sobreentén: θύρας."],
-    ["Οἱ φιλόσοφοι ἴσασι ταῦτα.","Treu διότι i μέν, i fes explícit qui són «els uns»: els filòsofs."],
+    ["Οἱ φιλόσοφοι ἴσασι ταῦτα.","Treu διότι i μέν. Sense μέν, l'article οἱ sol ja no s'entén: aquí feia de pronom, «els uns». Posa-hi el nom a què es refereix: οἱ φιλόσοφοι, «els filòsofs»."],
     ["Οἱ φιλόσοφοι τούτων δέονται.","Canvia el relatiu ὧν pel seu antecedent, en genitiu perquè δέομαι regeix genitiu: τούτων."],
-    ["Οἱ πλούσιοι οὐκ ἴσασι ταῦτα.","Fes explícit el subjecte (els altres, és a dir, els rics) i el complement que se sobreentén."]
+    ["Οἱ πλούσιοι οὐκ ἴσασι ταῦτα.","Treu δ᾽. Sense δ᾽, l'article οἱ sol ja no s'entén: aquí feia de pronom, «els altres». Posa-hi el nom a què es refereix (οἱ πλούσιοι, «els rics») i el complement que se sobreentén."]
   ],
   indepTask: "Reescriu cada frase com una oració simple: conjuga el participi, treu les conjuncions i els interrogatius, canvia el relatiu pel seu antecedent i fes explícit tot el que se sobreentén.",
   otr: ["El filòsof Aristip, quan Dionís li va preguntar per què els filòsofs van a trucar a la porta dels rics i, en canvi, els rics no van a casa dels filòsofs, va respondre:","«Perquè els filòsofs saben què necessiten, i els rics, no.»"],

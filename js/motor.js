@@ -38,7 +38,7 @@ function load(T){CURT=T;const O=T.order||T.units.map((u,i)=>i);
 
 function textHTML(mode){return TEXT.map((p,pi)=>`<p class="num"><span class="pn">${pi+1}</span><span>${p.map(([w,m])=>{let s=esc(w);
  if(mode=="links"&&LINKS[w])s=fl(LINKS[w],s);
- if(mode=="sep"&&m){if(m.includes("v"))s=`<span class="vb">${s}</span>`;if(m.includes("s"))s=`<span class="sep">${s}</span>`}
+ if(mode=="sep"&&m){if(m.includes("v"))s=`<span class="vb">${s}</span>`;if(m.includes("s")||m.includes("p"))s=`<span class="sep">${s}</span>`}
  return s}).join(" ")}</span></p>`).join("")}
 
 function rText(){return `<h2>El text</h2>
@@ -62,7 +62,7 @@ function splitHTML(hint){const seen=new Set();return TEXT.map((p,pi)=>{let out="
  const flush=()=>{if(!buf.length)return;const u=UNITS[cur-1],br=!hint&&u.type[0]!="princ",first=!seen.has(cur);seen.add(cur);
   let tail="";if(br){const m=buf[buf.length-1].match(/[,.;:·]$/);if(m){tail=m[0];buf[buf.length-1]=buf[buf.length-1].slice(0,-1)}}
   out+=hint?`${first?`<sup class="hn">${LAB[cur-1]}</sup>`:""}${buf.join(" ")}${tail} `:`<a class="seg ${u.type[0]}" data-go="${cur+6}">${first?`<sup>${LAB[cur-1]}</sup>`:""}${br?"[":""}${buf.join(" ")}${br?"]":""}</a>${tail} `;buf=[]};
- p.forEach(([w,m],ti)=>{const u=UMAP[pi][ti];if(u!==cur){flush();cur=u}let x=esc(w);if(hint&&m){if(m.includes("v"))x=`<span class="vb">${x}</span>`;if(m.includes("s"))x=`<span class="sep">${x}</span>`}buf.push(x)});flush();return `<p>${out}</p>`}).join("")}
+ p.forEach(([w,m],ti)=>{const u=UMAP[pi][ti];if(u!==cur){flush();cur=u}let x=esc(w);if(hint&&m){if(m.includes("v"))x=`<span class="vb">${x}</span>`;if(m.includes("s")||m.includes("p"))x=`<span class="sep">${x}</span>`}buf.push(x)});flush();return `<p>${out}</p>`}).join("")}
 function rUnits(){return `<h2>Marca les frases simples al text</h2>
 <details class="task"><summary>Al paper</summary><div class="tb">Al text copiat, posa entre claudàtors les subordinades i les construccions de participi, i numera cada frase simple: 1a, 1b, 2a…</div></details>
 ${st.units?`<div class="la fade">${splitHTML()}</div><div class="legend"><span>[ ] subordinades i construccions de participi</span><span>número = oració; lletra = frase simple</span></div>`:`<div class="la">${textHTML("sep")}</div><div class="btns"><button class="btn pri" data-act="units">Mostra la solució</button></div>`}`}
@@ -71,9 +71,18 @@ function rList(){return `<h2>Escriu les ${UNITS.length} frases simples</h2>
 ${st.list?`<div class="card fade">${UNITS.map((u,i)=>`<button class="unit" data-go="${i+7}" aria-label="Analitza la frase ${LAB[i]}"><span class="n">${LAB[i]}</span><span class="t">${esc(u.txt)}</span><span class="k"><span class="tag ${u.type[0]}">${u.type[1]}</span> <span class="go">Analitza</span></span></button>`).join("")}</div>
 <p class="hint">Toca una frase per obrir-ne la graella.</p>`:`<div class="la">${splitHTML()}</div><div class="btns"><button class="btn pri" data-act="list">Mostra la solució</button></div>`}`}
 
+/* Partícules connectives (marca "p" o "pe" a text): es mostren ratllades a la frase original del pas «Frases independents».
+   Les paraules de units[].txt s'aparellen, en ordre, amb les paraules del text que pertanyen a la mateixa frase simple (umap). */
+const hasPtc=()=>TEXT.some(p=>p.some(([,m])=>m&&m.includes("p")));
+const bare=w=>norm(w.replace(/[^\p{L}\p{M}᾽’']/gu,""));
+function ptcHTML(i){const toks=[];TEXT.forEach((p,pi)=>p.forEach(([w,m],ti)=>{if(UMAP[pi][ti]==i+1)toks.push([bare(w),m||""])}));
+ let k=0;return UNITS[i].txt.split(/(\s+)/).map(part=>{const n=bare(part);if(!n)return esc(part);
+  let j=k;while(j<toks.length&&toks[j][0]!==n)j++;if(j==toks.length)return esc(part);k=j+1;const m=toks[j][1];
+  if(m.includes("pe")){const r=part.match(/(que|ve|ne)([^\p{L}]*)$/u);if(r)return `${esc(part.slice(0,r.index))}<span class="ptc">-${esc(r[1])}</span>${esc(r[2])}`}
+  return m.includes("p")?`<span class="ptc">${esc(part)}</span>`:esc(part)}).join("")}
 function rIndep(){return `<h2>Converteix-les en frases independents</h2>
 <details class="task"><summary>Al paper</summary><div class="tb">${esc(CURT.indepTask)}</div></details>
-${st.indep?`<div class="card fade">${UNITS.map((u,i)=>`<button class="unit" data-go="${i+7}" aria-label="Analitza la frase ${LAB[i]}"><span class="n">${LAB[i]}</span><span class="t"><span style="color:var(--mut);font-size:18px">${esc(u.txt)}</span><br><span style="color:var(--red)">${esc(INDEP[i][0])}</span></span><span class="k">${esc(INDEP[i][1])}</span></button>`).join("")}</div>
+${st.indep?`${hasPtc()?`<div class="ptcbar"><button class="btn" data-act="ptc" aria-pressed="${!!st.noptc}">${st.noptc?"Mostra les partícules":"Amaga les partícules"}</button><span class="hint">L'oració funciona igual sense la partícula: només servia per connectar-la amb l'anterior.</span></div>`:""}<div class="card fade${st.noptc?" noptc":""}">${UNITS.map((u,i)=>`<button class="unit" data-go="${i+7}" aria-label="Analitza la frase ${LAB[i]}"><span class="n">${LAB[i]}</span><span class="t"><span style="color:var(--mut);font-size:18px">${ptcHTML(i)}</span><br><span style="color:var(--red)">${esc(INDEP[i][0])}</span></span><span class="k">${esc(INDEP[i][1])}</span></button>`).join("")}</div>
 <p class="hint">Les frases independents serveixen per entendre el text. A la graella analitzarem la forma original, i a la traducció final tornarem a lligar les frases.</p>`:`<div class="card">${UNITS.map((u,i)=>`<div class="unit" style="cursor:default"><span class="n">${LAB[i]}</span><span class="t">${esc(u.txt)}</span></div>`).join("")}</div><div class="btns"><button class="btn pri" data-act="indep">Mostra la solució</button></div>`}`}
 function typeF(t){const L={"Ablatiu absolut":"g-ablabs","Participi concertat":CURT.lang=="Grec"?"g-partgr":"g-partconc","Subordinada de relatiu":"g-relatiu","Sub. de relatiu (consecutiva)":"g-relsubj","Sub. consecutiva":"g-consec","Genitiu absolut":"g-genabs","Completiva d'infinitiu":"g-infcomp","Sub. completiva":"g-completiva","Sub. condicional":"g-condic","Sub. concessiva":"g-concess"};return L[t]||""}
 const STAGES=["Casos","Funció i significat","Traducció"];
@@ -214,7 +223,7 @@ document.addEventListener("click",e=>{
  const g=e.target.closest("[data-go]");if(g){e.preventDefault();go(+g.dataset.go);return}
  const f=e.target.closest("[data-f]");if(f){openF(f.dataset.f);return}
  const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
- if(a=="orac")st.orac=true;else if(a=="sep")st.sep=true;else if(a=="indep")st.indep=true;else if(a=="list")st.list=true;else if(a=="hint")st.hint=true;else if(a=="units")st.units=true;else if(a=="full")st.full=true;else if(a=="fs")st.fs=(st.fs||0)+1;
+ if(a=="orac")st.orac=true;else if(a=="sep")st.sep=true;else if(a=="indep")st.indep=true;else if(a=="list")st.list=true;else if(a=="hint")st.hint=true;else if(a=="units")st.units=true;else if(a=="full")st.full=true;else if(a=="fs")st.fs=(st.fs||0)+1;else if(a=="ptc")st.noptc=!st.noptc;
  else if(a=="preg")(st.preg||(st.preg=new Set())).add(+b.dataset.i);
  else if(a=="stage"){const i=b.dataset.i;st.stage[i]=(st.stage[i]||0)+1}
  const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(e){}

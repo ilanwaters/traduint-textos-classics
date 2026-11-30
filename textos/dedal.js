@@ -12,7 +12,7 @@ registraText({
   text: [
     [["Tunc"],["Daedalus"],["Minotauro"],["labyrinthum"],["inextricabili"],["exitu"],["fecit,","v"],["in","s"],["quo","s"],["est","v"],["conclusus.","v"]],
     [["Minos,"],["re"],["cognitā,","s"],["Daedalum"],["in"],["custodiam"],["coniecit.","v"]],
-    [["Itaque","s"],["Daedalus"],["pennas"],["sibi"],["et"],["Icaro"],["filio"],["suo"],["fecit","v"],["et","s"],["inde"],["avolarunt.","v"]],
+    [["Itaque","p"],["Daedalus"],["pennas"],["sibi"],["et"],["Icaro"],["filio"],["suo"],["fecit","v"],["et","p"],["inde"],["avolarunt.","v"]],
     [["Icarus"],["altius"],["volans,","s"],["a"],["sole"],["cerā"],["calefactā,","s"],["decidit","v"],["in"],["mare."]]
   ],
   sepnotes: ["<b>Verbs conjugats</b> (subratllats): fecit, est conclusus, coniecit, fecit, avolarunt, decidit. Sis verbs: com a mínim sis frases.","<b>in quo</b>: pronom relatiu amb preposició. Obre una subordinada de relatiu.","<b>cognitā</b>: participi en ablatiu amb un nom en ablatiu (re): ablatiu absolut.","<b>Itaque</b>: connector («per tant»). Enllaça amb la frase anterior.","<b>et</b> (el segon): uneix dues frases. Compte: el primer <i>et</i> (sibi et Icaro) uneix només dues paraules, no separa res.","<b>volans</b>: participi de present concertat amb Icarus.","<b>calefactā</b>: participi en ablatiu amb un nom en ablatiu (cerā): un altre ablatiu absolut."],
@@ -179,7 +179,7 @@ registraText({
     ["Minotaurus in labyrintho est conclusus.","Canvia el relatiu pel seu antecedent, en el cas que demana la frase: quo (abl.) → labyrintho (abl.). El subjecte el·líptic és el Minotaure."],
     ["Res cognita est.","Ablatiu absolut → posa el nom i el participi en nominatiu i afegeix est: re cognitā → res cognita est, «el fet va ser conegut»."],
     ["Minos Daedalum in custodiam coniecit.","Ja és una frase independent: només cal ajuntar els dos trossos."],
-    ["Itaque Daedalus pennas sibi et Icaro filio suo fecit.","Ja és una frase independent."],
+    ["Daedalus pennas sibi et Icaro filio suo fecit.","Treu Itaque: només enllaça amb la frase anterior."],
     ["Daedalus et Icarus inde avolarunt.","Fes explícit el subjecte el·líptic: qui fuig volant són Dèdal i Ícar."],
     ["Icarus altius volabat.","Participi concertat → verb conjugat amb el mateix subjecte: volans → volabat, «volava»."],
     ["Cera a sole calefacta est.","Ablatiu absolut → nominatiu + est: cerā calefactā → cera calefacta est. A sole es manté com a complement agent."],

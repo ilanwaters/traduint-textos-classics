@@ -19,18 +19,18 @@ registraText({
       ["dies"],
       ["tempestates"],
       ["quae","s"],
-      ["et","s"],
+      ["et","p"],
       ["nostros"],
       ["in"],
       ["castris"],
       ["continerent","v"],
-      ["et","s"],
+      ["et","p"],
       ["hostem"],
       ["a"],
       ["pugna"],
       ["prohiberent.","v"]
     ],
-    [["Interim"],["barbari"],["nuntios"],["in"],["omnes"],["partes"],["dimiserunt","v"],["paucitatemque","s"],["nostrorum"],["militum"],["suis"],["praedicaverunt","v"],["[…]."]]
+    [["Interim"],["barbari"],["nuntios"],["in"],["omnes"],["partes"],["dimiserunt","v"],["paucitatemque","pe"],["nostrorum"],["militum"],["suis"],["praedicaverunt","v"],["[…]."]]
   ],
   sepnotes: ["<b>Verbs conjugats</b> (subratllats): secutae sunt, continerent, prohiberent, dimiserunt, praedicaverunt. Cinc verbs: cinc frases.","<b>quae</b>: pronom relatiu. Obre una subordinada de relatiu, amb el verb en subjuntiu.","<b>et … et</b>: «tant… com». Coordinen els dos verbs de la relativa, continerent i prohiberent.","<b>-que</b> (paucitatemque): conjunció enclítica, equival a un et davant de la paraula. Coordina les dues oracions de la frase 2."],
   vocab: [

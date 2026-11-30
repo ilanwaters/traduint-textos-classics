@@ -43,7 +43,7 @@ registraFitxes({
   "g-mende": {
     k: "g",
     t: "μέν … δέ",
-    h: "<p>Partícules correlatives que contraposen dues parts del text: «d'una banda… de l'altra».</p><p><i>Μέν</i> sovint no es tradueix. <i>Δέ</i>, sol, enllaça oracions: «i», «però», «d'altra banda». Davant de vocal perd la ε: <i>δ᾽</i>.</p>"
+    h: "<p><b>Van en parella.</b> Quan trobes <i>μέν</i>, ja saps que més endavant vindrà un <i>δέ</i> amb una segona idea: «d'una banda… de l'altra».</p><p><b>Mai no són la primera paraula.</b> Són postpositives: van sempre en segon lloc de la frase, darrere de la primera paraula (<i>Κλέαρχος μὲν…</i>, <i>φρόνιμος δὲ…</i>).</p><p><b>Només connecten idees.</b> No són conjuncions subordinants: no canvien el cas de cap paraula ni creen subordinades. Per això, si treballes una oració sola, les pots treure i la frase funciona igual.</p><p><b>Com es tradueixen.</b> <i>Μέν</i> sovint no es tradueix. <i>Δέ</i> es tradueix per «i», «però» o «en canvi». <i>Δέ</i> també pot anar sol, sense <i>μέν</i>: aleshores només continua el discurs («i», «i a més»). Davant de vocal perd la ε: <i>δ᾽</i>.</p><p><b>Compte: article + δέ</b> (<i>ὁ δέ</i>, <i>αἱ δέ</i>…) vol dir «i ell», «i elles»… Aquí l'article fa de pronom. Igual amb <i>οἱ μέν … οἱ δέ</i>: «els uns… els altres». Si treus la partícula, canvia l'article per un pronom (<i>αἱ</i> → <i>αὗται</i>, «elles») o pel nom a què es refereix.</p>"
   },
   "g-copul": {
     k: "g",

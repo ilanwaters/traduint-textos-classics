@@ -50,6 +50,9 @@ dl.voc dt{font:italic 18px "EB Garamond",serif}dl.voc dd{margin:0;color:var(--mu
 .lead{font-size:19px;line-height:1.55}
 :focus-visible{outline:3px solid var(--blu);outline-offset:2px}
 .sep{color:var(--red);font-weight:600}
+.ptc{text-decoration:line-through;text-decoration-thickness:2px;opacity:.6}
+.noptc .ptc{display:none}
+.ptcbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 10px}.ptcbar .hint{margin:0;font-size:15px}
 .vb{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .notes{margin:8px 0 0;padding-left:20px}.notes li{margin:4px 0}
 .unit{width:100%;grid-template-columns:2.4em minmax(0,1fr)!important;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;font:inherit;cursor:pointer;display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}

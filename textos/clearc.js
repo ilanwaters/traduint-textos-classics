@@ -12,10 +12,10 @@ registraText({
   context: "Xenofont va participar en l'expedició dels Deu Mil, els mercenaris grecs que van lluitar per Cir el Jove contra el rei de Pèrsia. En aquest passatge fa el retrat de Clearc, el general espartà que els comandava.",
   notes: ["Κλέαρχος, -ου ὁ: «Clearc».","καί: «fins i tot».","ἐνομίζετο: de νομίζω, «considerar» (en veu passiva).","φροντίζων: regeix genitiu."],
   text: [
-    [["Κλέαρχος"],["μὲν","s"],["μάλιστα"],["φιλοπόλεμος"],["ἦν·","v"]],
+    [["Κλέαρχος"],["μὲν","p"],["μάλιστα"],["φιλοπόλεμος"],["ἦν·","v"]],
     [
       ["φρόνιμος"],
-      ["δὲ","s"],
+      ["δὲ","p"],
       ["ἐγίγνετο","v"],
       ["καὶ"],
       ["ἐν"],
@@ -23,8 +23,8 @@ registraText({
       ["δεινοῖς,"],
       ["φιλοκίνδυνος"],
       ["ὤν","s"],
-      ["τε","s"],
-      ["καὶ","s"],
+      ["τε","p"],
+      ["καὶ","p"],
       ["ἡμέρας"],
       ["καὶ"],
       ["νυκτὸς"],
@@ -35,9 +35,9 @@ registraText({
       ["τοὺς"],
       ["πολεμίους."]
     ],
-    [["ἀρχικὸς"],["δ᾽","s"],["ἐνομίζετο,","v"],["φροντίζων","s"],["πάντων"],["τῶν"],["ἐπιτηδείων"],["τῇ"],["ἑαυτοῦ"],["στρατιᾷ."]]
+    [["ἀρχικὸς"],["δ᾽","p"],["ἐνομίζετο,","v"],["φροντίζων","s"],["πάντων"],["τῶν"],["ἐπιτηδείων"],["τῇ"],["ἑαυτοῦ"],["στρατιᾷ."]]
   ],
-  sepnotes: ["<b>Verbs conjugats</b> (subratllats): ἦν, ἐγίγνετο, ἐνομίζετο. Tres verbs: tres oracions. Les altres formes verbals són participis.","<b>μέν … δέ</b>: correlació, «d'una banda… de l'altra». Contraposa la primera oració amb la segona.","<b>δ᾽</b> (oració 3): δέ amb la vocal elidida. Comença una oració nova.","<b>ὤν, ἄγων, φροντίζων</b>: participis concertats. Cadascun forma una frase simple.","<b>τε … καί</b>: uneixen els dos participis, ὤν i ἄγων. Compte: el καί de <i>καὶ ἐν τοῖς δεινοῖς</i> és un adverbi («fins i tot», nota 2), i el de <i>ἡμέρας καὶ νυκτός</i> només uneix dues paraules."],
+  sepnotes: ["<b>Verbs conjugats</b> (subratllats): ἦν, ἐγίγνετο, ἐνομίζετο. Tres verbs: tres oracions. Les altres formes verbals són participis.","<b>μέν … δέ</b>: van en parella. Quan veus μέν, ja saps que vindrà un δέ amb una segona idea: «d'una banda… de l'altra». Aquí contraposen dues cares de Clearc: <i>φιλοπόλεμος</i>, «amant de la guerra» (oració 1), i <i>φρόνιμος</i>, «prudent» (oració 2). Fixa't que no són mai la primera paraula: van sempre en segon lloc.","<b>δ᾽</b> (oració 3): és δέ sense la ε, perquè la paraula següent comença per vocal. Aquí no contraposa res: només continua, «i a més…».","<b>Compte</b>: μέν, δέ i δ᾽ connecten idees, però no són conjuncions subordinants. No canvien el cas de cap paraula ni creen subordinades. Per això, quan treballes una oració sola, les pots treure.","<b>ὤν, ἄγων, φροντίζων</b>: participis concertats. Cadascun forma una frase simple.","<b>τε … καί</b>: uneixen els dos participis, ὤν i ἄγων. Compte: el καί de <i>καὶ ἐν τοῖς δεινοῖς</i> és un adverbi («fins i tot», nota 2), i el de <i>ἡμέρας καὶ νυκτός</i> només uneix dues paraules."],
   vocab: [
     ["Κλέαρχος, -ου ὁ","Clearc"],
     ["μέν … δέ","d'una banda… de l'altra"],
@@ -77,7 +77,7 @@ registraText({
         ["φιλοπόλεμος","Nom. sg. m. / f.","Nom. sg. m.","Atribut","amant de la guerra"],
         ["ἦν","3a sg. imperfet ind. (εἰμί)","","Verb copulatiu","era","g-copul"]
       ],
-      notes: ["Φιλοπόλεμος és un adjectiu de dues terminacions (-ος, -ον): la mateixa forma serveix per al masculí i el femení.","Amb ἦν, verb copulatiu, l'adjectiu en nominatiu és l'atribut del subjecte.","Μέν anuncia un δέ: aquesta oració s'oposa a la següent."],
+      notes: ["Φιλοπόλεμος és un adjectiu de dues terminacions (-ος, -ον): la mateixa forma serveix per al masculí i el femení.","Amb ἦν, verb copulatiu, l'adjectiu en nominatiu és l'atribut del subjecte.","Μέν anuncia un δέ: aquesta oració s'oposa a la següent. Μέν sovint no es tradueix; aquí ho fem amb «d'una banda» perquè es vegi la parella."],
       tr: ["Clearc d'una banda sobretot amant de la guerra era","Clearc, d'una banda, era sobretot amant de la guerra","Clearc era, per damunt de tot, un home bel·licós"]
     },
     {
@@ -132,7 +132,7 @@ registraText({
         ["δ᾽","partícula (δέ elidit)","—","Nexe","i","g-mende"],
         ["ἐνομίζετο","3a sg. imperfet ind. mitjà-passiu (νομίζω)","","Verb (passiva)","era considerat","g-copul"]
       ],
-      notes: ["Δ᾽ és δέ amb la vocal elidida davant de vocal.","Νομίζω en passiva, «ser considerat» (nota 3 de l'examen), porta un predicatiu en nominatiu, com un verb copulatiu."],
+      notes: ["Δ᾽ és δέ sense la ε, perquè la paraula següent comença per vocal. Aquí no contraposa: només continua el retrat, «i a més…».","Νομίζω en passiva, «ser considerat» (nota 3 de l'examen), porta un predicatiu en nominatiu, com un verb copulatiu."],
       tr: ["apte per manar i era considerat","i era considerat apte per al comandament","i tothom el tenia per un bon cap"]
     },
     {
@@ -162,11 +162,11 @@ registraText({
   ],
   lab: ["1a","2a","2b","2c","3a","3b"],
   indep: [
-    ["Κλέαρχος μάλιστα φιλοπόλεμος ἦν.","Ja és una frase independent: μέν només anuncia el δέ següent."],
-    ["Κλέαρχος φρόνιμος ἐγίγνετο καὶ ἐν τοῖς δεινοῖς.","Fes explícit el subjecte el·líptic: Clearc."],
-    ["Κλέαρχος φιλοκίνδυνος ἦν.","Participi concertat → verb conjugat amb el mateix subjecte: ὤν → ἦν, «era»."],
-    ["Κλέαρχος καὶ ἡμέρας καὶ νυκτὸς ἦγε τοὺς στρατιώτας ἐπὶ τοὺς πολεμίους.","Participi concertat → imperfet: ἄγων → ἦγε, «conduïa»."],
-    ["Κλέαρχος ἀρχικὸς ἐνομίζετο.","Fes explícit el subjecte el·líptic."],
+    ["Κλέαρχος μάλιστα φιλοπόλεμος ἦν.","Treu μέν: només anuncia que vindrà un δέ. Sense la partícula, la frase diu el mateix."],
+    ["Κλέαρχος φρόνιμος ἐγίγνετο καὶ ἐν τοῖς δεινοῖς.","Treu δέ i fes explícit el subjecte el·líptic: Clearc."],
+    ["Κλέαρχος φιλοκίνδυνος ἦν.","Treu τε. Participi concertat → verb conjugat amb el mateix subjecte: ὤν → ἦν, «era»."],
+    ["Κλέαρχος ἡμέρας καὶ νυκτὸς ἦγε τοὺς στρατιώτας ἐπὶ τοὺς πολεμίους.","Treu el primer καί, que feia parella amb τε (el segon, ἡμέρας καὶ νυκτός, es queda: uneix dues paraules). Participi concertat → imperfet: ἄγων → ἦγε, «conduïa»."],
+    ["Κλέαρχος ἀρχικὸς ἐνομίζετο.","Treu δ᾽ i fes explícit el subjecte el·líptic."],
     ["Κλέαρχος ἐφρόντιζε πάντων τῶν ἐπιτηδείων τῇ ἑαυτοῦ στρατιᾷ.","Participi concertat → imperfet: φροντίζων → ἐφρόντιζε, «es preocupava»."]
   ],
   indepTask: "Reescriu cada frase com una oració simple: conjuga els participis amb el mateix subjecte i fes explícits els subjectes el·líptics.",
