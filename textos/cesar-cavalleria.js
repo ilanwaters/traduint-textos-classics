@@ -5,6 +5,7 @@ registraText({
   id: "cesar-cavalleria",
   autor: "Juli Cèsar",
   prova: "PAU 2026 · Illes Balears",
+  nivell: "pau",  // inici | mitja | pau
   lang: "Llatí",
   title: "La cavalleria de Cèsar",
   source: "PAU 2026 (convocatòria ordinària, model 2), Universitat de les Illes Balears, Llatí II, text A. Juli Cèsar, De bello Gallico 4.37.2-4",

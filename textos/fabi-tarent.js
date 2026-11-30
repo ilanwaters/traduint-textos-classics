@@ -5,6 +5,8 @@ registraText({
   id: "fabi-tarent",
   autor: "Eutropi",
   prova: "PAU 2026 · Illes Balears",
+  nivell: "inici",  // inici | mitja | pau
+  recomanat: true,  // primer text recomanat d'aquesta llengua
   lang: "Llatí",
   title: "Fabi Màxim reconquereix Tàrent",
   source: "PAU 2026 (convocatòria ordinària, model 2), Universitat de les Illes Balears, Llatí II, text B. Eutropi, Breviarium Historiae Romanae 3.16",

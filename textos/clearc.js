@@ -5,6 +5,8 @@ registraText({
   id: "clearc",
   autor: "Xenofont",
   prova: "EvAU 2024 · Madrid",
+  nivell: "inici",  // inici | mitja | pau
+  recomanat: true,  // primer text recomanat d'aquesta llengua
   lang: "Grec",
   title: "Retrat del general Clearc",
   source: "PAU (EvAU) 2023-2024, Universidades Públicas de la Comunidad de Madrid, Griego II, text A. Adaptat de Xenofont, Anàbasi 2.6.7-8",

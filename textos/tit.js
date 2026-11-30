@@ -5,6 +5,7 @@ registraText({
   id: "tit",
   autor: "Eutropi",
   prova: "PAU 2021 · Comunitat Valenciana",
+  nivell: "mitja",  // inici | mitja | pau
   lang: "Llatí",
   title: "Les virtuts de l'emperador Tit",
   source: "PAU 2021 (convocatòria extraordinària), Comunitat Valenciana, Llatí II, opció 2. Eutropi, Breviari 7.21",

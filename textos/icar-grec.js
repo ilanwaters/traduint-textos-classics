@@ -9,6 +9,7 @@ registraText({
   id: "icar-grec",
   autor: "Apol·lodor",
   prova: "PAU 2026 · Extremadura",
+  nivell: "pau",  // inici | mitja | pau
   lang: "Grec",
   title: "La fugida del laberint",
   source: "PAU 2025-2026 (ordinària), Universidad de Extremadura, Griego II, text B. Adaptat d'Apol·lodor, Epítome",

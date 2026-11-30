@@ -55,6 +55,15 @@ Les pàgines generals tenen un menú lateral. Al mòbil, el menú s'obre amb el 
 | `#sobre` | Qui som i per què (contingut a `llicons/sobre.js`) |
 | `#<id del text>` | Un text |
 
+## Orientació per a qui arriba sol
+
+- **Portada: «Per on començo?».** Tres targetes abans de la llista de textos: «Preparo la PAU» (porta a `#metode`), «No he fet mai llatí ni grec» (porta a la primera lliçó del nivell 1 de cada llengua) i «M'interessa la història» (porta a `#historia-roma`).
+- **«Següent», al final de cada pàgina** (es calcula sol, no cal escriure'l):
+  - lliçó: la lliçó següent, en l'ordre del menú (nivell i `ordre`); a l'última lliçó de cada nivell, a més, «Ara posa-ho en pràctica» amb el text `recomanat` de la llengua;
+  - «El mètode»: «Tradueix el teu primer text», amb el text recomanat de llatí i el de grec;
+  - text (a l'últim pas): «Un altre text», el següent de la mateixa llengua amb un `nivell` igual o una mica més alt.
+- **Visita guiada.** La primera vegada que algú obre un text surt una visita de 4 passos: una bombolla que assenyala l'element real i enfosqueix la resta (els passos del text, una paraula subratllada amb punts, una icona ⓘ i el botó «Accepta»). Es fa sobre la graella de la primera frase que té paraules clicables i, en acabar, torna al pas on era l'alumne. Té «Següent», «Salta», una creu i la tecla Esc. Es desa al `localStorage` (clau `ttc-visita-vista`) que ja s'ha vist; si el navegador no deixa desar, no torna a sortir fins que es recarrega la pàgina. L'enllaç «Com funciona?» (al final del menú de passos a l'ordinador i a la capçalera al mòbil) la torna a obrir. Està feta a mà, sense llibreries, a `js/motor.js` (`startTour`).
+
 ## Afegir o omplir una lliçó
 
 Cada lliçó és un fitxer a `llicons/llati/` o `llicons/grec/`:
@@ -163,6 +172,8 @@ Valen per a tots els textos. L'alumne els veu a la pantalla «Instruccions».
 |---|---|
 | `id`, `lang`, `title` | identificador, llengua (`Llatí` o `Grec`) i títol |
 | `autor`, `prova` | línia curta de la portada i de l'índex: «Eutropi · PAU 2021 · Comunitat Valenciana» |
+| `nivell` | (opcional) dificultat: `"inici"`, `"mitja"` o `"pau"`. Surt com una etiqueta petita a les targetes de la portada i a l'índex («Per començar», «Nivell mitjà», «Nivell PAU»). Es decideix per la llargada, el nombre de verbs i les construccions (participis, infinitius, genitius absoluts, subordinades) |
+| `recomanat` | (opcional) `true` en un sol text de cada llengua: el primer que es recomana. Surt l'etiqueta «Primer text recomanat», i és el text on porten «Tradueix el teu primer text» (al final d'«El mètode») i «Ara posa-ho en pràctica» (al final de l'última lliçó de cada nivell) |
 | `source`, `sourceLink` | font i, si n'hi ha, entrada de cultura (`c-<id>`) que s'obre en clicar-la |
 | `context` | paràgraf de context de la primera pantalla |
 | `notes` | (opcional) notes de l'examen |

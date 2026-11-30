@@ -8,6 +8,7 @@ registraText({
   id: "aristip",
   autor: "Diògenes Laerci",
   prova: "EvAU 2023 · Madrid",
+  nivell: "mitja",  // inici | mitja | pau
   lang: "Grec",
   title: "Els filòsofs i els rics",
   source: "EvAU 2022-2023, Universidades Públicas de la Comunidad de Madrid, Griego II, text A. Adaptat de Diògenes Laerci, Vides dels filòsofs 2.69.3",

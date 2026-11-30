@@ -11,6 +11,7 @@ registraText({
   id: "isop-gat",
   autor: "Isop",
   prova: "PAU 2026 · Extremadura",
+  nivell: "pau",  // inici | mitja | pau
   lang: "Grec",
   title: "El gat i les gallines",
   source: "PAU 2025-2026 (ordinària), Universidad de Extremadura, Griego II, text A. Adaptat d'Isop, Faules 14 (ed. Chambry)",

@@ -5,6 +5,7 @@ registraText({
   id: "dedal",
   autor: "Higí",
   prova: "Text adaptat",
+  nivell: "inici",  // inici | mitja | pau
   lang: "Llatí",
   title: "Dèdal i Ícar",
   source: "Adaptat d'Higí, Fàbules 40",
