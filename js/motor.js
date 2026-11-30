@@ -108,7 +108,7 @@ function openWord(i,j){const r=UNITS[i]&&UNITS[i].rows[j];if(!r)return;const P=p
   ${tips.length?`<ul class="vtips">${tips.map(t=>`<li>${t}</li>`).join("")}</ul>`:""}
   <div class="vleg">${Object.keys(VPL).map(t=>`<span><i class="vp-${t}"></i>${VPL[t]}</span>`).join("")}</div>`}
  F.forEach((id,k)=>{h+=`${P||k?`<hr class="vhr">`:""}<section class="wfx">${fitxaHTML(id,true)}</section>`});
- showModal((!P&&F.every(id=>id.startsWith("c-"))?"c":"g")+(P?" vb":""),h,!!P,()=>openWord(i,j))}
+ showModal((!P&&F.every(id=>id.startsWith("c-"))?"c":"g")+(P?" wpop":""),h,!!P,()=>openWord(i,j))}
 const ptcBar=()=>`<div class="ptcbar"><button class="btn" data-act="ptc" aria-pressed="${!!st.noptc}">${st.noptc?"Mostra les partícules":"Amaga les partícules"}</button><span class="hint">L'oració funciona igual sense la partícula: només servia per connectar-la amb l'anterior.</span></div>`;
 /* Funció d'una partícula a la graella: sempre «connector», i al darrere l'explicació que ja tingués (sense «Nexe»). */
 function connLabel(f){let x=(f||"").replace(/ →$/,"").replace(/^(nexe|connector)\b[:.]?\s*/i,"").replace(/^\((.*)\)$/,"$1").trim();
