@@ -239,3 +239,20 @@ figure.cimg{margin:0 0 10px}figure.cimg img{display:block;width:100%;max-height:
 figure.cimg figcaption{color:var(--mut);font-size:13.5px;margin-top:4px}
 #modal figure.cimg img{max-height:240px}
 h3.csec{margin-top:26px}
+/* Guia d'història (#historia-…): línia del temps vertical */
+ol.hline{list-style:none;margin:20px 0 0;padding:0;position:relative}
+ol.hline::before{content:"";position:absolute;left:6px;top:14px;bottom:14px;width:2px;background:var(--line)}
+.hep{position:relative;padding:0 0 28px 32px;scroll-margin-top:12px}
+.hep::before{content:"";position:absolute;left:0;top:9px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--terra)}
+.hep h2{margin:0}
+.hdt{font:600 14px "Source Sans 3";color:var(--terra);margin:2px 0 8px;letter-spacing:.02em}
+.hep .llico p{margin:0 0 8px}
+.hal{margin:10px 0 0;padding:10px 12px;background:var(--pan);border-radius:8px}
+.hk{font:700 12px "Source Sans 3";text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:0 0 6px}
+.htags{display:flex;flex-wrap:wrap;gap:6px}
+a.htag{font:600 13.5px "Source Sans 3";color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 11px;text-decoration:none}
+a.htag:hover{border-color:var(--gold)}
+ul.htx{list-style:none;margin:8px 0 0;padding:0;font-size:15px}ul.htx li+li{margin-top:3px}
+.htags+ul.htx{margin-top:10px}
+.hsit{margin:22px 0 0;font-weight:600}
+.htx .ts{color:var(--mut);font-size:14px}

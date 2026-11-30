@@ -15,6 +15,7 @@ js/motor.js           dibuixa les pantalles; no cal tocar-lo per afegir textos
 fitxes/gramatica.js   fitxes de gramàtica (claus g-…)
 cultura/*.js          entrades del Diccionari de cultura (un fitxer per entrada)
 cultura/categories.js categories del Diccionari, amb la seva introducció
+historia/*.js         guies d'història (un fitxer per història: roma.js, grecia.js)
 img/cultura/          imatges de les entrades
 textos/*.js           un fitxer per text
 llicons/llati/*.js    lliçons d'introducció al llatí
@@ -47,6 +48,8 @@ Les pàgines generals tenen un menú lateral. Al mòbil, el menú s'obre amb el 
 | `#cultura` | Diccionari de cultura: totes les entrades (A–Z), amb cercador i filtre per categoria |
 | `#cultura-cat-<categoria>` | Una categoria: `#cultura-cat-mitologia`, `#cultura-cat-autors-i-obres`… |
 | `#cultura-<id>` | Una entrada: `#cultura-dedal` |
+| `#historia-roma`, `#historia-grecia` | Guia d'història: línia del temps per èpoques |
+| `#historia-<història>-<època>` | Una època dins de la guia: `#historia-roma-puniques` |
 | `#sobre` | Qui som i per què (contingut a `llicons/sobre.js`) |
 | `#<id del text>` | Un text |
 
@@ -102,6 +105,33 @@ registraEntrada({
 **Generat automàticament:** «Apareix a» (els textos on surt alguna de les formes, o que enllacen l'entrada amb `c-<id>`) i els grups de l'índex A–Z.
 
 **Enllaços antics.** Les claus `c-<id>` (a `sourceLink` i a la sisena columna de les graelles) continuen funcionant i obren la finestreta de l'entrada `<id>`. Si un fitxer de text porta encara una fitxa de cultura amb `registraFitxes({"c-…": {k:"c", t, h}})`, es converteix sola en una entrada sense categoria (només surt a l'índex A–Z), tret que ja n'hi hagi una amb el mateix id. El millor és passar-la a `cultura/`.
+
+## Guies d'història
+
+A Cultura, «Història» és un subgrup del menú amb la Història de Roma, la Història de Grècia i la categoria Història del Diccionari («Personatges i fets (A–Z)»). Les guies són un resum cronològic que serveix de mapa; el detall de cada personatge o fet és a les entrades del Diccionari.
+
+Cada guia és un fitxer a `historia/`, que s'afegeix a `index.html` al bloc «Història» (després del Diccionari):
+
+```js
+registraHistoria({
+  id: "roma",                          // adreça: .../#historia-roma
+  titol: "Història de Roma",
+  intro: "Dues o tres frases: què és aquesta guia i com fer-la servir.",
+  epoques: [
+    { id: "puniques",                  // ancoratge: .../#historia-roma-puniques
+      titol: "Les guerres púniques",
+      dates: "264-146 aC",
+      html: `<p>…</p>`,                // 1-2 paràgrafs curts
+      entrades: ["hannibal", "fabi-maxim"], // ids del Diccionari d'aquesta època
+      textos: ["fabi-tarent"] }        // ids dels textos d'aquesta època
+  ]
+});
+```
+
+- La pàgina és una línia del temps vertical: la intro i, per a cada època, el títol, les dates, el resum i el bloc «Als textos» (entrades i textos; si l'època no en té, no surt).
+- Dins dels resums, les formes del Diccionari s'enllacen soles (la primera vegada de cada època).
+- Una entrada pot sortir en més d'una època o en totes dues guies (Tàrent hi és dues vegades). A la seva pàgina surt, al final, «Situa-ho a la Història de …: <època>», amb l'enllaç a l'època.
+- Les entrades mitològiques no hi van.
 
 ## Criteris de traducció
 

@@ -206,9 +206,11 @@ function genMenu(cur){CURT=null;nav.hidden=false;nav.classList.add("gen");nav.cl
    L.filter(x=>x.nivell==n).sort((a,b)=>a.ordre-b.ordre).map(x=>it(x.id,x.titol)).join(""),C&&C.llengua==l&&C.nivell==n)).join("");
   return grp(l,"mg",LLENG[l],lv,C&&C.llengua==l)};
  const sb=LLICONS.find(x=>x.id=="sobre");
+ /* Dins de Cultura, «Història» és un subgrup: les guies (historia/*.js) i la categoria del Diccionari. */
+ const hist=grp("Cultura-historia","mn","Història",HISTORIES.map(h=>it("historia-"+h.id,h.titol)).join("")+it("cultura-cat-historia","Personatges i fets (A–Z)"),cur.startsWith("historia")||cur=="cultura-cat-historia");
  nav.innerHTML=`<button class="menubtn" aria-expanded="false" data-menu="1">Menú</button><div class="genlist">`+it("","Inici")+it("textos","Textos")+it("metode","El mètode")+
   LANGS.map(lang).join("")+
-  grp("Cultura","mg","Cultura",it("cultura","Totes les entrades (A–Z)")+CATEGORIES.map(c=>it("cultura-cat-"+c.id,c.nom)).join(""),cur.startsWith("cultura"))+
+  grp("Cultura","mg","Cultura",it("cultura","Totes les entrades (A–Z)")+CATEGORIES.map(c=>c.id=="historia"?hist:it("cultura-cat-"+c.id,c.nom)).join(""),cur.startsWith("cultura")||cur.startsWith("historia"))+
   it("sobre",sb?sb.titol:"Qui som i per què")+`</div>`}
 function home(){genMenu("");
  setHead("Llatí i grec","Traduint textos clàssics","Traduir textos de llatí i grec de la PAU, pas a pas.");
@@ -241,14 +243,24 @@ function drawCx(){const q=norm(CX.q.trim());
  const G={};for(const e of L)(G[lletra(e.titol)]=G[lletra(e.titol)]||[]).push(e);
  document.getElementById("cxl").innerHTML=L.length?Object.keys(G).sort((a,b)=>a.localeCompare(b,"ca")).map(k=>`<h2 class="az">${k}</h2><ul class="azl">${G[k].map(e=>`<li><a href="#cultura-${e.id}">${esc(e.titol)}</a>${e.categoria?`<span class="ambp">${esc(e.categoria)}</span>`:""}<span class="ts">${esc(e.resum)}</span></li>`).join("")}</ul>`).join(""):`<p class="hint">Cap entrada no coincideix amb la cerca.</p>`}
 function cultCat(c){genMenu("cultura-cat-"+c.id);setHead(HOMEA,c.nom,"Diccionari de cultura");const L=ENTS().filter(e=>e.categoria==c.nom);
- panel.innerHTML=`${c.intro?`<p class="lead">${esc(c.intro)}</p>`:""}${L.length?`<div class="ccards">${L.map(ccard).join("")}</div>`:`<p class="hint">Encara no hi ha entrades en aquesta categoria.</p>`}<p class="hint"><a href="#cultura" class="tl">Totes les entrades (A–Z)</a></p>`}
+ panel.innerHTML=`${c.intro?`<p class="lead">${c.intro}</p>`:""}${L.length?`<div class="ccards">${L.map(ccard).join("")}</div>`:`<p class="hint">Encara no hi ha entrades en aquesta categoria.</p>`}<p class="hint"><a href="#cultura" class="tl">Totes les entrades (A–Z)</a></p>`}
 function entrada(e){const ci=CATID(e.categoria);genMenu(ci?"cultura-cat-"+ci:"cultura");setHead(HOMEA,e.titol,e.categoria?`Diccionari de cultura · ${e.categoria}`:"Diccionari de cultura");
  const A=apareix(e.id),Rl=e.relacionades.map(k=>ENTRADES[k]).filter(Boolean);
  panel.innerHTML=`${e.imatges.length?`<div class="cfigs">${e.imatges.map(im=>`<figure class="cimg"><img src="img/cultura/${esc(im.fitxer)}" alt="${esc((im.peu||e.titol).replace(/<[^>]+>/g,""))}"><figcaption>${im.peu||""}</figcaption></figure>`).join("")}</div>`:""}
  <div class="llico">${autoLink(e.html,{mode:"nav",once:true,skip:e.id})}</div>
  ${A.length?`<h3 class="csec">Apareix a</h3><ul class="notes">${A.map(T=>`<li><a href="#${T.id}" class="tl">${esc(T.title)}</a> <span class="ts">${esc(meta(T))} · ${T.lang}</span></li>`).join("")}</ul>`:""}
  ${Rl.length?`<h3 class="csec">Entrades relacionades</h3><div class="ccards">${Rl.map(ccard).join("")}</div>`:""}
+ ${hEpoques(e.id).map(([H,p])=>`<p class="hsit"><a href="#historia-${H.id}-${p.id}" class="tl">Situa-ho a la ${esc(H.titol)}: ${esc(p.titol)}</a></p>`).join("")}
  <p class="hint" style="margin-top:22px">${ci?`<a href="#cultura-cat-${ci}" class="tl">${esc(e.categoria)}</a> · `:""}<a href="#cultura" class="tl">Totes les entrades (A–Z)</a></p>`}
+/* ---- Guies d'història (historia/*.js): línia del temps vertical, una època per bloc ----
+   Cada època té ancoratge propi: #historia-<id>-<època>. */
+const hEpoques=id=>{const r=[];for(const H of HISTORIES)for(const p of H.epoques)if((p.entrades||[]).includes(id))r.push([H,p]);return r};
+function historia(H,id){genMenu("historia-"+H.id);setHead(HOMEA,H.titol,"Cultura · Guia d'història");
+ panel.innerHTML=`<p class="lead">${H.intro}</p><ol class="hline">${H.epoques.map(p=>{
+  const E=(p.entrades||[]).map(k=>ENTRADES[k]).filter(Boolean),T=(p.textos||[]).map(k=>TEXTS.find(t=>t.id==k)).filter(Boolean);
+  return `<li class="hep" id="historia-${H.id}-${p.id}"><h2>${esc(p.titol)}</h2><p class="hdt">${esc(p.dates)}</p><div class="llico">${autoLink(p.html,{mode:"nav",once:true})}</div>
+  ${E.length||T.length?`<div class="hal"><p class="hk">Als textos</p>${E.length?`<div class="htags">${E.map(e=>`<a class="htag" href="#cultura-${e.id}">${esc(e.titol)}</a>`).join("")}</div>`:""}${T.length?`<ul class="htx">${T.map(t=>`<li><a href="#${t.id}" class="tl">${esc(t.title)}</a> <span class="ts">${esc(meta(t))} · ${t.lang}</span></li>`).join("")}</ul>`:""}</div>`:""}</li>`}).join("")}</ol>`;
+ const el=id!="historia-"+H.id&&document.getElementById(id);if(el)try{el.scrollIntoView()}catch(e){}}
 let IX={lang:"",q:""};
 function index(l){genMenu("textos");IX.lang=l||"";
  setHead(HOMEA,"Índex de textos",`${TEXTS.length} textos de llatí i grec`);
@@ -264,6 +276,7 @@ function route(){const id=(location.hash||"").slice(1),T=TEXTS.find(t=>t.id==id)
  if(id=="cultura"){cultIndex();return}
  if(id.startsWith("cultura-cat-")){const c=CATEGORIES.find(x=>"cultura-cat-"+x.id==id);if(c){cultCat(c);return}}
  if(id.startsWith("cultura-")&&ENTRADES[id.slice(8)]){entrada(ENTRADES[id.slice(8)]);return}
+ if(id.startsWith("historia-")){const H=HISTORIES.find(h=>id=="historia-"+h.id||id.startsWith("historia-"+h.id+"-"));if(H){historia(H,id);return}}
  const Ll=LLICONS.find(x=>x.id==id);if(Ll){llico(Ll);return}
  if(!T){home();return}
  if(CURT!==T){load(T);document.getElementById("h1").textContent=T.title;document.getElementById("sub").textContent="";
