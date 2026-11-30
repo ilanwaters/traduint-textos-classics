@@ -57,7 +57,7 @@ registraText({
         ["Huic","Dat. sg. m. / f. / n.","Dat. sg. m.","Complement de successit","a aquest"],
         ["Titus","Nom. sg.","Nom. sg.","Subjecte","Tit","c-tit"],
         ["filius","Nom. sg.","Nom. sg.","Aposició de Titus","fill"],
-        ["successit","3a sg. perfet ind. actiu (succedo)","","Verb","va succeir","g-compostos"]
+        ["successit","3a sg. perfet ind. actiu (succedo)","","Verb","va succeir","g-compostos",{parts:[["suc","preverbi","preverbi (sub-)"],["cess","arrel","arrel de perfet"],["it","desinència","3a sg. perfet"]]}]
       ],
       notes: ["Succedo regeix datiu: huic, «a aquest», és a dir, a Vespasià, de qui parlava el text anterior.","Filius és aposició de Titus: concorda amb ell en cas.","Succedo és un verb compost: sub + cedo, «venir darrere»."],
       tr: ["A aquest Tit fill va succeir","Tit, el fill, va succeir aquest","El va succeir el seu fill Tit"]
@@ -99,7 +99,7 @@ registraText({
         ["deliciae","Gen. / Dat. sg. / Nom. pl.","Nom. pl. f.","","delícia"],
         ["humani","Gen. sg. m. / n. / Nom. pl. m.","Gen. sg. n.","CN →","humà"],
         ["generis","Gen. sg.","Gen. sg. n.","","del gènere"],
-        ["diceretur","3a sg. imperfet subj. passiu (dico)","","Verb (passiva)","fos anomenat","g-dicor"]
+        ["diceretur","3a sg. imperfet subj. passiu (dico)","","Verb (passiva)","fos anomenat","g-dicor",{parts:[["dic","arrel"],["e","vocal temàtica"],["re","temps","imperfet subj."],["tur","desinència","3a sg. passiva"]]}]
       ],
       notes: ["Ut + subjuntiu després d'adeo: subordinada consecutiva.","Com a la frase 1b, dicor porta predicatius en nominatiu: amor et deliciae.","Deliciae, -arum només té plural, però es tradueix en singular: «la delícia»."],
       tr: ["que «amor i delícia del gènere humà» fos anomenat","que fos anomenat «amor i delícia del gènere humà»","que l'anomenaven «l'amor i la delícia del gènere humà»"]
@@ -111,7 +111,7 @@ registraText({
         ["facundissimus","Nom. sg. m. (superlatiu)","Nom. sg. m.","Atribut →","molt eloqüent","g-superl"],
         ["bellicosissimus","Nom. sg. m. (superlatiu)","Nom. sg. m.","","molt bel·licós","g-superl"],
         ["moderatissimus","Nom. sg. m. (superlatiu)","Nom. sg. m.","","molt moderat","g-superl"],
-        ["[fuit]","3a sg. perfet ind. (sum)","","Verb copulatiu","va ser"]
+        ["[fuit]","3a sg. perfet ind. (sum)","","Verb copulatiu","va ser","",{parts:[["fu","arrel","arrel de perfet"],["it","desinència","3a sg. perfet"]]}]
       ],
       notes: ["Tres superlatius en -issimus, tots atributs del subjecte el·líptic, Tit.","Fuit no és al text d'Eutropi: l'examen l'afegeix entre claudàtors perquè la frase s'entengui."],
       tr: ["molt eloqüent, molt bel·licós, molt moderat va ser","va ser molt eloqüent, molt bel·licós, molt moderat","Va ser eloqüentíssim, molt valent a la guerra i d'una gran moderació"]
@@ -119,7 +119,7 @@ registraText({
     {
       txt: "Causas Latine egit",
       type: ["princ","Principal"],
-      rows: [["Causas","Ac. pl.","Ac. pl. f.","CD","causes judicials"],["Latine","adverbi","—","CC de manera","en llatí"],["egit","3a sg. perfet ind. actiu (ago)","","Verb","va portar"]],
+      rows: [["Causas","Ac. pl.","Ac. pl. f.","CD","causes judicials"],["Latine","adverbi","—","CC de manera","en llatí"],["egit","3a sg. perfet ind. actiu (ago)","","Verb","va portar","",{parts:[["eg","arrel","arrel de perfet"],["it","desinència","3a sg. perfet"]]}]],
       notes: ["Causas agere és una expressió del dret: «pledejar», «defensar causes als tribunals».","Latine és un adverbi, no un adjectiu: «en llatí».","Egit és el perfet d'ago (egi): compte, l'arrel canvia."],
       tr: ["Causes en llatí va portar","Va portar causes en llatí","Va pledejar en llatí"]
     },
@@ -131,7 +131,7 @@ registraText({
         ["et","conjunció","—","","i"],
         ["tragoedias","Ac. pl.","Ac. pl. f.","","tragèdies"],
         ["Graece","adverbi","—","CC de manera","en grec"],
-        ["composuit","3a sg. perfet ind. actiu (compono)","","Verb","va compondre","g-compostos"]
+        ["composuit","3a sg. perfet ind. actiu (compono)","","Verb","va compondre","g-compostos",{parts:[["com","preverbi"],["pos","arrel"],["u","temps","perfet"],["it","desinència","3a sg."]]}]
       ],
       notes: ["Aquesta oració va juxtaposada a l'anterior, sense conjunció: és un asíndeton. En català hi podem posar una «i».","Poema, -atis és un neutre de la 3a declinació, d'origen grec: el plural fa -ata.","Latine… Graece: el contrast entre les dues llengües de la cultura romana."],
       tr: ["poemes i tragèdies en grec va compondre","va compondre poemes i tragèdies en grec","i va escriure poemes i tragèdies en grec"]

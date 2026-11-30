@@ -84,7 +84,7 @@ registraText({
         ["nostros","Ac. pl. m.","Ac. pl. m.","CD","els nostres"],
         ["in","preposició + abl.","—","CC de lloc on →","a"],
         ["castris","Dat. / Abl. pl.","Abl. pl. n.","","el campament"],
-        ["continerent","3a pl. imperfet subj. actiu (contineo)","","Verb","retinguessin"]
+        ["continerent","3a pl. imperfet subj. actiu (contineo)","","Verb","retinguessin","",{parts:[["con","preverbi"],["tin","arrel"],["e","vocal temàtica"],["re","temps","imperfet subj."],["nt","desinència","3a pl."]]}]
       ],
       notes: ["Antecedent de quae: tempestates (femení plural). Per això quae és nominatiu plural femení i fa de subjecte.","La relativa porta el verb en subjuntiu: té valor consecutiu, «uns temporals tals que retenien…».","Castra, -orum és un plural amb significat singular: «el campament».","Nostros: els nostres, és a dir, els soldats romans."],
       tr: ["els quals tant els nostres en el campament retinguessin","que retinguessin tant els nostres al campament","que retenien els nostres al campament"]
@@ -97,7 +97,7 @@ registraText({
         ["hostem","Ac. sg.","Ac. sg. m.","CD","l'enemic"],
         ["a","preposició + abl.","—","CC de separació →","de"],
         ["pugna","Nom. / Abl. sg.","Abl. sg.","","el combat"],
-        ["prohiberent","3a pl. imperfet subj. actiu (prohibeo)","","Verb","apartessin"]
+        ["prohiberent","3a pl. imperfet subj. actiu (prohibeo)","","Verb","apartessin","",{parts:[["pro","preverbi"],["hib","arrel"],["e","vocal temàtica"],["re","temps","imperfet subj."],["nt","desinència","3a pl."]]}]
       ],
       notes: ["El subjecte és el mateix de la frase anterior: quae, els temporals.","Pugna podria ser nominatiu, però va regit per a, que vol ablatiu.","Prohibere aliquem a re: «apartar algú d'alguna cosa», «impedir-li-la»."],
       tr: ["com l'enemic del combat apartessin","com apartessin l'enemic del combat","i impedien a l'enemic de combatre"]
@@ -112,7 +112,7 @@ registraText({
         ["in","preposició + ac.","—","CC de direcció →","a"],
         ["omnes","Nom. / Ac. pl. m. / f.","Ac. pl. f.","","totes"],
         ["partes","Nom. / Ac. pl.","Ac. pl. f.","","parts"],
-        ["dimiserunt","3a pl. perfet ind. actiu (dimitto)","","Verb","van enviar","g-compostos"]
+        ["dimiserunt","3a pl. perfet ind. actiu (dimitto)","","Verb","van enviar","g-compostos",{parts:[["di","preverbi"],["mis","arrel","arrel de perfet"],["erunt","desinència","3a pl. perfet"]]}]
       ],
       notes: ["Barbari podria ser genitiu singular, però concorda amb dimiserunt (3a pl.): és el subjecte. Els bàrbars són els britans.","In + acusatiu indica direcció.","Dimitto és un verb compost: dis + mitto, «enviar en diverses direccions»."],
       tr: ["Mentrestant els bàrbars missatgers a totes parts van enviar","Mentrestant, els bàrbars van enviar missatgers a totes parts","Mentrestant, els bàrbars van enviar missatgers arreu"]
@@ -125,7 +125,7 @@ registraText({
         ["nostrorum","Gen. pl. m. / n.","Gen. pl. m.","CN de paucitatem →","nostres"],
         ["militum","Gen. pl.","Gen. pl. m.","","soldats"],
         ["suis","Dat. / Abl. pl.","Dat. pl. m.","CI","als seus"],
-        ["praedicaverunt","3a pl. perfet ind. actiu (praedico)","","Verb","van proclamar"]
+        ["praedicaverunt","3a pl. perfet ind. actiu (praedico)","","Verb","van proclamar","",{parts:[["prae","preverbi"],["dic","arrel"],["a","vocal temàtica"],["v","temps","perfet"],["erunt","desinència","3a pl. perfet"]]}]
       ],
       notes: ["-que equival a un et posat davant de paucitatem: coordina aquesta frase amb l'anterior.","El subjecte és el mateix: els bàrbars. Suis: «als seus», els seus compatriotes.","Compte: praedico, -are (1a conjugació) vol dir «proclamar»; praedico, -ere (3a) vol dir «predir»."],
       tr: ["i el petit nombre dels nostres soldats als seus van proclamar","i van proclamar als seus el petit nombre dels nostres soldats","i van fer saber als seus que els nostres soldats eren pocs"]

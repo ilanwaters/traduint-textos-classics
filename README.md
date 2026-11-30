@@ -112,12 +112,13 @@ registraEntrada({
 | `source`, `sourceLink` | font i, si n'hi ha, entrada de cultura (`c-<id>`) que s'obre en clicar-la |
 | `context` | paràgraf de context de la primera pantalla |
 | `notes` | (opcional) notes de l'examen |
-| `text` | una llista per oració; cada paraula és `["forma"]` o `["forma","marca"]`. Marca `"v"`: verb conjugat; `"s"`: element de separació; `"p"`: partícula connectiva (μέν, δέ, τε, autem, enim, itaque…), que es veu com a separador i al pas «Frases independents» surt ratllada, amb el botó «Amaga les partícules»; `"pe"`: paraula amb partícula enclítica (-que, -ve, -ne), on només es ratlla la terminació |
+| `text` | una llista per oració; cada paraula és `["forma"]` o `["forma","marca"]`. Marca `"v"`: verb conjugat; `"s"`: element de separació; `"p"`: partícula connectiva (μέν, δέ, τε, autem, enim, itaque…), que es veu com a separador; al pas «Frases independents» i a les graelles surt en gris, la seva funció hi apareix com a «Connector: no forma part de l'oració» i el botó «Amaga les partícules» (un sol estat per a tot el text) la fa desaparèixer; `"pe"`: paraula amb partícula enclítica (-que, -ve, -ne), on només es ratlla la terminació |
 | `sepnotes` | notes de la pantalla «Separadors» (admet `<b>` i `<i>`) |
 | `vocab` | `["enunciat","significat"]` |
 | `units` | les frases simples, en l'ordre en què apareixen al text |
 | `units[].type` | `["princ","Principal"]`, `["sub","Subordinada de relatiu"]`, `["part","Ablatiu absolut"]`… |
 | `units[].rows` | graella: `[paraula, casos possibles, cas que és aquí, funció, significat, fitxa?]` (fitxa de gramàtica `g-…` o entrada de cultura `c-<id>`; si no n'hi ha, la paraula s'enllaça sola si és una forma del Diccionari). Una funció buida (`""`) s'uneix a la cel·la anterior; si la funció acaba amb ` →`, la fletxa no es mostra |
+| `units[].rows[…]` (opcional, al final de la fila d'un verb) | `{parts:[[peça, tipus, etiqueta?], …]}`: descomposició del verb, que s'obre clicant-lo a la graella. Tipus: `preverbi`, `augment`, `reduplicació`, `arrel`, `temps`, `vocal temàtica`, `desinència` (cada tipus té el seu color). L'etiqueta és opcional (si no n'hi ha, surt el tipus): `[["ἀπ","preverbi"],["ε","augment"],["κρίν","arrel"],["α","temps","aorist"],["ντο","desinència","3a pl. mitjana"]]`. Si la fila no té fitxa, posa `""` a la sisena posició. Les peces han de formar la paraula sencera |
 | `units[].notes`, `units[].tr` | observacions i traducció `[literal, ajustada, natural]` |
 | `umap` | per a cada paraula de `text`, el número (1, 2…) de la frase simple a què pertany |
 | `uvoc` | per a cada frase simple, les paraules del vocabulari (la primera paraula de l'enunciat) |

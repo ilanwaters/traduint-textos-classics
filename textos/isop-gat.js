@@ -79,7 +79,7 @@ registraText({
       type: ["princ","Principal"],
       rows: [
         ["Αἴλουρος","Nom. sg. (2a decl.)","Nom. sg. m.","Subjecte","gat"],
-        ["παρεγένετο","3a sg. aorist ind. mitjà (παραγίγνομαι)","","Verb","es va presentar"],
+        ["παρεγένετο","3a sg. aorist ind. mitjà (παραγίγνομαι)","","Verb","es va presentar","",{parts:[["παρ","preverbi"],["ε","augment"],["γέν","arrel","arrel d'aorist"],["ε","vocal temàtica"],["το","desinència","3a sg. mitjana"]]}],
         ["πρὸ","preposició + gen.","—","CC de lloc →","davant de"],
         ["τῆς","Gen. sg. f. (article)","Gen. sg. f.","","el"],
         ["ἐπαύλεως","Gen. sg. (3a decl., tema en -ι)","Gen. sg. f.","","corral"]
@@ -105,7 +105,7 @@ registraText({
         ["τινι","Dat. sg. m./f./n. (indefinit τις, τι)","Dat. sg. f.","","un"],
         ["ἐπαύλει","Dat. sg. (3a decl.)","Dat. sg. f.","","corral"],
         ["ὄρνιθες","Nom. / Voc. pl. (3a decl.)","Nom. pl. f.","Subjecte","gallines"],
-        ["νοσοῦσι","3a pl. present ind. actiu (νοσέω); també datiu pl. del participi","","Verb","estan malaltes"]
+        ["νοσοῦσι","3a pl. present ind. actiu (νοσέω); també datiu pl. del participi","","Verb","estan malaltes","",{parts:[["νοσ","arrel"],["οῦσι","desinència","3a pl. (amb ε contreta)"]]}]
       ],
       notes: ["Ὅτι introdueix una completiva que fa de complement directe d'ἀκούσας: és el que va sentir el gat.","Τινι és l'indefinit τις, τι: «un, algun». És enclític (no porta accent propi) i per això ἔν en porta.","Νοσοῦσι ve de νοσέ-ουσι: els verbs contractes en -έω fusionen les vocals.","Νοσοῦσι també podria ser datiu plural del participi, però aquí cal un verb conjugat per a la completiva, i ὄρνιθες n'és el subjecte.","El grec diu «estan» (present) perquè manté el temps de la notícia. En català, després d'un passat, diem «estaven»."],
       tr: ["que en un corral gallines estan malaltes","que en un corral les gallines estaven malaltes","que en un corral hi havia unes gallines malaltes"]
@@ -142,7 +142,7 @@ registraText({
       type: ["princ","Coordinada"],
       rows: [
         ["καὶ","conjunció copulativa","—","Nexe","i"],
-        ["ἠρώτησεν","3a sg. aorist ind. actiu (ἐρωτάω)","","Verb","va preguntar"],
+        ["ἠρώτησεν","3a sg. aorist ind. actiu (ἐρωτάω)","","Verb","va preguntar","",{parts:[["ἠ","augment","augment (ε+ε)"],["ρώτη","arrel","arrel allargada"],["σ","temps","aorist"],["εν","desinència","3a sg."]]}],
         ["αὐτὰς","Ac. pl. f. (αὐτός, -ή, -ό)","Ac. pl. f.","CD","a elles"],
         ["περὶ","preposició + gen.","—","CC de tema →","sobre"],
         ["τῆς","Gen. sg. f. (article)","Gen. sg. f.","","la"],
@@ -157,7 +157,7 @@ registraText({
       rows: [
         ["αἱ","Nom. pl. f. (article amb valor de pronom)","Nom. pl. f.","Subjecte","elles"],
         ["δὲ","partícula","—","Nexe","i, però"],
-        ["ἀπεκρίναντο","3a pl. aorist ind. mitjà (ἀποκρίνομαι)","","Verb","van respondre"]
+        ["ἀπεκρίναντο","3a pl. aorist ind. mitjà (ἀποκρίνομαι)","","Verb","van respondre","",{parts:[["ἀπ","preverbi"],["ε","augment"],["κρίν","arrel"],["α","temps","aorist"],["ντο","desinència","3a pl. mitjana"]]}]
       ],
       notes: ["Ὁ δέ, ἡ δέ, αἱ δέ… a l'inici d'una oració: l'article fa de pronom i indica canvi de subjecte. Ara parlen les gallines: «i elles».","Ἀπεκρίναντο és un aorist mitjà (nota 4). L'augment va entre el prefix i l'arrel: ἀπ-ε-κρίναντο.","El que responen (2b i 2c) va en estil directe."],
       tr: ["elles i van respondre","i elles van respondre","Però elles li van respondre"]
@@ -167,7 +167,7 @@ registraText({
       type: ["princ","Principal (estil directe)"],
       rows: [
         ["ὑγιῶς","adverbi (d'ὑγιής, «sa»)","—","CC de manera","sanament"],
-        ["ἕξομεν","1a pl. futur ind. actiu (ἔχω)","","Verb","tindrem"]
+        ["ἕξομεν","1a pl. futur ind. actiu (ἔχω)","","Verb","tindrem","",{parts:[["ἕ","arrel","arrel (ἑχ)"],["ξ","temps","futur (χ+σ)"],["ο","vocal temàtica"],["μεν","desinència","1a pl."]]}]
       ],
       notes: ["Ἔχω + adverbi vol dir «estar»: ὑγιῶς ἔχω, «estic bé de salut» (nota 5).","Ἕξομεν és el futur d'ἔχω (ἕξω). Fixa't en l'esperit aspre: el futur el recupera.","El subjecte, «nosaltres», és dins del verb: són les gallines.","És la principal de la condicional que ve a continuació."],
       tr: ["sanament tindrem","estarem bé de salut","Estarem perfectament"]
@@ -179,7 +179,7 @@ registraText({
         ["ἐὰν","conjunció condicional (+ subj.)","—","Nexe","si"],
         ["σὺ","Nom. sg. (pronom personal de 2a pers.)","Nom. sg.","Subjecte","tu"],
         ["ἐντεῦθεν","adverbi de lloc","—","CC de lloc (d'on)","d'aquí"],
-        ["ἀπαλλαγῇς","2a sg. aorist subj. passiu (ἀπαλλάσσω)","","Verb","te'n vas"]
+        ["ἀπαλλαγῇς","2a sg. aorist subj. passiu (ἀπαλλάσσω)","","Verb","te'n vas","",{parts:[["ἀπ","preverbi"],["αλλαγ","arrel","arrel d'aorist passiu"],["ῇ","vocal temàtica","vocal de subjuntiu"],["ς","desinència","2a sg."]]}]
       ],
       notes: ["Ἐάν + subjuntiu: condicional eventual. Es refereix al futur: «si te'n vas».","Ἀπαλλάσσω en passiva vol dir «marxar» (nota 6). Ἀπαλλαγῇς és un aorist passiu sense -θ- (ἀπηλλάγην); en subjuntiu no porta augment.","Σύ és explícit perquè és emfàtic: el problema ets tu."],
       tr: ["si tu d'aquí te'n vas","si tu te'n vas d'aquí","si tu te'n vas d'aquí"]
@@ -195,7 +195,7 @@ registraText({
         ["τοὺς","Ac. pl. m. (article)","Ac. pl. m.","CD →","els"],
         ["φρονίμους","Ac. pl. m. (adjectiu)","Ac. pl. m.","","assenyats"],
         ["οὐ","adverbi de negació","—","CC de negació","no"],
-        ["λανθάνουσι","3a pl. present ind. actiu (λανθάνω); també datiu pl. del participi","","Verb","passen desapercebuts"]
+        ["λανθάνουσι","3a pl. present ind. actiu (λανθάνω); també datiu pl. del participi","","Verb","passen desapercebuts","",{parts:[["λανθάν","arrel","tema de present"],["ουσι","desinència","3a pl. (ο + νσι)"]]}]
       ],
       notes: ["És la moralitat de la faula. Moltes faules d'Isop acaben amb la fórmula οὕτως καί…, «així també…».","Οἱ πονηροί i τοὺς φρονίμους són adjectius substantivats per l'article: «els malvats», «els assenyats».","Λανθάνω + acusatiu: «passar desapercebut a algú». La persona que no se n'adona va en acusatiu.","Present gnòmic: expressa una veritat general, que val sempre."],
       tr: ["així també els malvats els assenyats no passen desapercebuts","així també els malvats no passen desapercebuts als assenyats","De la mateixa manera, la gent dolenta no enganya les persones assenyades"]
@@ -206,7 +206,7 @@ registraText({
       rows: [
         ["κἂν","crasi de καὶ ἐάν (+ subj.)","—","Nexe","encara que"],
         ["χρηστότητα","Ac. sg. (3a decl.)","Ac. sg. f.","CD","bondat"],
-        ["ὑποκρίνωνται","3a pl. present subj. mitjà (ὑποκρίνομαι)","","Verb","fingeixin"]
+        ["ὑποκρίνωνται","3a pl. present subj. mitjà (ὑποκρίνομαι)","","Verb","fingeixin","",{parts:[["ὑπο","preverbi"],["κρίν","arrel"],["ω","vocal temàtica","vocal de subjuntiu"],["νται","desinència","3a pl. mitjana"]]}]
       ],
       notes: ["Κἄν = καί + ἐάν (crasi). Amb subjuntiu, és concessiu: «encara que» (nota 7).","El subjecte són οἱ πονηροί, de la frase anterior.","Ὑποκρίνωνται: la -ω- llarga de la terminació és la marca del subjuntiu (indicatiu: ὑποκρίνονται).","D'ὑποκρίνομαι ve ὑποκριτής, «actor», i d'aquí el català «hipòcrita»: el que fa teatre."],
       tr: ["encara que bondat fingeixin","encara que fingeixin bondat","per molt que facin veure que són bons"]

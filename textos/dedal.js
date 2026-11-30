@@ -61,7 +61,7 @@ registraText({
         ["labyrinthum","Ac. sg.","Ac. sg.","CD","un laberint","c-laberint"],
         ["inextricabili","Dat. / Abl. sg.","Abl. sg.","Compl. del nom de labyrinthum (abl. de qualitat) →","inextricable","g-adj3"],
         ["exitu","Abl. sg.","Abl. sg.","","de sortida","g-decl4"],
-        ["fecit","3a sg. perfet ind. actiu (facio)","","Verb","va fer"]
+        ["fecit","3a sg. perfet ind. actiu (facio)","","Verb","va fer","",{parts:[["fec","arrel","arrel de perfet"],["it","desinència","3a sg. perfet"]]}]
       ],
       notes: ["Minotauro és datiu, no ablatiu: indica per a qui es fa el laberint.","Inextricabili només pot ser ablatiu aquí perquè concorda amb exitu, que només pot ser ablatiu.","Inextricabili exitu descriu el laberint: és un ablatiu de qualitat."],
       tr: ["Aleshores Dèdal al Minotaure un laberint de sortida inextricable va fer","Aleshores Dèdal va fer per al Minotaure un laberint de sortida inextricable","Aleshores Dèdal va construir per al Minotaure un laberint del qual era impossible sortir"]
@@ -95,7 +95,7 @@ registraText({
         ["Daedalum","Ac. sg.","Ac. sg.","CD","Dèdal","c-dedal"],
         ["in","preposició + ac.","—","CC de lloc a on →","a"],
         ["custodiam","Ac. sg.","Ac. sg.","","la presó"],
-        ["coniecit","3a sg. perfet ind. actiu (conicio)","","Verb","va llançar, va ficar","g-compostos"]
+        ["coniecit","3a sg. perfet ind. actiu (conicio)","","Verb","va llançar, va ficar","g-compostos",{parts:[["con","preverbi"],["iec","arrel","arrel de perfet"],["it","desinència","3a sg. perfet"]]}]
       ],
       notes: ["In amb acusatiu indica direcció (lloc a on); amb ablatiu, lloc on. Compara-ho amb in quo.","Coniecit és un verb compost: con + iacio."],
       tr: ["Minos Dèdal a la presó va llançar","Minos va llançar Dèdal a la presó","Minos va fer tancar Dèdal a la presó"]
@@ -112,7 +112,7 @@ registraText({
         ["Icaro","Dat. / Abl. sg.","Dat. sg.","CI (coordinat amb sibi)","per a Ícar","c-icar"],
         ["filio","Dat. / Abl. sg.","Dat. sg.","Aposició d'Icaro","fill"],
         ["suo","Dat. / Abl. sg. m. / n.","Dat. sg. m.","Concorda amb filio","seu"],
-        ["fecit","3a sg. perfet ind. actiu (facio)","","Verb","va fer"]
+        ["fecit","3a sg. perfet ind. actiu (facio)","","Verb","va fer","",{parts:[["fec","arrel","arrel de perfet"],["it","desinència","3a sg. perfet"]]}]
       ],
       notes: ["Icaro és datiu perquè va coordinat amb sibi, que és datiu: les paraules unides per et van en el mateix cas.","Filio suo és aposició d'Icaro: concorda amb ell en cas."],
       tr: ["Per tant Dèdal plomes per a ell i per a Ícar fill seu va fer","Per tant, Dèdal va fer plomes per a ell i per al seu fill Ícar","Així doncs, Dèdal es va fer unes ales de plomes per a ell i per al seu fill Ícar"]
@@ -123,7 +123,7 @@ registraText({
       rows: [
         ["et","conjunció","—","Nexe (copulatiu)","i"],
         ["inde","adverbi","—","CC de lloc (d'on)","d'allà"],
-        ["avolarunt","3a pl. perfet ind. actiu (avolo) = avolaverunt","","Verb","van fugir volant","g-compostos"]
+        ["avolarunt","3a pl. perfet ind. actiu (avolo) = avolaverunt","","Verb","van fugir volant","g-compostos",{parts:[["a","preverbi"],["vol","arrel"],["a","vocal temàtica"],["runt","desinència","3a pl. perfet (= -verunt)"]]}]
       ],
       notes: ["Avolarunt és la forma contracta d'avolaverunt.","El subjecte és el·líptic i plural: Dèdal i Ícar.","Avolo és un verb compost: a(b) + volo, «volar lluny d'un lloc»."],
       tr: ["i d'allà van fugir volant","i d'allà van fugir volant","i se'n van anar volant"]
@@ -152,7 +152,7 @@ registraText({
       type: ["princ","Principal"],
       rows: [
         ["Icarus","Nom. sg.","Nom. sg.","Subjecte","Ícar","c-icar"],
-        ["decidit","3a sg. ind. actiu: present (dēcĭdit) o perfet (dēcīdit)","","Verb","va caure","g-compostos"],
+        ["decidit","3a sg. ind. actiu: present (dēcĭdit) o perfet (dēcīdit)","","Verb","va caure","g-compostos",{parts:[["de","preverbi"],["cid","arrel"],["it","desinència","3a sg."]]}],
         ["in","preposició + ac.","—","CC de lloc a on →","a"],
         ["mare","Nom. / Ac. sg. n.","Ac. sg.","","el mar"]
       ],

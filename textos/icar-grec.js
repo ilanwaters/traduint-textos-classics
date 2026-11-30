@@ -49,7 +49,7 @@ registraText({
         ["τοῦ","Gen. sg. m. / n. (article)","Gen. sg. m.","","el"],
         ["παιδὸς","Gen. sg. (3a decl.)","Gen. sg. m.","","fill"],
         ["Ἰκάρου","Gen. sg. (2a decl.)","Gen. sg. m.","","Ícar","c-icar"],
-        ["καθεῖρξεν","3a sg. aorist ind. actiu (καθείργω)","","Verb","va tancar"]
+        ["καθεῖρξεν","3a sg. aorist ind. actiu (καθείργω)","","Verb","va tancar","",{parts:[["καθ","preverbi"],["εῖρ","arrel","arrel (augment amagat)"],["ξ","temps","aorist (γ+σ)"],["εν","desinència","3a sg."]]}]
       ],
       notes: ["Μετά amb genitiu indica companyia, «amb»; amb acusatiu vol dir «després de».","Ἰκάρου és aposició de τοῦ παιδός: «el fill, Ícar».","Καθεῖρξεν és un verb compost (κατα- + εἵργω) en aorist sigmàtic: la σ de la terminació s'ha unit a la consonant de l'arrel (γ + σ = ξ)."],
       tr: ["Minos Dèdal en el laberint amb el fill Ícar va tancar","Minos va tancar Dèdal en el laberint amb el fill Ícar","Minos va tancar Dèdal al laberint juntament amb el seu fill Ícar"]
@@ -60,7 +60,7 @@ registraText({
       rows: [
         ["Δαίδαλος","Nom. sg. (2a decl.)","Nom. sg. m.","Subjecte","Dèdal","c-dedal"],
         ["δὲ","partícula","—","Nexe","aleshores"],
-        ["ἐνετείλατο","3a sg. aorist ind. mitjà (ἐντέλλομαι)","","Verb","va ordenar","g-infcomp"],
+        ["ἐνετείλατο","3a sg. aorist ind. mitjà (ἐντέλλομαι)","","Verb","va ordenar","g-infcomp",{parts:[["ἐν","preverbi"],["ε","augment"],["τείλ","arrel"],["α","temps","aorist"],["το","desinència","3a sg. mitjana"]]}],
         ["αὐτῷ","Dat. sg. m. / n. (αὐτός)","Dat. sg. m.","CI","a ell"]
       ],
       notes: ["Ἐντέλλομαι és un verb de manament: porta un datiu (a qui es mana, αὐτῷ) i un infinitiu (què es mana, la frase 2d).","Αὐτῷ és Ícar.","A ἐνετείλατο, l'augment ε va entre el preverbi i l'arrel: ἐν-ε-τείλατο."],
@@ -112,7 +112,7 @@ registraText({
         ["δὲ","partícula","—","Nexe","però"],
         ["ἀεὶ","adverbi","—","CC de temps","sempre"],
         ["ὑψηλότερον","Nom. / Ac. sg. n. (comparatiu d'ὑψηλός)","Ac. sg. n.","CC de lloc (adverbi)","més amunt"],
-        ["ἐπέτετο","3a sg. imperfet ind. mitjà (πέτομαι)","","Verb","volava"]
+        ["ἐπέτετο","3a sg. imperfet ind. mitjà (πέτομαι)","","Verb","volava","",{parts:[["ἐ","augment"],["πέτ","arrel"],["ε","vocal temàtica"],["το","desinència","3a sg. mitjana"]]}]
       ],
       notes: ["Ὑψηλότερον és un comparatiu en neutre que fa d'adverbi: «més amunt». Amb ἀεί: «cada vegada més amunt».","Ἐπέτετο és imperfet: una acció que dura, «volava»."],
       tr: ["Ícar però sempre més amunt volava","Però Ícar volava sempre més amunt","Però Ícar volava cada vegada més amunt"]
@@ -144,7 +144,7 @@ registraText({
       type: ["princ","Principal"],
       rows: [
         ["Ἴκαρος","Nom. sg. (2a decl.)","Nom. sg. m.","Subjecte","Ícar","c-icar"],
-        ["ἀπέθανε","3a sg. aorist ind. actiu (ἀποθνῄσκω)","","Verb","va morir"]
+        ["ἀπέθανε","3a sg. aorist ind. actiu (ἀποθνῄσκω)","","Verb","va morir","",{parts:[["ἀπ","preverbi"],["έ","augment"],["θαν","arrel","arrel d'aorist"],["ε","vocal temàtica"]]}]
       ],
       notes: ["Ἀπέθανε és un aorist radical: ἀπ-έ-θανε, amb l'augment entre el preverbi ἀπο- i l'arrel."],
       tr: ["Ícar va morir","Ícar va morir","Ícar va morir"]

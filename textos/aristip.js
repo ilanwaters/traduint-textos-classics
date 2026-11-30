@@ -56,7 +56,7 @@ registraText({
         ["Ἀρίστιππος","Nom. sg. (2a decl.)","Nom. sg. m.","Subjecte","Aristip","c-aristip"],
         ["ὁ","Nom. sg. m. (article)","Nom. sg. m.","Aposició de Ἀρίστιππος","el"],
         ["φιλόσοφος","Nom. sg. (2a decl.)","Nom. sg. m.","","filòsof"],
-        ["ἔφη","3a sg. imperfet ind. actiu (φημί)","","Verb","va dir"]
+        ["ἔφη","3a sg. imperfet ind. actiu (φημί)","","Verb","va dir","",{parts:[["ἔ","augment"],["φη","arrel"]]}]
       ],
       notes: ["Ὁ φιλόσοφος és aposició d'Ἀρίστιππος: concorda amb ell en cas.","Ἔφη és l'imperfet de φημί (nota 5). Aquí es tradueix com un passat puntual: «va dir».","El que diu Aristip (2a, 2b i 2c) és en estil directe i fa de complement directe d'ἔφη."],
       tr: ["Aristip el filòsof va dir","Aristip, el filòsof, va dir","El filòsof Aristip va respondre"]
@@ -86,7 +86,7 @@ registraText({
         ["τῶν","Gen. pl. (article)","Gen. pl. m.","","dels"],
         ["πλουσίων","Gen. pl. (adjectiu substantivat)","Gen. pl. m.","","rics"],
         ["θύρας","Gen. sg. / Ac. pl. (1a decl.)","Ac. pl. f.","","portes"],
-        ["ἔρχονται","3a pl. present ind. mitjà (ἔρχομαι)","","Verb","van"]
+        ["ἔρχονται","3a pl. present ind. mitjà (ἔρχομαι)","","Verb","van","",{parts:[["ἔρχ","arrel"],["ο","vocal temàtica"],["νται","desinència","3a pl. mitjana"]]}]
       ],
       notes: ["Διὰ τί, «per què» (nota 4), introdueix una interrogativa indirecta: és la pregunta de Dionís i depèn d'ἐρωτηθείς.","Θύρας podria ser genitiu singular, però concorda amb τάς, que només pot ser acusatiu plural.","Τῶν πλουσίων, entre l'article i el nom, és complement del nom de θύρας: «les portes dels rics».","Ἔρχομαι té forma mitjana però significat actiu: «anar»."],
       tr: ["per què els d'una banda filòsofs a les dels rics portes van","per què els filòsofs van a les portes dels rics","per què els filòsofs van a trucar a la porta dels rics"]
@@ -103,7 +103,7 @@ registraText({
         ["τῶν","Gen. pl. (article)","Gen. pl. m.","","dels"],
         ["φιλοσόφων","Gen. pl. (2a decl.)","Gen. pl. m.","","filòsofs"],
         ["οὐκ","adverbi de negació","—","CC de negació","no"],
-        ["ἔρχονται","3a pl. present ind. mitjà (ἔρχομαι)","","Verb","van"]
+        ["ἔρχονται","3a pl. present ind. mitjà (ἔρχομαι)","","Verb","van","",{parts:[["ἔρχ","arrel"],["ο","vocal temàtica"],["νται","desinència","3a pl. mitjana"]]}]
       ],
       notes: ["És la segona part de la pregunta, coordinada amb 1c per μέν … δέ.","Τάς no porta nom: se sobreentén θύρας, que ja ha sortit a la frase anterior (el·lipsi).","Οὐ pren la forma οὐκ davant de vocal amb esperit suau."],
       tr: ["els d'altra banda rics a les dels filòsofs no van","en canvi, els rics no van a les dels filòsofs","i, en canvi, els rics no van a casa dels filòsofs"]
@@ -115,7 +115,7 @@ registraText({
         ["διότι","conjunció causal","—","Nexe","perquè"],
         ["οἱ","Nom. pl. m. (article amb valor de pronom)","Nom. pl. m.","Subjecte","els uns"],
         ["μὲν","partícula","—","Correlació amb δ᾽ (2c)","d'una banda"],
-        ["ἴσασιν","3a pl. perfet ind. actiu (οἶδα), amb valor de present","","Verb","saben"],
+        ["ἴσασιν","3a pl. perfet ind. actiu (οἶδα), amb valor de present","","Verb","saben","",{parts:[["ἴσ","arrel"],["ασιν","desinència","3a pl. perfet"]]}],
         ["ταῦτα","Nom. / Ac. pl. n. (οὗτος)","Ac. pl. n.","CD (antecedent de ὧν)","aquestes coses"]
       ],
       notes: ["Οἱ μέν … οἱ δέ: «els uns … els altres». Aquí l'article fa de pronom: els uns són els filòsofs, i els altres, els rics.","Οἶδα és un perfet amb significat de present: ἴσασιν, «saben» (nota 6).","Ταῦτα és l'antecedent del relatiu ὧν de la frase 2b."],
@@ -126,7 +126,7 @@ registraText({
       type: ["sub","Subordinada de relatiu"],
       rows: [
         ["ὧν","Gen. pl. (relatiu ὅς, ἥ, ὅ)","Gen. pl. n.","Complement de δέονται (genitiu)","de les quals"],
-        ["δέονται","3a pl. present ind. mitjà (δέω, δέομαι)","","Verb","necessiten"]
+        ["δέονται","3a pl. present ind. mitjà (δέω, δέομαι)","","Verb","necessiten","",{parts:[["δέ","arrel"],["ο","vocal temàtica"],["νται","desinència","3a pl. mitjana"]]}]
       ],
       notes: ["Antecedent de ὧν: ταῦτα (neutre plural).","Δέομαι regeix genitiu (nota 7): per això el relatiu va en genitiu, encara que en català diem «el que necessiten»."],
       tr: ["de les quals necessiten","de les quals tenen necessitat","què necessiten"]
@@ -138,7 +138,7 @@ registraText({
         ["οἱ","Nom. pl. m. (article amb valor de pronom)","Nom. pl. m.","Subjecte","els altres"],
         ["δ᾽","partícula (δέ elidit)","—","Correlació amb μέν (2a)","en canvi"],
         ["οὐκ","adverbi de negació","—","CC de negació","no"],
-        ["ἴσασιν","3a pl. perfet ind. actiu (οἶδα), amb valor de present","","Verb","saben"]
+        ["ἴσασιν","3a pl. perfet ind. actiu (οἶδα), amb valor de present","","Verb","saben","",{parts:[["ἴσ","arrel"],["ασιν","desinència","3a pl. perfet"]]}]
       ],
       notes: ["Se sobreentén el complement de la frase 2a: els rics no saben «què necessiten».","Δ᾽ és δέ amb la vocal elidida davant de vocal."],
       tr: ["els altres no saben","en canvi, els altres no ho saben","i els rics, no"]
