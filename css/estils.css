@@ -115,6 +115,9 @@ sup.hn{color:var(--terra);font:600 15px "Source Sans 3";margin-right:2px}
 .exn{color:var(--mut);font-size:14.5px;margin:4px 0 0}
 .tag{display:inline-block;font:600 13px "Source Sans 3";border:1px solid currentColor;border-radius:999px;padding:1px 9px;margin-right:6px}
 .tag.princ{color:var(--ink)}.tag.sub{color:var(--blu)}.tag.part{color:var(--gold)}
+/* Etiqueta de tipus clicable (obre la fitxa): cursor de mà i fons suau en passar-hi */
+button.tagb{background:none;cursor:pointer;line-height:inherit;transition:background-color .15s}
+button.tagb:hover,button.tagb:focus-visible{background:color-mix(in srgb,currentColor 14%,transparent)}
 .scroll{overflow-x:auto;margin-top:8px}
 table.gr{border-collapse:separate;border-spacing:0;min-width:100%;font-size:15.5px;margin-top:8px}
 table.gr th,table.gr td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:7.5em;padding:7px 9px;text-align:left;vertical-align:top}
