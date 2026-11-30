@@ -122,8 +122,15 @@ table.ix td a{color:inherit;font:600 18px "EB Garamond",serif;text-decoration:no
 nav.steps .grp{display:none}
 nav.steps :is(button,a) small{display:none}
 @media(min-width:900px){
- .wrap{max-width:1180px}
- .layout.side{display:grid;grid-template-columns:230px minmax(0,1fr);gap:40px;align-items:start}
+ /* Ordinador: la pàgina s'eixampla perquè les graelles hi càpiguen senceres sense lliscar;
+    la resta de continguts mantenen una amplada de lectura còmoda. */
+ .wrap{max-width:1600px;padding:0 32px}
+ .layout.side{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:start}
+ .layout.side main>*:not(.scroll):not(:last-child){max-width:880px}
+ table.gr{font-size:14px}
+ table.gr th,table.gr td{min-width:0;padding:6px 7px}
+ table.gr th{min-width:5.5em;max-width:6.5em}
+ table.gr td.w{font-size:18px}
  .layout.side nav.steps{flex-direction:column;gap:2px;overflow:visible;position:sticky;top:16px;padding:8px 0;max-height:calc(100vh - 32px);overflow-y:auto}
  .layout.side nav.steps :is(button,a){text-align:left;border:0;border-radius:8px;background:none;padding:7px 12px;min-height:36px;color:var(--mut)}
  .layout.side nav.steps :is(button,a):hover{background:var(--pan)}
