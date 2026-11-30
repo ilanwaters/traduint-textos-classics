@@ -179,7 +179,7 @@ registraText({
         ["ἐὰν","conjunció condicional (+ subj.)","—","Nexe","si"],
         ["σὺ","Nom. sg. (pronom personal de 2a pers.)","Nom. sg.","Subjecte","tu"],
         ["ἐντεῦθεν","adverbi de lloc","—","CC de lloc (d'on)","d'aquí"],
-        ["ἀπαλλαγῇς","2a sg. aorist subj. passiu (ἀπαλλάσσω)","","Verb","te'n vas","",{veu:"mitjana",veuNota:"la forma és d'aorist passiu (amb -η-), però el sentit és mitjà: «allunyar-se, anar-se'n».",parts:[["ἀπ","preverbi","","ἀπό, «des de»"],["αλλαγ","arrel","arrel d'aorist passiu"],["ῇ","vocal temàtica","vocal de subjuntiu"],["ς","desinència","2a sg."]]}]
+        ["ἀπαλλαγῇς","2a sg. aorist subj. passiu (ἀπαλλάσσω)","","Verb","te'n vas","",{veu:"mitjana",veuNota:"la forma és d'aorist passiu (amb -η-), però el sentit és mitjà: «allunyar-se, anar-se'n».",parts:[["ἀπ","preverbi","","ἀπό, «des de»"],["αλλαγ","arrel","arrel d'aorist passiu"],["ῇ","temps","passiva (-η-) + subjuntiu"],["ς","desinència","2a sg."]]}]
       ],
       notes: ["Ἐάν + subjuntiu: condicional eventual. Es refereix al futur: «si te'n vas».","Ἀπαλλάσσω en passiva vol dir «marxar» (nota 6). Ἀπαλλαγῇς és un aorist passiu sense -θ- (ἀπηλλάγην); en subjuntiu no porta augment.","Σύ és explícit perquè és emfàtic: el problema ets tu."],
       tr: ["si tu d'aquí te'n vas","si tu te'n vas d'aquí","si tu te'n vas d'aquí"]

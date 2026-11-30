@@ -134,7 +134,7 @@ registraText({
       txt: "ψυχαγωγούμενος",
       type: ["part","Participi concertat"],
       rows: [
-        ["ψυχαγωγούμενος","Nom. sg. m. (participi present mitjà-passiu de ψυχαγωγέω)","Nom. sg. m.","Participi concertat amb Ἴκαρος","deixant-se endur per l'entusiasme","g-partgr",{veu:"passiva"}]
+        ["ψυχαγωγούμενος","Nom. sg. m. (participi present mitjà-passiu de ψυχαγωγέω)","Nom. sg. m.","Participi concertat amb Ἴκαρος","endut per l'entusiasme","g-partgr",{veu:"passiva"}]
       ],
       notes: ["Participi de present: l'acció és simultània a la del verb principal.","Ψυχαγωγέω és un verb contracte (-έω): -εόμενος es contrau en -ούμενος.","És un compost de ψυχή, «ànima», i ἄγω, «portar»: el que s'emporta l'ànima."],
       tr: ["deixant-se endur per l'entusiasme","deixant-se endur per l'entusiasme","endut per l'entusiasme"]
