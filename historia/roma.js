@@ -16,7 +16,7 @@ registraHistoria({
       textos: [] },
     { id: "republica", titol: "La República i les seves institucions", dates: "des del 509 aC",
       html: `<p>En lloc d'un rei, dos cònsols elegits cada any, que governaven i comandaven l'exèrcit. Per sota hi havia altres magistrats (pretors, edils, qüestors). El senat, format per antics magistrats, guiava la política, i les assemblees del poble votaven les lleis i elegien els càrrecs. En una emergència, es nomenava un dictador per a sis mesos com a màxim.</p>
-<p>Al principi, només els patricis, les famílies nobles, podien ocupar els càrrecs. Els plebeus van lluitar durant dos segles per tenir-hi accés: van aconseguir els tribuns de la plebs, que els defensaven, lleis escrites (les Dotze Taules, cap al 450 aC) i, el 367 aC, el dret a ser cònsols.</p>`,
+<p>Al principi, només els patricis, les famílies nobles, podien ocupar els càrrecs. Els plebeus van lluitar durant dos segles per tenir-hi accés: van aconseguir els tribuns de la plebs, que els defensaven, lleis escrites (les Dotze Taules, cap al 450 aC) i, el 367 aC, el dret a ser cònsols. Tot i així, ciutadans amb vot només ho eren els homes lliures: les dones no votaven ni podien ocupar càrrecs, i els esclaus no tenien cap dret.</p>`,
       entrades: [],
       textos: [] },
     { id: "italia", titol: "La conquesta d'Itàlia", dates: "s. V-III aC",
@@ -40,6 +40,11 @@ registraHistoria({
       textos: [],
       mapa: {fitxer: "roma-133.png",
              peu: `Les conquestes romanes fins al 133 aC. Mapa: Atlasabierto, <a href="https://creativecommons.org/licenses/by/4.0/deed.ca">CC BY 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Atlas_Abierto_-_Imperio_romano_%E2%80%94_Expansi%C3%B3n_-_133_a._C._-_La_conquista_del_Mediterr%C3%A1neo.svg">Wikimedia Commons</a>.`} },
+    { id: "romanitzacio", titol: "La romanització d'Hispània i de Catalunya", dates: "218 aC - s. I dC",
+      html: `<p>El 218 aC, en plena segona guerra púnica, un exèrcit romà dirigit per Gneu Corneli Escipió va desembarcar a Empúries per tallar els reforços d'Anníbal. Era el començament de dos segles de conquesta, que no va ser pacífica: ciutats com Numància van ser destruïdes (133 aC) i milers de presoners es van vendre com a esclaus. Hispània no va quedar del tot sotmesa fins al 19 aC, amb August. Tarraco (Tarragona), que havia nascut com a campament militar, es va convertir en la capital de la província Tarraconense; al costat de l'Empúries grega es va construir una ciutat romana, i en temps d'August es va fundar Barcino (Barcelona).</p>
+<p>A poc a poc, els ibers van adoptar el llatí, el dret, la moneda i la manera de viure dels romans, i les seves llengües es van perdre. La Via Augusta, els ponts i els aqüeductes lligaven ciutats amb fòrum, temples, teatre i termes. Avui en queda molt: el català ve del llatí que s'hi parlava, i encara es poden veure les ruïnes d'Empúries, l'amfiteatre i l'aqüeducte de les Ferreres a Tarragona, i les muralles i les columnes del temple de Barcino.</p>`,
+      entrades: [],
+      textos: [] },
     { id: "crisi-republica", titol: "La crisi de la República", dates: "133-31 aC",
       html: `<p>Un segle de lluites polítiques i guerres civils. Els germans Grac van intentar repartir terres als pobres i van morir assassinats (133 i 121 aC). Després, els generals es van fer més forts que les institucions: Màrius va obrir l'exèrcit als pobres, que eren fidels al seu general més que a l'Estat, i Sul·la va marxar sobre Roma i s'hi va fer dictador. Els itàlics, després d'una guerra contra Roma, van aconseguir la ciutadania (89 aC).</p>
 <p>Juli Cèsar va conquerir la Gàl·lia (58-50 aC), va guanyar la guerra civil contra Pompeu i es va fer dictador. El van assassinar el 44 aC. El seu fill adoptiu, Octavi, va vèncer Marc Antoni i Cleòpatra a Àccium (31 aC) i es va quedar sol al poder.</p>`,
@@ -54,7 +59,7 @@ registraHistoria({
       textos: [] },
     { id: "alt-imperi", titol: "L'Alt Imperi", dates: "14-235 dC",
       html: `<p>Els emperadors es van succeir en dinasties: els successors d'August (amb Neró, l'últim), els Flavis (Vespasià i els seus fills Tit i Domicià), els Antonins (Trajà, sota el qual l'Imperi arriba a la màxima extensió el 117, Adrià, Marc Aureli) i els Severs. N'hi va haver de bons i de dolents, però l'Imperi va viure dos segles de relativa pau, la <i>pax Romana</i>.</p>
-<p>És l'època de les grans ciutats, les calçades i el comerç per tota la Mediterrània. Les províncies es van romanitzar, i el 212 dC tots els habitants lliures de l'Imperi van rebre la ciutadania romana.</p>`,
+<p>És l'època de les grans ciutats, les calçades i el comerç per tota la Mediterrània. Les províncies es van romanitzar, i el 212 dC tots els habitants lliures de l'Imperi van rebre la ciutadania romana, tot i que la societat continuava dividida entre lliures i esclaus, i entre rics i pobres. Per les mateixes rutes circulaven persones, idees i religions d'Orient, com el culte d'Isis o el cristianisme.</p>`,
       entrades: ["tit", "fiscus", "higi"],
       textos: ["tit"],
       mapa: {fitxer: "roma-117.png",

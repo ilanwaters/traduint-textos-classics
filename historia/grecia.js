@@ -17,8 +17,8 @@ registraHistoria({
       entrades: [],
       textos: [] },
     { id: "arcaica", titol: "L'època arcaica: polis i colonització", dates: "c. 750-480 aC",
-      html: `<p>Grècia no era un país, sinó centenars de ciutats estat independents, les <i>polis</i>, cadascuna amb les seves lleis i els seus déus protectors. Molts grecs, per falta de terres o per comerciar, van fundar colònies per tota la Mediterrània i el mar Negre: Siracusa, Tàrent i les altres ciutats del sud d'Itàlia (la Magna Grècia), Marsella i, a Catalunya, Empúries.</p>
-<p>Moltes ciutats van passar per tiranies o van posar les lleis per escrit. És també l'època de la lírica de Safo, dels primers filòsofs de Milet i de les faules d'Isop.</p>`,
+      html: `<p>Grècia no era un país, sinó centenars de ciutats estat independents, les <i>polis</i>, cadascuna amb les seves lleis i els seus déus protectors. Molts grecs, per falta de terres o per comerciar, van fundar colònies per tota la Mediterrània i el mar Negre: Siracusa, Tàrent i les altres ciutats del sud d'Itàlia (la Magna Grècia), Marsella i, a Catalunya, Empúries. Moltes ciutats van passar per tiranies o van posar les lleis per escrit. És també l'època de la lírica de Safo, dels primers filòsofs de Milet i de les faules d'Isop.</p>
+<p>Cap al 575 aC, grecs de Focea instal·lats a Massalia (Marsella) van fundar Emporion, «el mercat», primer en un illot (on avui hi ha Sant Martí d'Empúries) i després a terra ferma. Una mica més al nord hi havia Rhode (Roses): la tradició antiga la feia colònia dels rodis, però l'arqueologia indica que era una fundació massaliota. Aquestes ciutats comerciaven amb els ibers: vi, oli i ceràmica a canvi de cereals i metalls. Per mar circulaven mercaderies, però també idees: el Mediterrani era una cruïlla on grecs, fenicis, etruscs i ibers es trobaven i s'influïen.</p>`,
       entrades: ["tarent", "isop"],
       textos: ["isop-gat"],
       mapa: {fitxer: "grecia-colonitzacio.png",
@@ -37,7 +37,7 @@ registraHistoria({
              peu: `Les guerres mèdiques (490-479 aC): els grecs, l'Imperi persa i les grans batalles. Mapa: Atlasabierto, <a href="https://creativecommons.org/licenses/by/4.0/deed.ca">CC BY 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Atlas_Abierto_-_Grecia_antigua_-_490%E2%80%93479_a._C._-_Las_guerras_m%C3%A9dicas.svg">Wikimedia Commons</a>.`} },
     { id: "pericles", titol: "L'Atenes de Pericles", dates: "479-431 aC",
       html: `<p>Després de la victòria, Atenes va dirigir una aliança de ciutats contra els perses, la Lliga de Delos, que de mica en mica va convertir en el seu imperi. Amb aquests diners i amb Pericles com a polític principal, la ciutat va viure la seva edat d'or: la democràcia pagava els ciutadans que exercien càrrecs, es va construir el Partenó i es van representar les tragèdies d'Èsquil, Sòfocles i Eurípides.</p>
-<p>Per això, quan parlem de «Grècia clàssica», sovint pensem en l'Atenes d'aquests anys. Però el seu poder inquietava Esparta.</p>`,
+<p>Per això, quan parlem de «Grècia clàssica», sovint pensem en l'Atenes d'aquests anys. Aquesta prosperitat, però, es pagava amb els tributs dels aliats i amb el treball de milers d'esclaus, i les dones atenenques no tenien drets polítics i gairebé no tenien vida pública. I el poder d'Atenes inquietava Esparta.</p>`,
       entrades: [],
       textos: [] },
     { id: "peloponnes", titol: "La guerra del Peloponès", dates: "431-404 aC",
