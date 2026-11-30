@@ -70,6 +70,8 @@ table.gr td.pc,table.gr td.pc.r{color:var(--mut)}
 .vp-pre{color:var(--vp-pre)}.vp-aug{color:var(--vp-aug)}.vp-red{color:var(--vp-red)}.vp-arr{color:var(--vp-arr)}.vp-tmp{color:var(--vp-tmp)}.vp-voc{color:var(--vp-voc)}.vp-des{color:var(--vp-des)}
 .vtips{list-style:none;margin:16px 0 0;padding:10px 14px;background:var(--pan);border-radius:8px;font-size:15px}.vtips li+li{margin-top:4px}
 .vleg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:16px;padding-top:10px;border-top:1px solid var(--line);font:400 12.5px "Source Sans 3";color:var(--mut)}
+.veu{background:var(--pan);border-left:4px solid var(--blu);border-radius:6px;padding:10px 14px;margin:0 0 18px;font-size:15px}.veu p{margin:0}.veu .veut{font:700 12.5px "Source Sans 3";letter-spacing:.04em;text-transform:uppercase;color:var(--blu);margin-bottom:4px}.veu .veun{margin-top:6px}
+.veu a{display:inline-block;margin-top:6px;font-weight:600;color:var(--blu);text-decoration:underline;text-underline-offset:4px}
 .vhr{border:0;border-top:1px solid var(--line);margin:20px 0 16px}
 .wfx+.vhr{margin-top:18px}#modal .wfx h3.fxt{margin:2px 0 8px;font-size:20px}.kind.kc{color:var(--gold)}
 .mback{min-height:34px;padding:4px 12px;font-size:14px;margin-bottom:10px}

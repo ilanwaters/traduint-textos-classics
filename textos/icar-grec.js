@@ -60,7 +60,7 @@ registraText({
       rows: [
         ["Δαίδαλος","Nom. sg. (2a decl.)","Nom. sg. m.","Subjecte","Dèdal","c-dedal"],
         ["δὲ","partícula","—","Nexe","aleshores"],
-        ["ἐνετείλατο","3a sg. aorist ind. mitjà (ἐντέλλομαι)","","Verb","va ordenar","g-infcomp",{parts:[["ἐν","preverbi","","ἐν, «en»"],["ε","augment"],["τείλ","arrel"],["α","temps","aorist"],["το","desinència","3a sg. mitjana"]]}],
+        ["ἐνετείλατο","3a sg. aorist ind. mitjà (ἐντέλλομαι)","","Verb","va ordenar","g-infcomp",{veu:"deponent",parts:[["ἐν","preverbi","","ἐν, «en»"],["ε","augment"],["τείλ","arrel"],["α","temps","aorist"],["το","desinència","3a sg. mitjana"]]}],
         ["αὐτῷ","Dat. sg. m. / n. (αὐτός)","Dat. sg. m.","CI","a ell"]
       ],
       notes: ["Ἐντέλλομαι és un verb de manament: porta un datiu (a qui es mana, αὐτῷ) i un infinitiu (què es mana, la frase 2d).","Αὐτῷ és Ícar.","A ἐνετείλατο, l'augment ε va entre el preverbi i l'arrel: ἐν-ε-τείλατο."],
@@ -96,7 +96,7 @@ registraText({
         ["μήτε","conjunció negativa","—","Nexe (μήτε … μήτε)","ni"],
         ["εἰς","preposició + ac.","—","CC de direcció →","cap a"],
         ["ὕψος","Nom. / Ac. sg. n. (3a decl.)","Ac. sg. n.","","l'altura"],
-        ["πέτεσθαι","infinitiu present mitjà (πέτομαι)","","Verb (infinitiu)","volar","g-infcomp"],
+        ["πέτεσθαι","infinitiu present mitjà (πέτομαι)","","Verb (infinitiu)","volar","g-infcomp",{veu:"deponent"}],
         ["μήτε","conjunció negativa","—","Nexe","ni"],
         ["ἐγγὺς","adverbi (+ gen.)","—","CC de lloc →","a prop"],
         ["θαλάσσης","Gen. sg. (1a decl.)","Gen. sg. f.","","del mar"]
@@ -112,7 +112,7 @@ registraText({
         ["δὲ","partícula","—","Nexe","però"],
         ["ἀεὶ","adverbi","—","CC de temps","sempre"],
         ["ὑψηλότερον","Nom. / Ac. sg. n. (comparatiu d'ὑψηλός)","Ac. sg. n.","CC de lloc (adverbi)","més amunt"],
-        ["ἐπέτετο","3a sg. imperfet ind. mitjà (πέτομαι)","","Verb","volava","",{parts:[["ἐ","augment"],["πέτ","arrel"],["ε","vocal temàtica"],["το","desinència","3a sg. mitjana"]]}]
+        ["ἐπέτετο","3a sg. imperfet ind. mitjà (πέτομαι)","","Verb","volava","",{veu:"deponent",parts:[["ἐ","augment"],["πέτ","arrel"],["ε","vocal temàtica"],["το","desinència","3a sg. mitjana"]]}]
       ],
       notes: ["Ὑψηλότερον és un comparatiu en neutre que fa d'adverbi: «més amunt». Amb ἀεί: «cada vegada més amunt».","Ἐπέτετο és imperfet: una acció que dura, «volava»."],
       tr: ["Ícar però sempre més amunt volava","Però Ícar volava sempre més amunt","Però Ícar volava cada vegada més amunt"]
@@ -134,7 +134,7 @@ registraText({
       txt: "ψυχαγωγούμενος",
       type: ["part","Participi concertat"],
       rows: [
-        ["ψυχαγωγούμενος","Nom. sg. m. (participi present mitjà-passiu de ψυχαγωγέω)","Nom. sg. m.","Participi concertat amb Ἴκαρος","deixant-se endur per l'entusiasme","g-partgr"]
+        ["ψυχαγωγούμενος","Nom. sg. m. (participi present mitjà-passiu de ψυχαγωγέω)","Nom. sg. m.","Participi concertat amb Ἴκαρος","deixant-se endur per l'entusiasme","g-partgr",{veu:"passiva"}]
       ],
       notes: ["Participi de present: l'acció és simultània a la del verb principal.","Ψυχαγωγέω és un verb contracte (-έω): -εόμενος es contrau en -ούμενος.","És un compost de ψυχή, «ànima», i ἄγω, «portar»: el que s'emporta l'ànima."],
       tr: ["deixant-se endur per l'entusiasme","deixant-se endur per l'entusiasme","endut per l'entusiasme"]
@@ -153,7 +153,7 @@ registraText({
       txt: "τακείσης δὲ τῆς κόλλης ὑπὸ τοῦ ἡλίου",
       type: ["part","Genitiu absolut"],
       rows: [
-        ["τακείσης","Gen. sg. f. (participi aorist passiu de τήκω)","Gen. sg. f.","Participi del genitiu absolut","havent-se fos","g-genabs"],
+        ["τακείσης","Gen. sg. f. (participi aorist passiu de τήκω)","Gen. sg. f.","Participi del genitiu absolut","havent estat fosa","g-genabs",{veu:"passiva-aorist"}],
         ["δὲ","partícula","—","Nexe","i"],
         ["τῆς","Gen. sg. f. (article)","Gen. sg. f.","Subjecte del genitiu absolut →","la"],
         ["κόλλης","Gen. sg. (1a decl.)","Gen. sg. f.","","cola"],

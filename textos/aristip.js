@@ -65,7 +65,7 @@ registraText({
       txt: "ἐρωτηθεὶς ὑπὸ Διονυσίου",
       type: ["part","Participi concertat"],
       rows: [
-        ["ἐρωτηθεὶς","Nom. sg. m. (participi aorist passiu d'ἐρωτάω)","Nom. sg. m.","Participi concertat amb Ἀρίστιππος","preguntat","g-partgr"],
+        ["ἐρωτηθεὶς","Nom. sg. m. (participi aorist passiu d'ἐρωτάω)","Nom. sg. m.","Participi concertat amb Ἀρίστιππος","preguntat","g-partgr",{veu:"passiva-aorist"}],
         ["ὑπὸ","preposició + gen.","—","Complement agent →","per"],
         ["Διονυσίου","Gen. sg. (2a decl.)","Gen. sg. m.","","Dionís","c-dionis"]
       ],
@@ -86,7 +86,7 @@ registraText({
         ["τῶν","Gen. pl. (article)","Gen. pl. m.","","dels"],
         ["πλουσίων","Gen. pl. (adjectiu substantivat)","Gen. pl. m.","","rics"],
         ["θύρας","Gen. sg. / Ac. pl. (1a decl.)","Ac. pl. f.","","portes"],
-        ["ἔρχονται","3a pl. present ind. mitjà (ἔρχομαι)","","Verb","van","",{parts:[["ἔρχ","arrel"],["ο","vocal temàtica"],["νται","desinència","3a pl. mitjana"]]}]
+        ["ἔρχονται","3a pl. present ind. mitjà (ἔρχομαι)","","Verb","van","",{veu:"deponent",parts:[["ἔρχ","arrel"],["ο","vocal temàtica"],["νται","desinència","3a pl. mitjana"]]}]
       ],
       notes: ["Διὰ τί, «per què» (nota 4), introdueix una interrogativa indirecta: és la pregunta de Dionís i depèn d'ἐρωτηθείς.","Θύρας podria ser genitiu singular, però concorda amb τάς, que només pot ser acusatiu plural.","Τῶν πλουσίων, entre l'article i el nom, és complement del nom de θύρας: «les portes dels rics».","Ἔρχομαι té forma mitjana però significat actiu: «anar»."],
       tr: ["per què els d'una banda filòsofs a les dels rics portes van","per què els filòsofs van a les portes dels rics","per què els filòsofs van a trucar a la porta dels rics"]
@@ -103,7 +103,7 @@ registraText({
         ["τῶν","Gen. pl. (article)","Gen. pl. m.","","dels"],
         ["φιλοσόφων","Gen. pl. (2a decl.)","Gen. pl. m.","","filòsofs"],
         ["οὐκ","adverbi de negació","—","CC de negació","no"],
-        ["ἔρχονται","3a pl. present ind. mitjà (ἔρχομαι)","","Verb","van","",{parts:[["ἔρχ","arrel"],["ο","vocal temàtica"],["νται","desinència","3a pl. mitjana"]]}]
+        ["ἔρχονται","3a pl. present ind. mitjà (ἔρχομαι)","","Verb","van","",{veu:"deponent",parts:[["ἔρχ","arrel"],["ο","vocal temàtica"],["νται","desinència","3a pl. mitjana"]]}]
       ],
       notes: ["És la segona part de la pregunta, coordinada amb 1c per μέν … δέ.","Τάς no porta nom: se sobreentén θύρας, que ja ha sortit a la frase anterior (el·lipsi).","Οὐ pren la forma οὐκ davant de vocal amb esperit suau."],
       tr: ["els d'altra banda rics a les dels filòsofs no van","en canvi, els rics no van a les dels filòsofs","i, en canvi, els rics no van a casa dels filòsofs"]
@@ -126,7 +126,7 @@ registraText({
       type: ["sub","Subordinada de relatiu"],
       rows: [
         ["ὧν","Gen. pl. (relatiu ὅς, ἥ, ὅ)","Gen. pl. n.","Complement de δέονται (genitiu)","de les quals"],
-        ["δέονται","3a pl. present ind. mitjà (δέω, δέομαι)","","Verb","necessiten","",{parts:[["δέ","arrel"],["ο","vocal temàtica"],["νται","desinència","3a pl. mitjana"]]}]
+        ["δέονται","3a pl. present ind. mitjà (δέω, δέομαι)","","Verb","necessiten","",{veu:"deponent",parts:[["δέ","arrel"],["ο","vocal temàtica"],["νται","desinència","3a pl. mitjana"]]}]
       ],
       notes: ["Antecedent de ὧν: ταῦτα (neutre plural).","Δέομαι regeix genitiu (nota 7): per això el relatiu va en genitiu, encara que en català diem «el que necessiten»."],
       tr: ["de les quals necessiten","de les quals tenen necessitat","què necessiten"]

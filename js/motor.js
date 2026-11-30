@@ -89,7 +89,19 @@ function ptcHTML(i){const parts=UNITS[i].txt.split(/(\s+)/),M=marksFor(i,parts);
 const VPT={preverbi:"pre",augment:"aug",reduplicacio:"red",arrel:"arr",temps:"tmp","temps/aspecte":"tmp",aspecte:"tmp",vocal:"voc","vocal tematica":"voc",desinencia:"des"};
 const VPL={pre:"preverbi",aug:"augment",red:"reduplicació",arr:"arrel",tmp:"temps",voc:"vocal temàtica",des:"desinència"};
 const vpType=t=>VPT[norm(t||"")]||"arr";
-const partsOf=r=>{const o=r.find(x=>x&&typeof x=="object"&&!Array.isArray(x));return o&&o.parts&&o.parts.length?o.parts:null};
+const extraOf=r=>r.find(x=>x&&typeof x=="object"&&!Array.isArray(x))||{};
+const partsOf=r=>{const o=extraOf(r);return o.parts&&o.parts.length?o.parts:null};
+/* Veu del verb (camp opcional veu: "deponent" | "passiva" | "passiva-aorist" | "mitjana", i veuNota opcional per a un «Compte»):
+   caixeta al popup amb etiqueta, explicació, nota i enllaç a la lliçó de la veu de la seva llengua. */
+const VEULL={"Grec":["grec-mitjana","Més sobre la veu mitjana i passiva →"],"Llatí":["llati-passiva","Més sobre la veu passiva →"]};
+function veuHTML(r){const x=extraOf(r),v=norm(x.veu||"");if(!v)return "";
+ const par=((r[1]||"").match(/\(([^()]*)\)\s*$/)||[,""])[1].split(/[\s,]+/).filter(Boolean),L=par.find(w=>/μαι$|r$/.test(w))||par[par.length-1]||"",tr=esc(r[4]||"");
+ const V={deponent:["Verb deponent",`${L?`<i>${esc(L)}</i> és un verb deponent`:"És un verb deponent"}: té formes mitjanes, però es tradueix en actiu («${tr}»).`],
+  passiva:["Veu passiva",`Forma mitjà-passiva amb sentit passiu: «${tr}».`],
+  "passiva-aorist":["Aorist passiu",`A l'aorist, la passiva té formes pròpies (amb <i>-θη-</i> o <i>-η-</i>) i no es confon amb la mitjana. Es tradueix en passiva: «${tr}».`],
+  mitjana:["Veu mitjana","El subjecte fa l'acció sobre ell mateix o per a ell mateix."]}[v];if(!V)return "";
+ const [id,txt]=VEULL[CURT&&CURT.lang]||[];
+ return `<div class="veu"><div class="veut">${V[0]}</div><p>${V[1]}</p>${x.veuNota?`<p class="veun"><b>Compte:</b> ${esc(x.veuNota)}</p>`:""}${id&&LLICONS.some(l=>l.id==id)?`<a href="#${id}" data-close="1">${txt}</a>`:""}</div>`}
 const fitxaOf=r=>typeof r[5]=="string"?r[5]:"";
 /* El detall no repeteix el tipus: «arrel de perfet» sota «arrel» es mostra com «de perfet». */
 const vpDet=(d,t)=>{d=(d||"").trim();const L=VPL[t];return norm(d).startsWith(norm(L))?d.slice(L.length).trim():d};
@@ -98,16 +110,17 @@ const vpDet=(d,t)=>{d=(d||"").trim();const L=VPL[t];return norm(d).startsWith(no
 function wordFitxes(r){const ids=[],fx=fitxaOf(r);if(fx)ids.push(fx);
  for(const m of findForms(r[0].replace(/[\[\]]/g,"")))if(!ids.includes("c-"+m.id))ids.push("c-"+m.id);
  return ids.filter(id=>id.startsWith("c-")?ENTRADES[id.slice(2)]:FITXES[id])}
-const clickable=r=>!!(partsOf(r)||wordFitxes(r).length);
-function openWord(i,j){const r=UNITS[i]&&UNITS[i].rows[j];if(!r)return;const P=partsOf(r),F=wordFitxes(r);if(!P&&!F.length)return;
- let h=`<div class="kind">${P?"Verb · peces":"Paraula"}</div><h2 class="vword">${esc(r[0].replace(/[\[\]]/g,""))}</h2>`;
+const clickable=r=>!!(partsOf(r)||extraOf(r).veu||wordFitxes(r).length);
+function openWord(i,j){const r=UNITS[i]&&UNITS[i].rows[j];if(!r)return;const P=partsOf(r),F=wordFitxes(r),V=veuHTML(r);if(!P&&!V&&!F.length)return;
+ let h=`<div class="kind">${P?"Verb · peces":V?"Verb":"Paraula"}</div><h2 class="vword">${esc(r[0].replace(/[\[\]]/g,""))}</h2>`;
+ if((P||V)&&r[1])h+=`<p class="van">${esc(r[1])}</p>`;h+=V;
  if(P){const T=P.map(p=>vpType(p[1]));
   const tips=[];if(T.some((t,k)=>t=="pre"&&T[k+1]=="aug"))tips.push("L'augment va entre el preverbi i el verb.");if(T.includes("red"))tips.push("Reduplicació: marca del perfet.");
   const pcs=P.map((p,k)=>{const d=vpDet(p[2],T[k]);return `<span class="vpw">${k?`<span class="vsep" aria-hidden="true">-</span>`:""}<span class="vpc vp-${T[k]}"><b>${esc(p[0])}</b><span class="t">${VPL[T[k]]}</span>${d?`<span class="d">${esc(d)}</span>`:""}${p[3]?`<span class="n">${esc(p[3])}</span>`:""}</span></span>`}).join("");
-  h+=`${r[1]?`<p class="van">${esc(r[1])}</p>`:""}<div class="vp" role="group" aria-label="${esc(P.map(p=>p[0]).join("-"))}">${pcs}</div>
+  h+=`<div class="vp" role="group" aria-label="${esc(P.map(p=>p[0]).join("-"))}">${pcs}</div>
   ${tips.length?`<ul class="vtips">${tips.map(t=>`<li>${t}</li>`).join("")}</ul>`:""}
   <div class="vleg">${Object.keys(VPL).map(t=>`<span><i class="vp-${t}"></i>${VPL[t]}</span>`).join("")}</div>`}
- F.forEach((id,k)=>{h+=`${P||k?`<hr class="vhr">`:""}<section class="wfx">${fitxaHTML(id,true)}</section>`});
+ F.forEach((id,k)=>{h+=`${P||V||k?`<hr class="vhr">`:""}<section class="wfx">${fitxaHTML(id,true)}</section>`});
  showModal((!P&&F.every(id=>id.startsWith("c-"))?"c":"g")+(P?" wpop":""),h,!!P,()=>openWord(i,j))}
 const ptcBar=()=>`<div class="ptcbar"><button class="btn" data-act="ptc" aria-pressed="${!!st.noptc}">${st.noptc?"Mostra les partícules":"Amaga les partícules"}</button><span class="hint">L'oració funciona igual sense la partícula: només servia per connectar-la amb l'anterior.</span></div>`;
 /* Funció d'una partícula a la graella: sempre «connector», i al darrere l'explicació que ja tingués (sense «Nexe»). */

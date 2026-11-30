@@ -86,7 +86,7 @@ registraText({
       rows: [
         ["φρόνιμος","Nom. sg. m. / f.","Nom. sg. m.","Atribut","prudent, assenyat"],
         ["δὲ","partícula","—","Nexe (correlació amb μέν)","de l'altra","g-mende"],
-        ["ἐγίγνετο","3a sg. imperfet ind. mitjà-passiu (γίγνομαι)","","Verb copulatiu","es feia, era","g-copul",{parts:[["ἐ","augment"],["γίγν","arrel"],["ε","vocal temàtica"],["το","desinència","3a sg. mitjana"]]}],
+        ["ἐγίγνετο","3a sg. imperfet ind. mitjà-passiu (γίγνομαι)","","Verb copulatiu","esdevenia, era","g-copul",{veu:"deponent",parts:[["ἐ","augment"],["γίγν","arrel"],["ε","vocal temàtica"],["το","desinència","3a sg. mitjana"]]}],
         ["καὶ","adverbi","—","Modifica ἐν τοῖς δεινοῖς","fins i tot"],
         ["ἐν","preposició + dat.","—","CC de circumstància →","en"],
         ["τοῖς","Dat. pl. m. / n.","Dat. pl. n.","","els"],
@@ -130,7 +130,7 @@ registraText({
       rows: [
         ["ἀρχικὸς","Nom. sg. m.","Nom. sg. m.","Predicatiu del subjecte","apte per manar"],
         ["δ᾽","partícula (δέ elidit)","—","Nexe","i","g-mende"],
-        ["ἐνομίζετο","3a sg. imperfet ind. mitjà-passiu (νομίζω)","","Verb (passiva)","era considerat","g-copul",{parts:[["ἐ","augment"],["νομίζ","arrel"],["ε","vocal temàtica"],["το","desinència","3a sg. mitjana-passiva"]]}]
+        ["ἐνομίζετο","3a sg. imperfet ind. mitjà-passiu (νομίζω)","","Verb (passiva)","era considerat","g-copul",{veu:"passiva",parts:[["ἐ","augment"],["νομίζ","arrel"],["ε","vocal temàtica"],["το","desinència","3a sg. mitjana-passiva"]]}]
       ],
       notes: ["Δ᾽ és δέ sense la ε, perquè la paraula següent comença per vocal. Aquí no contraposa: només continua el retrat, «i a més…».","Νομίζω en passiva, «ser considerat» (nota 3 de l'examen), porta un predicatiu en nominatiu, com un verb copulatiu."],
       tr: ["apte per manar i era considerat","i era considerat apte per al comandament","i tothom el tenia per un bon cap"]
