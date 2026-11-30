@@ -37,10 +37,10 @@ registraText({
     ["διά","prep. + ac. per (causa); διὰ τί: per què"],
     ["τίς, τί","pron. interrogatiu qui?, què?"],
     ["μέν … δέ","d'una banda… de l'altra"],
-    ["ἐπί","prep. + ac. a, cap a"],
+    ["ἐπί","prep. + ac. a. També: cap a"],
     ["πλούσιος, -α, -ον","ric"],
     ["θύρα, -ας ἡ","porta"],
-    ["ἔρχομαι","anar, venir"],
+    ["ἔρχομαι","anar. També: venir"],
     ["οὐ, οὐκ, οὐχ","no"],
     ["διότι","conj. perquè"],
     ["οἶδα","saber (perfet amb valor de present)"],
@@ -96,7 +96,7 @@ registraText({
       type: ["sub","Sub. interrogativa indirecta (coordinada)"],
       rows: [
         ["οἱ","Nom. pl. m. (article)","Nom. pl. m.","Subjecte →","els"],
-        ["δὲ","partícula","—","","en canvi"],
+        ["δὲ","partícula","—","","d'altra banda"],
         ["πλούσιοι","Nom. pl. (adjectiu substantivat)","Nom. pl. m.","","rics"],
         ["ἐπὶ","preposició + ac.","—","CC de direcció →","a"],
         ["τὰς","Ac. pl. f. (article)","Ac. pl. f.","","les [portes]"],
@@ -105,8 +105,8 @@ registraText({
         ["οὐκ","adverbi de negació","—","CC de negació","no"],
         ["ἔρχονται","3a pl. present ind. mitjà (ἔρχομαι)","","Verb","van","",{veu:"deponent",parts:[["ἔρχ","arrel"],["ο","vocal temàtica"],["νται","desinència","3a pl. mitjana"]]}]
       ],
-      notes: ["És la segona part de la pregunta, coordinada amb 1c per μέν … δέ.","Τάς no porta nom: se sobreentén θύρας, que ja ha sortit a la frase anterior (el·lipsi).","Οὐ pren la forma οὐκ davant de vocal amb esperit suau."],
-      tr: ["els d'altra banda rics a les dels filòsofs no van","en canvi, els rics no van a les dels filòsofs","i, en canvi, els rics no van a casa dels filòsofs"]
+      notes: ["És la segona part de la pregunta, coordinada amb 1c per μέν … δέ.","Τάς no porta nom: se sobreentén θύρας, que ja ha sortit a la frase anterior (el·lipsi).","Οὐ pren la forma οὐκ davant de vocal amb esperit suau.","Δέ, «d'altra banda»: fa parella amb el μέν de la frase 1c («d'una banda»). També: en canvi."],
+      tr: ["els d'altra banda rics a les dels filòsofs no van","d'altra banda, els rics no van a les dels filòsofs","i, en canvi, els rics no van a casa dels filòsofs"]
     },
     {
       txt: "διότι οἱ μὲν ἴσασιν ταῦτα",
@@ -119,7 +119,7 @@ registraText({
         ["ταῦτα","Nom. / Ac. pl. n. (οὗτος)","Ac. pl. n.","CD (antecedent de ὧν)","aquestes coses"]
       ],
       notes: ["Οἱ μέν … οἱ δέ: «els uns … els altres». Aquí l'article fa de pronom: els uns són els filòsofs, i els altres, els rics.","Οἶδα és un perfet amb significat de present: ἴσασιν, «saben» (nota 6).","Ταῦτα és l'antecedent del relatiu ὧν de la frase 2b."],
-      tr: ["perquè els uns saben aquestes coses","perquè els uns saben aquestes coses","perquè els filòsofs saben"]
+      tr: ["perquè els uns d'una banda saben aquestes coses","perquè els uns saben aquestes coses","perquè els filòsofs saben"]
     },
     {
       txt: "ὧν δέονται",
@@ -141,7 +141,7 @@ registraText({
         ["ἴσασιν","3a pl. perfet ind. actiu (οἶδα), amb valor de present","","Verb","saben","",{parts:[["ἴσ","arrel"],["ασιν","desinència","3a pl. perfet"]]}]
       ],
       notes: ["Se sobreentén el complement de la frase 2a: els rics no saben «què necessiten».","Δ᾽ és δέ amb la vocal elidida davant de vocal."],
-      tr: ["els altres no saben","en canvi, els altres no ho saben","i els rics, no"]
+      tr: ["els altres en canvi no saben","en canvi, els altres no ho saben","i els rics, no"]
     }
   ],
   umap: [[1,1,1,2,2,2,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,1],[5,5,5,5,5,6,6,7,7,7,7]],

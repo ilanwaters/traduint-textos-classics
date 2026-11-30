@@ -72,6 +72,18 @@ table.gr td.pc,table.gr td.pc.r{color:var(--mut)}
 .vleg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:16px;padding-top:10px;border-top:1px solid var(--line);font:400 12.5px "Source Sans 3";color:var(--mut)}
 .veu{background:var(--pan);border-left:4px solid var(--blu);border-radius:6px;padding:10px 14px;margin:0 0 18px;font-size:15px}.veu p{margin:0}.veu .veut{font:700 12.5px "Source Sans 3";letter-spacing:.04em;text-transform:uppercase;color:var(--blu);margin-bottom:4px}.veu .veun{margin-top:6px}
 .veu a{display:inline-block;margin-top:6px;font-weight:600;color:var(--blu);text-decoration:underline;text-underline-offset:4px}
+/* Lèxic: eina de consulta (no és un pas) */
+nav.steps button.lex{font-style:italic;color:var(--terra);border-style:dashed}
+.lexhd{display:none;float:right;font:600 14px "Source Sans 3";border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--terra);padding:3px 12px;cursor:pointer}
+@media(max-width:899px){.lexhd{display:inline-block}}
+.lexs{position:sticky;top:-20px;z-index:1;background:var(--bg);margin:0 -22px;padding:10px 22px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.lexs input{flex:1;min-width:12em;font:400 17px "Source Sans 3";padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.lexs .hint{margin:0;font-size:14px}
+dl.voc.lexl{display:block;margin-top:12px}dl.voc.lexl dt{font:700 19px "EB Garamond",serif;margin:0}dl.voc.lexl dd{color:var(--ink);margin:0;align-self:center}
+@media(min-width:900px){.layout.side nav.steps button.lex{color:var(--terra);font-style:italic;font-weight:600;border-radius:0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);margin:4px 0}}
+.lexl>div{display:grid;grid-template-columns:minmax(9em,40%) 1fr;gap:4px 14px;padding:6px 0;border-bottom:1px solid var(--line)}
+.lexl>div[hidden]{display:none}
+@media(max-width:600px){.lexl>div{grid-template-columns:1fr;gap:0}.lexs{margin:0 -22px}}
 .vhr{border:0;border-top:1px solid var(--line);margin:20px 0 16px}
 .wfx+.vhr{margin-top:18px}#modal .wfx h3.fxt{margin:2px 0 8px;font-size:20px}.kind.kc{color:var(--gold)}
 .mback{min-height:34px;padding:4px 12px;font-size:14px;margin-bottom:10px}

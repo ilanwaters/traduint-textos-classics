@@ -49,6 +49,15 @@ ${CURT.notes?`<ol class="notes exn">${CURT.notes.map(n=>`<li>${esc(n)}</li>`).jo
 function rInstr(){return `<h2>Com treballarem aquest text</h2>
 <p class="lead">L'objectiu és dividir el text en unitats simples, fàcils de traduir. Ho farem a poc a poc.</p>
 <div class="task"><b>Primer pas: separa per punts</b>Copia el text al paper i comença una línia nova cada cop que trobis un punt (.), un punt i coma (;) o dos punts (:). En grec, també el punt alt (·). Cada línia és una oració. Numera-les: 1, 2, 3…</div>
+<details class="task"><summary>Com tradueixo cada paraula</summary><div class="tb"><ul class="notes">
+<li><b>Una sola traducció per paraula.</b> A la graella, cada paraula en té una: la més literal que funciona en català i respecta la funció de la paraula a la frase.</li>
+<li><b>Les altres opcions, a les observacions.</b> Si una paraula es pot traduir d'altres maneres, ho trobaràs sota la graella, amb «També: …».</li>
+<li><b>Sempre la mateixa paraula.</b> Aquesta traducció és igual al lèxic, a la graella i a les traduccions literal i ajustada. Només a la traducció natural pots triar paraules més elegants.</li>
+<li><b>L'ajustada només canvia la gramàtica.</b> Pots fer servir pronoms febles («a ell» → «li»), canviar el relatiu («els quals» → «que»), resoldre els participis («havent caigut» → «després de caure»), ajustar el temps dels verbs i ordenar la frase. Però les paraules han de ser les mateixes.</li>
+<li><b>Partícules.</b> A la graella i a la literal, μέν i δέ sempre es tradueixen. A l'ajustada pots ometre μέν.</li>
+<li><b>Al lèxic</b>, primer hi ha la traducció que fem servir; les altres opcions surten darrere, amb «També: …».</li>
+<li><b>Quan hi ha dubte.</b> Si una paraula es pot entendre de dues maneres, una observació t'explica per què hem triat aquesta.</li>
+</ul></div></details>
 <div class="btns"><button class="btn pri big" data-go="2">D'acord</button></div>`}
 function rOrac(){return `<h2>Separa el text en oracions</h2>
 ${st.orac?`<div class="la fade">${textHTML("")}</div><p class="hint">${TEXT.length} oracions.</p>`:`<div class="la"><p>${TEXT.map(p=>p.map(([w])=>esc(w)).join(" ")).join(" ")}</p></div><div class="btns"><button class="btn pri" data-act="orac">Mostra la solució</button></div>`}`}
@@ -258,12 +267,12 @@ function route(){const id=(location.hash||"").slice(1),T=TEXTS.find(t=>t.id==id)
  const Ll=LLICONS.find(x=>x.id==id);if(Ll){llico(Ll);return}
  if(!T){home();return}
  if(CURT!==T){load(T);document.getElementById("h1").textContent=T.title;document.getElementById("sub").textContent="";
-  document.getElementById("brand").innerHTML=`<a href="#" data-home="1" style="color:inherit">Inici</a>`;nav.hidden=false;nav.classList.remove("gen","open")}
+  document.getElementById("brand").innerHTML=`<a href="#" data-home="1" style="color:inherit">Inici</a>${hasLex()?LEXBTN("lexhd"):""}`;nav.hidden=false;nav.classList.remove("gen","open")}
  render()}
 window.addEventListener("hashchange",route);
 function render(){
  document.getElementById("layout").classList.add("side");
- let g=false;nav.innerHTML=STEPS.map((s,i)=>{const fr=s[0].startsWith("Frase ");let pre="";if(fr&&!g){g=true;pre=`<span class="grp">6. Graelles</span>`}
+ let g=false;nav.innerHTML=STEPS.map((s,i)=>{const fr=s[0].startsWith("Frase ");let pre="";if(fr&&!g){g=true;pre=`<span class="grp">6. Graelles</span>`}if(i==1&&hasLex())pre=LEXBTN("lex");
   return pre+`<button class="${i==st.step?"cur":""} ${st.seen.has(i)?"seen":""} ${fr?"sub":""}" data-go="${i}">${fr?`<span class="fw">Frase </span>`+s[0].replace("Frase ",""):s[0]}${fr?`<small>${esc(UNITS[i-7].type[1])}</small>`:""}</button>`}).join("");
  const last=st.step==STEPS.length-1;
  panel.innerHTML=STEPS[st.step][1]()+(STEPS[st.step][1]==rInstr?"":`<div class="btns" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:14px;margin-top:22px">${st.step?`<button class="btn" data-go="${st.step-1}">Enrere</button>`:"<span></span>"}${last?"":`<button class="btn" data-go="${st.step+1}">Següent</button>`}</div>`);
@@ -277,6 +286,7 @@ document.addEventListener("click",e=>{
  const ix=e.target.closest("[data-ix]");if(ix){IX.lang=ix.dataset.ix;panel.querySelectorAll("[data-ix]").forEach(b=>b.classList.toggle("on",b==ix));drawIx();return}
  const hm=e.target.closest("[data-home]");if(hm){e.preventDefault();try{history.replaceState(null,"",location.pathname+location.search)}catch(_){}home();return}
  const g=e.target.closest("[data-go]");if(g){e.preventDefault();go(+g.dataset.go);return}
+ const lx=e.target.closest("[data-lex]");if(lx){openLex();return}
  const bk=e.target.closest("[data-back]");if(bk){const back=MSTACK.pop();if(back)back();return}
  const vb=e.target.closest("[data-w]");if(vb){const [vi,vj]=vb.dataset.w.split(":").map(Number);openWord(vi,vj);return}
  const f=e.target.closest("[data-f]");if(f){if(MCUR&&modal.classList.contains("open")&&f.closest("#mbox"))MSTACK.push(MCUR);openF(f.dataset.f);return}
@@ -299,6 +309,19 @@ function showModal(cls,html,full,again){modal.classList.toggle("vfull",!!full);m
  mbox.innerHTML=`${MSTACK.length?`<button class="btn mback" data-back="1">← Enrere</button>`:""}${html}<div class="btns"><button class="btn" data-close="1">Tanca</button></div>`;
  modal.classList.add("open");mbox.scrollTop=0;(mbox.querySelector("[data-back]")||mbox.querySelector("[data-close]")).focus()}
 function openF(id){const h=fitxaHTML(id,false);if(!h)return;const c=id.startsWith("c-")||(FITXES[id]&&FITXES[id].k=="c");showModal(c?"c":"g",h,false,()=>openF(id))}
+/* Lèxic del text: tot el vocab en un popup, ordenat i amb cercador. No canvia de pas: en tancar, l'alumne és on era. */
+const hasLex=()=>!!(CURT&&VOCAB&&VOCAB.length);
+const LEXBTN=cls=>`<button class="${cls}" data-lex="1" aria-haspopup="dialog">📖 Lèxic</button>`;
+function openLex(){if(!hasLex())return;
+ const L=VOCAB.map(v=>({v,k:norm(v[0]).replace(/[^\p{L}\s]/gu,"").trim(),s:norm(v[0]+" "+v[1])})).sort((a,b)=>a.k<b.k?-1:a.k>b.k?1:0);
+ showModal("g lex",`<div class="kind">Lèxic · ${esc(CURT.lang)}</div><h2>${esc(CURT.title)}</h2>
+ <div class="lexs"><input type="search" id="lexq" placeholder="Cerca una paraula (sense accents ni esperits)" aria-label="Cerca al lèxic" autocomplete="off" spellcheck="false"><span class="hint" id="lexn">${L.length} paraules</span></div>
+ <dl class="voc lexl">${L.map(x=>`<div data-s="${esc(x.s)}"><dt>${esc(x.v[0])}</dt><dd>${esc(x.v[1])}</dd></div>`).join("")}</dl>
+ <p class="hint" id="lex0" hidden>Cap paraula del lèxic no coincideix amb la cerca.</p>`,true,openLex);
+ if(matchMedia("(hover:hover)").matches)document.getElementById("lexq").focus()}
+mbox.addEventListener("input",e=>{if(e.target.id!="lexq")return;const q=norm(e.target.value).trim();let n=0;
+ mbox.querySelectorAll(".lexl>div").forEach(d=>{const ok=!q||d.dataset.s.includes(q);d.hidden=!ok;if(ok)n++});
+ document.getElementById("lexn").textContent=`${n} ${n==1?"paraula":"paraules"}`;document.getElementById("lex0").hidden=n>0});
 function closeModal(){modal.classList.remove("open");MSTACK=[];MCUR=null}
 modal.addEventListener("click",e=>{if(e.target==modal||e.target.closest("[data-close]")){e.stopPropagation();closeModal()}});
 document.addEventListener("keydown",e=>{if(e.key=="Escape"&&modal.classList.contains("open"))closeModal()});

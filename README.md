@@ -103,6 +103,18 @@ registraEntrada({
 
 **Enllaços antics.** Les claus `c-<id>` (a `sourceLink` i a la sisena columna de les graelles) continuen funcionant i obren la finestreta de l'entrada `<id>`. Si un fitxer de text porta encara una fitxa de cultura amb `registraFitxes({"c-…": {k:"c", t, h}})`, es converteix sola en una entrada sense categoria (només surt a l'índex A–Z), tret que ja n'hi hagi una amb el mateix id. El millor és passar-la a `cultura/`.
 
+## Criteris de traducció
+
+Valen per a tots els textos. L'alumne els veu a la pantalla «Instruccions».
+
+1. **Una sola traducció per paraula a la graella**: la més literal que funcioni en català i respecti la funció gramatical.
+2. **Les alternatives, només en nota**, amb el format «També: …».
+3. **El mateix vocabulari a tot arreu**: al lèxic (`vocab`), a la graella (columna de significat) i a les traduccions literal i ordenada (`tr[0]` i `tr[1]`, que a la web es diuen «literal» i «ajustada»). Només la traducció lliure (`tr[2]`, «natural» a la web, i també `otr` i `fulltr`) pot triar paraules més elegants.
+   - La **ajustada pot adaptar la gramàtica**, però **no el vocabulari**: pronoms febles («a ell» → «li»), relatius («els quals» → «que»), participis resolts («havent caigut» → «després de caure»), concordança de temps i ordre de les paraules.
+   - **Partícules**: la graella i la literal tradueixen sempre μέν i δέ; l'ajustada pot ometre μέν.
+4. **Si hi ha ambigüitat real**, una nota que expliqui per què s'ha triat aquesta opció. Si l'ajustada fa una adaptació que pot sorprendre, també una nota breu.
+5. **Lèxic**: primer la traducció de la graella; les altres, darrere, amb «També: …». Si la paraula té un ús especial, va després d'un punt i coma (`necessari; τὰ ἐπιτήδεια: les coses necessàries. També: provisions`).
+
 ## Format d'un text
 
 | Camp | Què és |

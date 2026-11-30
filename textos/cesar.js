@@ -34,21 +34,21 @@ registraText({
   ],
   sepnotes: ["<b>Verbs conjugats</b> (subratllats): secutae sunt, continerent, prohiberent, dimiserunt, praedicaverunt. Cinc verbs: cinc frases.","<b>quae</b>: pronom relatiu. Obre una subordinada de relatiu, amb el verb en subjuntiu.","<b>et … et</b>: «tant… com». Coordinen els dos verbs de la relativa, continerent i prohiberent.","<b>-que</b> (paucitatemque): conjunció enclítica, equival a un et davant de la paraula. Coordina les dues oracions de la frase 2."],
   vocab: [
-    ["sequor, -eris, -i, secutus sum","(deponent) seguir, venir després"],
-    ["continuus, -a, -um","continu, seguit"],
+    ["sequor, -eris, -i, secutus sum","(deponent) seguir. També: venir després"],
+    ["continuus, -a, -um","seguit. També: continu"],
     ["complures, -a","molts"],
     ["dies, -ei","m. dia"],
-    ["tempestas, -atis","f. temporal, tempesta"],
+    ["tempestas, -atis","f. temporal. També: tempesta"],
     ["qui, quae, quod","pron. relatiu el qual"],
     ["et","conj. i; et … et: tant… com"],
     ["noster, -tra, -trum","nostre; nostri: els nostres (soldats)"],
-    ["in","prep. + ac. a, cap a; + abl. en"],
+    ["in","prep. + ac. a; + abl. en. També: cap a (+ ac.)"],
     ["castra, -orum","n. pl. campament"],
     ["contineo, -es, -ere, -tinui, -tentum","retenir"],
     ["hostis, -is","m. enemic"],
-    ["a, ab","prep. + abl. de, des de"],
+    ["a, ab","prep. + abl. de. També: des de"],
     ["pugna, -ae","f. combat"],
-    ["prohibeo, -es, -ere, -hibui, -hibitum","apartar, impedir"],
+    ["prohibeo, -es, -ere, -hibui, -hibitum","apartar. També: impedir"],
     ["interim","adv. mentrestant"],
     ["barbarus, -i","m. bàrbar"],
     ["nuntius, -ii","m. missatger"],
@@ -59,7 +59,7 @@ registraText({
     ["-que","conj. enclítica i"],
     ["miles, -itis","m. soldat"],
     ["suus, -a, -um","seu; sui: els seus"],
-    ["praedico, -as, -are, -avi, -atum","proclamar, fer saber"]
+    ["praedico, -as, -are, -avi, -atum","proclamar. També: fer saber"]
   ],
   units: [
     {

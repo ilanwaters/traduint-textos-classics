@@ -30,20 +30,20 @@ registraText({
     ["vir, viri","m. home"],
     ["omnis, -e","tot"],
     ["virtus, -utis","f. virtut"],
-    ["genus, -eris","n. gènere, mena"],
+    ["genus, -eris","n. gènere. També: mena"],
     ["mirabilis, -e","admirable"],
     ["adeo","adv. fins a tal punt"],
     ["ut","conj. + subj. que (consecutiu)"],
     ["amor, -oris","m. amor"],
-    ["deliciae, -arum","f. pl. delícia, encant"],
+    ["deliciae, -arum","f. pl. delícia. També: encant"],
     ["humanus, -a, -um","humà"],
     ["facundus, -a, -um","eloqüent"],
-    ["bellicosus, -a, -um","bel·licós, valent a la guerra"],
+    ["bellicosus, -a, -um","bel·licós. També: valent a la guerra"],
     ["moderatus, -a, -um","moderat"],
     ["sum, es, esse, fui","ser"],
-    ["causa, -ae","f. causa judicial"],
+    ["causa, -ae","f. causa. També: causa judicial, judici"],
     ["Latine","adv. en llatí"],
-    ["ago, -is, -ere, egi, actum","fer, portar; causas agere: pledejar"],
+    ["ago, -is, -ere, egi, actum","portar; causas agere: pledejar. També: fer"],
     ["poema, -atis","n. poema"],
     ["tragoedia, -ae","f. tragèdia"],
     ["Graece","adv. en grec"],
@@ -86,7 +86,7 @@ registraText({
         ["mirabilis","Nom. / Gen. sg. m. / f.","Nom. sg. m.","Complement de vir","admirable"],
         ["adeo","adverbi","—","Correlatiu d'ut","fins a tal punt"]
       ],
-      notes: ["Aquesta frase no té verb: continua parlant de Tit, i s'hi sobreentén fuit.","Omnium virtutum genere: «per tota mena de virtuts». Genere és ablatiu de causa.","Adeo anuncia l'ut de la frase següent: és una consecutiva."],
+      notes: ["Aquesta frase no té verb: continua parlant de Tit, i s'hi sobreentén fuit.","Omnium virtutum genere: «per tota mena de virtuts». Genere és ablatiu de causa.","Adeo anuncia l'ut de la frase següent: és una consecutiva.","A la traducció ajustada, «de totes les virtuts per la mena» s'ordena com «per tota mena de virtuts»: és un canvi d'ordre, no de vocabulari."],
       tr: ["home de totes les virtuts per la mena admirable fins a tal punt","un home admirable fins a tal punt per tota mena de virtuts","un home tan admirable per tota mena de virtuts"]
     },
     {
@@ -119,8 +119,8 @@ registraText({
     {
       txt: "Causas Latine egit",
       type: ["princ","Principal"],
-      rows: [["Causas","Ac. pl.","Ac. pl. f.","CD","causes judicials"],["Latine","adverbi","—","CC de manera","en llatí"],["egit","3a sg. perfet ind. actiu (ago)","","Verb","va portar","",{parts:[["eg","arrel","arrel de perfet"],["it","desinència","3a sg. perfet"]]}]],
-      notes: ["Causas agere és una expressió del dret: «pledejar», «defensar causes als tribunals».","Latine és un adverbi, no un adjectiu: «en llatí».","Egit és el perfet d'ago (egi): compte, l'arrel canvia."],
+      rows: [["Causas","Ac. pl.","Ac. pl. f.","CD","causes"],["Latine","adverbi","—","CC de manera","en llatí"],["egit","3a sg. perfet ind. actiu (ago)","","Verb","va portar","",{parts:[["eg","arrel","arrel de perfet"],["it","desinència","3a sg. perfet"]]}]],
+      notes: ["Causas agere és una expressió del dret: «pledejar», «defensar causes als tribunals».","Latine és un adverbi, no un adjectiu: «en llatí».","Egit és el perfet d'ago (egi): compte, l'arrel canvia.","Causas: aquí, causes judicials (judicis)."],
       tr: ["Causes en llatí va portar","Va portar causes en llatí","Va pledejar en llatí"]
     },
     {

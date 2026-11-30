@@ -24,17 +24,17 @@ registraText({
     ["inextricabilis, -e","inextricable"],
     ["exitus, -us","m. sortida"],
     ["facio, -is, -ere, feci, factum","fer"],
-    ["in","prep. + ac. a, cap a; + abl. en"],
+    ["in","prep. + ac. a; + abl. en. També: cap a (+ ac.)"],
     ["qui, quae, quod","pron. relatiu el qual"],
     ["concludo, -is, -ere, -clusi, -clusum","tancar"],
     ["Minos, -ois","m. Minos"],
-    ["res, rei","f. cosa, fet"],
-    ["cognosco, -is, -ere, -novi, -nitum","conèixer, assabentar-se"],
-    ["custodia, -ae","f. custòdia, presó"],
-    ["conicio, -is, -ere, -ieci, -iectum","llançar, ficar"],
-    ["itaque","conj. per tant, així doncs"],
-    ["penna, -ae","f. ploma; pl. ales"],
-    ["sui, sibi, se","pron. reflexiu de 3a persona"],
+    ["res, rei","f. fet. També: cosa"],
+    ["cognosco, -is, -ere, -novi, -nitum","conèixer. També: assabentar-se"],
+    ["custodia, -ae","f. presó. També: custòdia"],
+    ["conicio, -is, -ere, -ieci, -iectum","llançar. També: ficar"],
+    ["itaque","conj. per tant. També: així doncs"],
+    ["penna, -ae","f. ploma. També: ales (en plural)"],
+    ["sui, sibi, se","pron. reflexiu de 3a persona; sibi: per a ell"],
     ["et","conj. i"],
     ["Icarus, -i","m. Ícar"],
     ["filius, -ii","m. fill"],
@@ -43,7 +43,7 @@ registraText({
     ["avolo, -as, -are, -avi, -atum","fugir volant"],
     ["altius","adv. (comparatiu) més amunt"],
     ["volo, -as, -are, -avi, -atum","volar"],
-    ["a, ab","prep. + abl. per (agent), des de"],
+    ["a, ab","prep. + abl. per (agent). També: des de"],
     ["sol, solis","m. sol"],
     ["cera, -ae","f. cera"],
     ["calefacio, -is, -ere, -feci, -factum","escalfar"],
@@ -64,7 +64,7 @@ registraText({
         ["fecit","3a sg. perfet ind. actiu (facio)","","Verb","va fer","",{parts:[["fec","arrel","arrel de perfet"],["it","desinència","3a sg. perfet"]]}]
       ],
       notes: ["Minotauro és datiu, no ablatiu: indica per a qui es fa el laberint.","Inextricabili només pot ser ablatiu aquí perquè concorda amb exitu, que només pot ser ablatiu.","Inextricabili exitu descriu el laberint: és un ablatiu de qualitat."],
-      tr: ["Aleshores Dèdal al Minotaure un laberint de sortida inextricable va fer","Aleshores Dèdal va fer per al Minotaure un laberint de sortida inextricable","Aleshores Dèdal va construir per al Minotaure un laberint del qual era impossible sortir"]
+      tr: ["Aleshores Dèdal per al Minotaure un laberint de sortida inextricable va fer","Aleshores Dèdal va fer per al Minotaure un laberint de sortida inextricable","Aleshores Dèdal va construir per al Minotaure un laberint del qual era impossible sortir"]
     },
     {
       txt: "in quo est conclusus",
@@ -95,9 +95,9 @@ registraText({
         ["Daedalum","Ac. sg.","Ac. sg.","CD","Dèdal","c-dedal"],
         ["in","preposició + ac.","—","CC de lloc a on →","a"],
         ["custodiam","Ac. sg.","Ac. sg.","","la presó"],
-        ["coniecit","3a sg. perfet ind. actiu (conicio)","","Verb","va llançar, va ficar","g-compostos",{parts:[["con","preverbi","","cum, «amb»"],["iec","arrel","arrel de perfet"],["it","desinència","3a sg. perfet"]]}]
+        ["coniecit","3a sg. perfet ind. actiu (conicio)","","Verb","va llançar","g-compostos",{parts:[["con","preverbi","","cum, «amb»"],["iec","arrel","arrel de perfet"],["it","desinència","3a sg. perfet"]]}]
       ],
-      notes: ["In amb acusatiu indica direcció (lloc a on); amb ablatiu, lloc on. Compara-ho amb in quo.","Coniecit és un verb compost: con + iacio."],
+      notes: ["In amb acusatiu indica direcció (lloc a on); amb ablatiu, lloc on. Compara-ho amb in quo.","Coniecit és un verb compost: con + iacio.","Coniecit, «va llançar». També: va ficar."],
       tr: ["Minos Dèdal a la presó va llançar","Minos va llançar Dèdal a la presó","Minos va fer tancar Dèdal a la presó"]
     },
     {
@@ -106,15 +106,15 @@ registraText({
       rows: [
         ["Itaque","conjunció","—","Nexe (conclusiu)","per tant"],
         ["Daedalus","Nom. sg.","Nom. sg.","Subjecte","Dèdal","c-dedal"],
-        ["pennas","Ac. pl.","Ac. pl.","CD","plomes, ales"],
-        ["sibi","Dat. sg. / pl.","Dat. sg.","CI →","per a ell mateix"],
+        ["pennas","Ac. pl.","Ac. pl.","CD","plomes"],
+        ["sibi","Dat. sg. / pl.","Dat. sg.","CI →","per a ell"],
         ["et","conjunció","—","uneix sibi i Icaro","i"],
         ["Icaro","Dat. / Abl. sg.","Dat. sg.","CI (coordinat amb sibi)","per a Ícar","c-icar"],
         ["filio","Dat. / Abl. sg.","Dat. sg.","Aposició d'Icaro","fill"],
         ["suo","Dat. / Abl. sg. m. / n.","Dat. sg. m.","Concorda amb filio","seu"],
         ["fecit","3a sg. perfet ind. actiu (facio)","","Verb","va fer","",{parts:[["fec","arrel","arrel de perfet"],["it","desinència","3a sg. perfet"]]}]
       ],
-      notes: ["Icaro és datiu perquè va coordinat amb sibi, que és datiu: les paraules unides per et van en el mateix cas.","Filio suo és aposició d'Icaro: concorda amb ell en cas."],
+      notes: ["Icaro és datiu perquè va coordinat amb sibi, que és datiu: les paraules unides per et van en el mateix cas.","Filio suo és aposició d'Icaro: concorda amb ell en cas.","Pennas, «plomes». En plural també pot voler dir ales.","Sibi és reflexiu: es refereix al subjecte, Dèdal."],
       tr: ["Per tant Dèdal plomes per a ell i per a Ícar fill seu va fer","Per tant, Dèdal va fer plomes per a ell i per al seu fill Ícar","Així doncs, Dèdal es va fer unes ales de plomes per a ell i per al seu fill Ícar"]
     },
     {

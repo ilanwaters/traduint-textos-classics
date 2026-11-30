@@ -41,11 +41,11 @@ registraText({
   vocab: [
     ["Κλέαρχος, -ου ὁ","Clearc"],
     ["μέν … δέ","d'una banda… de l'altra"],
-    ["μάλιστα","adv. sobretot, molt"],
-    ["φιλοπόλεμος, -ον","amant de la guerra, bel·licós"],
-    ["εἰμί","ser, estar"],
-    ["φρόνιμος, -ον","prudent, assenyat"],
-    ["γίγνομαι","esdevenir, fer-se, ser"],
+    ["μάλιστα","adv. molt"],
+    ["φιλοπόλεμος, -ον","amant de la guerra. També: bel·licós"],
+    ["εἰμί","ser. També: estar"],
+    ["φρόνιμος, -ον","prudent. També: assenyat"],
+    ["γίγνομαι","fer-se. També: esdevenir, ser"],
     ["καί","conj. i; adv. fins i tot"],
     ["ἐν","prep. + dat. en"],
     ["ὁ, ἡ, τό","article"],
@@ -54,15 +54,15 @@ registraText({
     ["τε … καί","i… i; tant… com"],
     ["ἡμέρα, -ας ἡ","dia"],
     ["νύξ, νυκτός ἡ","nit"],
-    ["ἄγω","conduir, portar"],
+    ["ἄγω","conduir. També: portar"],
     ["στρατιώτης, -ου ὁ","soldat"],
-    ["ἐπί","prep. + ac. contra, cap a"],
+    ["ἐπί","prep. + ac. contra. També: cap a"],
     ["πολέμιος, -α, -ον","enemic; οἱ πολέμιοι: els enemics"],
-    ["ἀρχικός, -ή, -όν","apte per al comandament"],
+    ["ἀρχικός, -ή, -όν","apte per manar"],
     ["νομίζω","considerar; en passiva, ser considerat"],
     ["φροντίζω","preocupar-se de (+ gen.)"],
     ["πᾶς, πᾶσα, πᾶν","tot"],
-    ["ἐπιτήδειος, -α, -ον","necessari; τὰ ἐπιτήδεια: les provisions"],
+    ["ἐπιτήδειος, -α, -ον","necessari; τὰ ἐπιτήδεια: les coses necessàries. També: provisions"],
     ["ἑαυτοῦ, -ῆς, -οῦ","pron. reflexiu: de si mateix"],
     ["στρατιά, -ᾶς ἡ","exèrcit"]
   ],
@@ -73,26 +73,26 @@ registraText({
       rows: [
         ["Κλέαρχος","Nom. sg. (2a decl.)","Nom. sg.","Subjecte","Clearc","c-clearc"],
         ["μὲν","partícula","—","Correlació amb δέ","d'una banda","g-mende"],
-        ["μάλιστα","adverbi (superlatiu de μάλα)","—","CC de grau","sobretot"],
+        ["μάλιστα","adverbi (superlatiu de μάλα)","—","CC de grau","molt"],
         ["φιλοπόλεμος","Nom. sg. m. / f.","Nom. sg. m.","Atribut","amant de la guerra"],
         ["ἦν","3a sg. imperfet ind. (εἰμί)","","Verb copulatiu","era","g-copul"]
       ],
-      notes: ["Φιλοπόλεμος és un adjectiu de dues terminacions (-ος, -ον): la mateixa forma serveix per al masculí i el femení.","Amb ἦν, verb copulatiu, l'adjectiu en nominatiu és l'atribut del subjecte.","Μέν anuncia un δέ: aquesta oració s'oposa a la següent. Μέν sovint no es tradueix; aquí ho fem amb «d'una banda» perquè es vegi la parella."],
-      tr: ["Clearc d'una banda sobretot amant de la guerra era","Clearc, d'una banda, era sobretot amant de la guerra","Clearc era, per damunt de tot, un home bel·licós"]
+      notes: ["Φιλοπόλεμος és un adjectiu de dues terminacions (-ος, -ον): la mateixa forma serveix per al masculí i el femení.","Amb ἦν, verb copulatiu, l'adjectiu en nominatiu és l'atribut del subjecte.","Μάλιστα: superlatiu de μάλα, «molt». Va davant de l'adjectiu i en marca el grau. També: extremadament, al màxim.","Μέν anuncia un δέ: aquesta oració s'oposa a la següent. Μέν sovint no es tradueix; aquí ho fem amb «d'una banda» perquè es vegi la parella."],
+      tr: ["Clearc d'una banda molt amant de la guerra era","Clearc, d'una banda, era molt amant de la guerra","Clearc era extremadament bel·licós"]
     },
     {
       txt: "φρόνιμος δὲ ἐγίγνετο καὶ ἐν τοῖς δεινοῖς",
       type: ["princ","Principal"],
       rows: [
-        ["φρόνιμος","Nom. sg. m. / f.","Nom. sg. m.","Atribut","prudent, assenyat"],
+        ["φρόνιμος","Nom. sg. m. / f.","Nom. sg. m.","Atribut","prudent"],
         ["δὲ","partícula","—","Nexe (correlació amb μέν)","de l'altra","g-mende"],
-        ["ἐγίγνετο","3a sg. imperfet ind. mitjà-passiu (γίγνομαι)","","Verb copulatiu","esdevenia, era","g-copul",{veu:"deponent",parts:[["ἐ","augment"],["γίγν","arrel"],["ε","vocal temàtica"],["το","desinència","3a sg. mitjana"]]}],
+        ["ἐγίγνετο","3a sg. imperfet ind. mitjà-passiu (γίγνομαι)","","Verb copulatiu","es feia","g-copul",{veu:"deponent",parts:[["ἐ","augment"],["γίγν","arrel"],["ε","vocal temàtica"],["το","desinència","3a sg. mitjana"]]}],
         ["καὶ","adverbi","—","Modifica ἐν τοῖς δεινοῖς","fins i tot"],
         ["ἐν","preposició + dat.","—","CC de circumstància →","en"],
         ["τοῖς","Dat. pl. m. / n.","Dat. pl. n.","","els"],
         ["δεινοῖς","Dat. pl. m. / n.","Dat. pl. n.","","perills"]
       ],
-      notes: ["Subjecte el·líptic: Clearc, el de l'oració anterior.","Γίγνομαι funciona com a verb copulatiu: φρόνιμος n'és l'atribut.","Aquí καί no és conjunció sinó adverbi: «fins i tot» (nota 2 de l'examen).","Τὰ δεινά, neutre plural substantivat: «les coses terribles», els perills."],
+      notes: ["Subjecte el·líptic: Clearc, el de l'oració anterior.","Γίγνομαι funciona com a verb copulatiu: φρόνιμος n'és l'atribut.","Aquí καί no és conjunció sinó adverbi: «fins i tot» (nota 2 de l'examen).","Τὰ δεινά, neutre plural substantivat: «les coses terribles», els perills.","Φρόνιμος, «prudent». També: assenyat.","Ἐγίγνετο, «es feia». També: esdevenia, era."],
       tr: ["prudent de l'altra es feia fins i tot en els perills","de l'altra, es feia prudent fins i tot en els perills","però també sabia ser assenyat enmig dels perills"]
     },
     {
@@ -133,7 +133,7 @@ registraText({
         ["ἐνομίζετο","3a sg. imperfet ind. mitjà-passiu (νομίζω)","","Verb (passiva)","era considerat","g-copul",{veu:"passiva",parts:[["ἐ","augment"],["νομίζ","arrel"],["ε","vocal temàtica"],["το","desinència","3a sg. mitjana-passiva"]]}]
       ],
       notes: ["Δ᾽ és δέ sense la ε, perquè la paraula següent comença per vocal. Aquí no contraposa: només continua el retrat, «i a més…».","Νομίζω en passiva, «ser considerat» (nota 3 de l'examen), porta un predicatiu en nominatiu, com un verb copulatiu."],
-      tr: ["apte per manar i era considerat","i era considerat apte per al comandament","i tothom el tenia per un bon cap"]
+      tr: ["apte per manar i era considerat","i era considerat apte per manar","i tothom el tenia per un bon cap"]
     },
     {
       txt: "φροντίζων πάντων τῶν ἐπιτηδείων τῇ ἑαυτοῦ στρατιᾷ",
@@ -147,7 +147,7 @@ registraText({
         ["ἑαυτοῦ","Gen. sg. m. (reflexiu)","Gen. sg. m.","","de si mateix"],
         ["στρατιᾷ","Dat. sg. (1a decl.)","Dat. sg.","","exèrcit"]
       ],
-      notes: ["Φροντίζω regeix genitiu (nota 4 de l'examen): πάντων τῶν ἐπιτηδείων n'és el complement.","Τὰ ἐπιτήδεια, neutre plural: «les coses necessàries», les provisions.","Ἑαυτοῦ, entre l'article i el nom, fa de possessiu: «el seu propi exèrcit»."],
+      notes: ["Φροντίζω regeix genitiu (nota 4 de l'examen): πάντων τῶν ἐπιτηδείων n'és el complement.","Τὰ ἐπιτήδεια, neutre plural: «les coses necessàries», les provisions.","Ἑαυτοῦ, entre l'article i el nom, fa de possessiu: «el seu propi exèrcit».","A la traducció ajustada, «de si mateix» passa a «seu propi»: el reflexiu es converteix en possessiu, que és com ho diem en català."],
       tr: ["preocupant-se de totes les coses necessàries per a l'exèrcit de si mateix","preocupant-se de totes les coses necessàries per al seu propi exèrcit","perquè vetllava que al seu exèrcit no li faltés res"]
     }
   ],
@@ -170,8 +170,8 @@ registraText({
     ["Κλέαρχος ἐφρόντιζε πάντων τῶν ἐπιτηδείων τῇ ἑαυτοῦ στρατιᾷ.","Participi concertat → imperfet: φροντίζων → ἐφρόντιζε, «es preocupava»."]
   ],
   indepTask: "Reescriu cada frase com una oració simple: conjuga els participis amb el mateix subjecte i fes explícits els subjectes el·líptics.",
-  otr: ["Clearc era, per damunt de tot, un home bel·licós;","però també sabia ser assenyat enmig dels perills, perquè li agradava el risc i duia els soldats contra l'enemic dia i nit.","I tothom el tenia per un bon cap, perquè vetllava que al seu exèrcit no li faltés res."],
-  fulltr: "Clearc era, per damunt de tot, un home bel·licós; però també sabia ser assenyat enmig dels perills, perquè li agradava el risc i duia els soldats contra l'enemic dia i nit. I tothom el tenia per un bon cap, perquè vetllava que al seu exèrcit no li faltés res.",
+  otr: ["Clearc era extremadament bel·licós;","però també sabia ser assenyat enmig dels perills, perquè li agradava el risc i duia els soldats contra l'enemic dia i nit.","I tothom el tenia per un bon cap, perquè vetllava que al seu exèrcit no li faltés res."],
+  fulltr: "Clearc era extremadament bel·licós; però també sabia ser assenyat enmig dels perills, perquè li agradava el risc i duia els soldats contra l'enemic dia i nit. I tothom el tenia per un bon cap, perquè vetllava que al seu exèrcit no li faltés res.",
   links: {
     "Κλέαρχος": "c-clearc",
     "μὲν": "g-mende",

@@ -30,10 +30,10 @@ registraText({
     "<b>τακείσης … τῆς κόλλης</b>: participi i nom en genitiu, independents de la resta. És un genitiu absolut."
   ],
   vocab: [
-    ["Μίνως, -ωος ὁ","Minos"],["Δαίδαλος, -ου ὁ","Dèdal"],["ἐν","prep. + dat. en"],["ὁ, ἡ, τό","article"],["λαβύρινθος, -ου ὁ","laberint"],["μετά","prep. + gen. amb"],["παῖς, παιδός ὁ","fill"],["Ἴκαρος, -ου ὁ","Ícar"],["καθείργω","tancar"],["δέ","i, però, aleshores"],
-    ["πτερόν, -οῦ τό","ploma; en plural, ales"],["ἑαυτοῦ, -ῆς, -οῦ","pron. reflexiu: de si mateix"],["καί","i"],["κατασκευάζω","fabricar"],["ἐντέλλομαι","ordenar (veu mitjana)"],["αὐτός, -ή, -ό","ell, ella; mateix"],["ἀναπέτομαι","alçar el vol"],["μήτε … μήτε","ni … ni"],["εἰς","prep. + ac. a, cap a"],["ὕψος, -ους τό","l'altura, el que és alt"],["πέτομαι","volar"],["ἐγγύς","adv. a prop de (+ gen.)"],["θάλασσα, -ης ἡ","mar"],
-    ["ἀμελέω","no fer cas de (+ gen.)"],["πατήρ, πατρός ὁ","pare"],["ἐντολή, -ῆς ἡ","ordre"],["ψυχαγωγέω","en passiva, deixar-se endur per l'entusiasme"],["ἀεί","adv. sempre"],["ὑψηλός, -ή, -όν","alt; ὑψηλότερον: més amunt"],
-    ["τήκω","en passiva, fondre's"],["κόλλα, -ης ἡ","cola"],["ὑπό","prep. + gen. per (agent)"],["ἥλιος, -ου ὁ","sol"],["πίπτω","caure"],["ἀποθνῄσκω","morir"]
+    ["Μίνως, -ωος ὁ","Minos"],["Δαίδαλος, -ου ὁ","Dèdal"],["ἐν","prep. + dat. en"],["ὁ, ἡ, τό","article"],["λαβύρινθος, -ου ὁ","laberint"],["μετά","prep. + gen. amb"],["παῖς, παιδός ὁ","fill"],["Ἴκαρος, -ου ὁ","Ícar"],["καθείργω","tancar"],["δέ","i. També: però, aleshores"],
+    ["πτερόν, -οῦ τό","ploma; en plural, ales"],["ἑαυτοῦ, -ῆς, -οῦ","pron. reflexiu: de si mateix"],["καί","i"],["κατασκευάζω","fabricar"],["ἐντέλλομαι","ordenar (veu mitjana)"],["αὐτός, -ή, -ό","ell, ella; mateix"],["ἀναπέτομαι","alçar el vol"],["μήτε … μήτε","ni … ni"],["εἰς","prep. + ac. a. També: cap a"],["ὕψος, -ους τό","l'altura. També: el que és alt"],["πέτομαι","volar"],["ἐγγύς","adv. a prop de (+ gen.)"],["θάλασσα, -ης ἡ","mar"],
+    ["ἀμελέω","no fer cas de (+ gen.)"],["πατήρ, πατρός ὁ","pare"],["ἐντολή, -ῆς ἡ","ordre"],["ψυχαγωγέω","en veu mitjana: deixar-se endur per l'entusiasme"],["ἀεί","adv. sempre"],["ὑψηλός, -ή, -όν","alt; ὑψηλότερον: més amunt"],
+    ["τήκω","fondre; en passiva: ser fos, fondre's"],["κόλλα, -ης ἡ","cola"],["ὑπό","prep. + gen. per (agent)"],["ἥλιος, -ου ὁ","sol"],["πίπτω","caure"],["ἀποθνῄσκω","morir"]
   ],
   units: [
     {
@@ -134,7 +134,7 @@ registraText({
       txt: "ψυχαγωγούμενος",
       type: ["part","Participi concertat"],
       rows: [
-        ["ψυχαγωγούμενος","Nom. sg. m. (participi present mitjà-passiu de ψυχαγωγέω)","Nom. sg. m.","Participi concertat amb Ἴκαρος","endut per l'entusiasme","g-partgr",{veu:"passiva"}]
+        ["ψυχαγωγούμενος","Nom. sg. m. (participi present mitjà-passiu de ψυχαγωγέω)","Nom. sg. m.","Participi concertat amb Ἴκαρος","deixant-se endur per l'entusiasme","g-partgr",{veu:"mitjana",veuNota:"És l'ús de la mitjana «deixar-se fer»: el subjecte permet que li passi alguna cosa."}]
       ],
       notes: ["Participi de present: l'acció és simultània a la del verb principal.","Ψυχαγωγέω és un verb contracte (-έω): -εόμενος es contrau en -ούμενος.","És un compost de ψυχή, «ànima», i ἄγω, «portar»: el que s'emporta l'ànima."],
       tr: ["deixant-se endur per l'entusiasme","deixant-se endur per l'entusiasme","endut per l'entusiasme"]
@@ -162,7 +162,7 @@ registraText({
         ["ἡλίου","Gen. sg. (2a decl.)","Gen. sg. m.","","sol"]
       ],
       notes: ["Participi i nom en genitiu, independents de la resta de l'oració: genitiu absolut.","És la mateixa construcció que l'ablatiu absolut del text llatí: a sole cerā calefactā.","Participi d'aorist passiu: l'acció és anterior i passiva, «un cop fosa la cola».","Ὑπό + genitiu amb un verb en passiva: complement agent."],
-      tr: ["havent-se fos la cola pel sol","un cop fosa la cola pel sol","quan el sol va fondre la cola"]
+      tr: ["i havent estat fosa la cola pel sol","i un cop fosa la cola pel sol","quan el sol va fondre la cola"]
     },
     {
       txt: "πεσὼν εἰς τὴν θάλασσαν",
