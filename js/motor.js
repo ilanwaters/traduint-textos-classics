@@ -49,15 +49,7 @@ ${CURT.notes?`<ol class="notes exn">${CURT.notes.map(n=>`<li>${esc(n)}</li>`).jo
 function rInstr(){return `<h2>Com treballarem aquest text</h2>
 <p class="lead">L'objectiu és dividir el text en unitats simples, fàcils de traduir. Ho farem a poc a poc.</p>
 <div class="task"><b>Primer pas: separa per punts</b>Copia el text al paper i comença una línia nova cada cop que trobis un punt (.), un punt i coma (;) o dos punts (:). En grec, també el punt alt (·). Cada línia és una oració. Numera-les: 1, 2, 3…</div>
-<details class="task"><summary>Com tradueixo cada paraula</summary><div class="tb"><ul class="notes">
-<li><b>Una sola traducció per paraula.</b> A la graella, cada paraula en té una: la més literal que funciona en català i respecta la funció de la paraula a la frase.</li>
-<li><b>Les altres opcions, a les observacions.</b> Si una paraula es pot traduir d'altres maneres, ho trobaràs sota la graella, amb «També: …».</li>
-<li><b>Sempre la mateixa paraula.</b> Aquesta traducció és igual al lèxic, a la graella i a les traduccions literal i ajustada. Només a la traducció natural pots triar paraules més elegants.</li>
-<li><b>L'ajustada només canvia la gramàtica.</b> Pots fer servir pronoms febles («a ell» → «li»), canviar el relatiu («els quals» → «que»), resoldre els participis («havent caigut» → «després de caure»), ajustar el temps dels verbs i ordenar la frase. Però les paraules han de ser les mateixes.</li>
-<li><b>Partícules.</b> A la graella i a la literal, μέν i δέ sempre es tradueixen. A l'ajustada pots ometre μέν.</li>
-<li><b>Al lèxic</b>, primer hi ha la traducció que fem servir; les altres opcions surten darrere, amb «També: …».</li>
-<li><b>Quan hi ha dubte.</b> Si una paraula es pot entendre de dues maneres, una observació t'explica per què hem triat aquesta.</li>
-</ul></div></details>
+<p class="hint">Criteris de traducció ${infoBtn("instr",1)}</p>
 <div class="btns"><button class="btn pri big" data-go="2">D'acord</button></div>`}
 function rOrac(){return `<h2>Separa el text en oracions</h2>
 ${st.orac?`<div class="la fade">${textHTML("")}</div><p class="hint">${TEXT.length} oracions.</p>`:`<div class="la"><p>${TEXT.map(p=>p.map(([w])=>esc(w)).join(" ")).join(" ")}</p></div><div class="btns"><button class="btn pri" data-act="orac">Mostra la solució</button></div>`}`}
@@ -131,7 +123,7 @@ function openWord(i,j){const r=UNITS[i]&&UNITS[i].rows[j];if(!r)return;const P=p
   <div class="vleg">${Object.keys(VPL).map(t=>`<span><i class="vp-${t}"></i>${VPL[t]}</span>`).join("")}</div>`}
  F.forEach((id,k)=>{h+=`${P||V||k?`<hr class="vhr">`:""}<section class="wfx">${fitxaHTML(id,true)}</section>`});
  showModal((!P&&F.every(id=>id.startsWith("c-"))?"c":"g")+(P?" wpop":""),h,!!P,()=>openWord(i,j))}
-const ptcBar=()=>`<div class="ptcbar"><button class="btn" data-act="ptc" aria-pressed="${!!st.noptc}">${st.noptc?"Mostra les partícules":"Amaga les partícules"}</button><span class="hint">L'oració funciona igual sense la partícula: només servia per connectar-la amb l'anterior.</span></div>`;
+const ptcBar=()=>`<div class="ptcbar"><button class="btn" data-act="ptc" aria-pressed="${!!st.noptc}">${st.noptc?"Mostra les partícules":"Amaga les partícules"}</button> ${infoBtn("ptc",1)}</div>`;
 /* Funció d'una partícula a la graella: sempre «connector», i al darrere l'explicació que ja tingués (sense «Nexe»). */
 function connLabel(f){let x=(f||"").replace(/ →$/,"").replace(/^(nexe|connector)\b[:.]?\s*/i,"").replace(/^\((.*)\)$/,"$1").trim();
  return "Connector: no forma part de l'oració"+(x?` — ${x.charAt(0).toLowerCase()+x.slice(1)}`:"")}
@@ -141,6 +133,16 @@ ${st.indep?`${hasPtc()?ptcBar():""}<div class="card fade${st.noptc?" noptc":""}"
 <p class="hint">Les frases independents serveixen per entendre el text. A la graella analitzarem la forma original, i a la traducció final tornarem a lligar les frases.</p>`:`<div class="card">${UNITS.map((u,i)=>`<div class="unit" style="cursor:default"><span class="n">${LAB[i]}</span><span class="t">${esc(u.txt)}</span></div>`).join("")}</div><div class="btns"><button class="btn pri" data-act="indep">Mostra la solució</button></div>`}`}
 function typeF(t){const L={"Ablatiu absolut":"g-ablabs","Participi concertat":CURT.lang=="Grec"?"g-partgr":"g-partconc","Subordinada de relatiu":"g-relatiu","Sub. de relatiu (consecutiva)":"g-relsubj","Sub. consecutiva":"g-consec","Genitiu absolut":"g-genabs","Completiva d'infinitiu":"g-infcomp","Sub. completiva":"g-completiva","Sub. condicional":"g-condic","Sub. concessiva":"g-concess"};return L[t]||""}
 const STAGES=["Casos","Funció i significat","Traducció"];
+const UNIT_ITEMS=[["Casos possibles",1],["Cas que és aquí",2],["Funció",3],["Significat",4],["Trad. literal","t0"],["Trad. ajustada","t1"],["Trad. natural","t2"]];
+/* Explicació de cada fila de la graella (ⓘ al costat de l'etiqueta): [què has de fer, per què / com]. */
+function ROWINFO(){const G=CURT.lang=="Grec";return [
+  ["Mira cada paraula sola, sense pensar en la frase, i apunta tots els casos que pot ser.",G?"Moltes paraules tenen la mateixa forma en casos diferents: <i>θύρας</i> pot ser genitiu singular o acusatiu plural. Per això, primer les mires soles.":"Moltes paraules tenen la mateixa forma en casos diferents: <i>rosae</i> pot ser genitiu singular, datiu singular o nominatiu plural. Per això, primer les mires soles."],
+  ["Corregeix la fila anterior amb un altre color. Ara sí, mira la frase sencera i, de tots els casos possibles, tria el que té cada paraula aquí.","T'hi ajudaran el verb, les preposicions i la concordança: un adjectiu va en el mateix cas que el seu nom."],
+  ["Escriu quina feina fa cada paraula o grup de paraules a l'oració.","Pista: el nominatiu sol ser el subjecte; l'acusatiu, el complement directe; el datiu, el complement indirecte."+(G?"":" L'ablatiu sol ser un complement circumstancial.")],
+  ["Escriu què vol dir cada paraula en aquesta frase.","Una sola traducció per paraula: la més literal que funcioni en català i respecti la funció. Si no la saps, busca-la al vocabulari de la frase o al 📖 Lèxic i fes servir la primera que hi surt. Les altres opcions són a les observacions, amb «També: …»."],
+  ["Tradueix paraula per paraula, en l'ordre original.","Fes servir les mateixes paraules de la fila «Significat». Quedarà estrany, i és normal. Recorda que sovint has d'afegir preposicions segons el cas: el genitiu, amb «de»; el datiu, amb «a» o «per a»"+(G?". Les partícules (μέν, δέ…) sempre es tradueixen.":"; l'ablatiu, amb «amb», «per» o «de». El llatí no té articles: afegeix-los tu.")],
+  ["Ordena-la com en català: subjecte, verb i complements.","Pots adaptar la gramàtica (pronoms febles, relatius, participis, temps dels verbs), però mantén les mateixes paraules."+(G?" Aquí pots ometre μέν.":"")],
+  ["Ara escriu-la com la diries de debò.","Aquí sí que pots triar paraules més elegants."]]}
 function rUnit(i){const u=UNITS[i],s=st.stage[i]||0;
  /* Partícules: M = marca de cada fila. Amagades, les columnes "p" desapareixen (les "pe" només perden la terminació).
     Visibles, cada partícula té la seva cel·la de funció; si partia un grup (funció ""), la resta del grup repeteix l'etiqueta. */
@@ -148,27 +150,23 @@ function rUnit(i){const u=UNITS[i],s=st.stage[i]||0;
  const keep=u.rows.map((r,j)=>!(st.noptc&&isP(M0[j])));
  const R=u.rows.filter((r,j)=>keep[j]),M=M0.filter((m,j)=>keep[j]),IX=u.rows.map((r,j)=>j).filter(j=>keep[j]);
  const wcell=(r,j)=>{const w=ptcWord(r[0],M[j]);return clickable(r)?`<button class="vbt" data-w="${i}:${IX[j]}" aria-haspopup="dialog">${w}</button>`:w};
- const anyV=R.some(clickable);
  const F=R.map((r,j)=>{if(isP(M[j]))return connLabel(r[3]);
   if(r[3]===""&&j&&isP(M[j-1])){let k=j-1;while(k>=0&&(isP(M[k])||R[k][3]===""))k--;return k>=0?R[k][3].replace(/ →$/,"")+" (continua)":""}
   return r[3]});
  const cell=(l,v,show,red)=>`<td data-l="${l}" class="${show?(red?"r fade":"fade"):"e"}">${show?esc(v):""}</td>`;
  const n=R.length;
- const ITEMS=[["Casos possibles",1],["Cas que és aquí",2],["Funció",3],["Significat",4],["Trad. literal","t0"],["Trad. ajustada","t1"],["Trad. natural","t2"]];
- const TASKS=["Moltes paraules tenen la mateixa forma en casos diferents: <i>rosae</i> pot ser genitiu singular, datiu singular o nominatiu plural. Mira cada paraula sola, sense pensar en la frase, i apunta tots els casos que pot ser.","Corregeix la fila anterior amb un altre color. Ara mira la frase sencera i, de tots els casos possibles, tria el que té cada paraula aquí. T'hi ajudaran el verb, les preposicions i la concordança: un adjectiu va en el mateix cas que el seu nom.","Corregeix i continua. Escriu quina funció fa cada paraula o grup de paraules. Pista: el nominatiu sol ser el subjecte; l'acusatiu, el complement directe; el datiu, el complement indirecte.","Escriu què vol dir cada paraula en aquesta frase. Si no la saps, busca-la al vocabulari.","Tradueix paraula per paraula, en l'ordre original. Quedarà estrany, i és normal. Recorda que sovint has d'afegir preposicions segons el cas: el genitiu, amb «de»; el datiu, amb «a» o «per a»; l'ablatiu, amb «amb», «per» o «de»."+(CURT.lang=="Llatí"?" El llatí no té articles: afegeix-los tu.":""),"Ordena-la com en català: subjecte, verb i complements. Pots canviar alguna paraula, però mantén el temps i la veu dels verbs.","Ara escriu-la com la diries de debò.","Ja està! Corregeix l'última fila i passa a la frase següent."];
+ const ITEMS=UNIT_ITEMS;
  const done=s>=ITEMS.length;
  const td=(v,on,cs,al,pc)=>`<td${cs>1?` colspan="${cs}"`:""}${al?` style="text-align:left"`:""} class="${on?"r":"e"}${on&&!done?" fade":""}${pc?" pc":""}">${on?esc(v):""}</td>`;
- const line=(it,idx)=>{const on=s>idx,k=it[1];if(typeof k=="string")return `<tr><th scope="row">${it[0]}</th>${td(u.tr[+k[1]],on,n,1)}</tr>`;
-  let c="";for(let j=0;j<n;j++){let cs=1;if(k==3){while(j+cs<n&&F[j+cs]==="")cs++}c+=td(k==3?F[j].replace(/ →$/,""):R[j][k],on,cs,0,isP(M[j]));j+=cs-1}return `<tr><th scope="row">${it[0]}</th>${c}</tr>`};
- const head=`<tr><th scope="row">Paraules</th>${R.map((r,j)=>`<td class="w${isP(M[j])?" pc":""}">${wcell(r,j)}</td>`).join("")}</tr>`;
+ const line=(it,idx)=>{const on=s>idx,k=it[1];if(typeof k=="string")return `<tr><th scope="row">${it[0]} ${infoBtn("row:"+idx,1)}</th>${td(u.tr[+k[1]],on,n,1)}</tr>`;
+  let c="";for(let j=0;j<n;j++){let cs=1;if(k==3){while(j+cs<n&&F[j+cs]==="")cs++}c+=td(k==3?F[j].replace(/ →$/,""):R[j][k],on,cs,0,isP(M[j]));j+=cs-1}return `<tr><th scope="row">${it[0]} ${infoBtn("row:"+idx,1)}</th>${c}</tr>`};
+ const head=`<tr><th scope="row">Paraules ${infoBtn("row:w",1)}</th>${R.map((r,j)=>`<td class="w${isP(M[j])?" pc":""}">${wcell(r,j)}</td>`).join("")}</tr>`;
  const body=ITEMS.filter((it,idx)=>idx<=s).map((it,idx)=>line(it,idx)).join("");
- const task=done?TASKS[ITEMS.length]:TASKS[s];
  const voc=UVOC[i].map(k=>VOCAB.find(v=>v[0].split(/[ ,]/)[0]==k)).filter(Boolean);
  return `<p class="hint" style="margin:14px 0 0"><a href="#" data-go="5" style="color:var(--mut)">Totes les frases</a></p><h2>Frase ${LAB[i]} <span class="tag ${u.type[0]}" style="vertical-align:middle">${u.type[1]}</span></h2>${typeF(u.type[1])?`<p class="hint" style="margin:2px 0 0"><a class="g" data-f="${typeF(u.type[1])}">Què és ${esc(/^(sub|completiva)/.test(u.type[1].toLowerCase())?"una "+u.type[1].toLowerCase().replace(/^sub\. /,"subordinada "):"un "+u.type[1].toLowerCase())}?</a></p>`:""}
  <p class="la${st.noptc?" noptc":""}" style="margin:6px 0">${ptcHTML(i)}</p>
  ${voc.length?`<details class="card"><summary><h3 style="display:inline">Vocabulari de la frase</h3></summary><dl class="voc" style="margin-top:10px">${voc.map(v=>`<dt>${esc(v[0])}</dt><dd>${esc(v[1])}</dd>`).join("")}</dl></details>`:""}
- <div class="task fade" aria-live="polite">${task}</div>
- ${anyP?ptcBar():""}<div class="scroll${st.noptc?" noptc":""}"><table class="gr">${head}${body}</table></div>${anyV?`<p class="hint" style="margin:6px 0 0">Toca una paraula <span class="vbt" style="cursor:default">subratllada amb punts</span> per veure'n les peces o la fitxa.</p>`:""}
+ ${anyP?ptcBar():""}<div class="scroll${st.noptc?" noptc":""}"><table class="gr">${head}${body}</table></div>
  ${s>=3?`<div class="card"><h3>Observacions</h3><ul class="notes">${(()=>{const used=new Set();return u.notes.map(n=>`<li>${autoLink(esc(n),{mode:"popup",once:true,used})}</li>`).join("")})()}</ul></div>`:""}
  ${done?"":`<div class="btns"><button class="btn pri" data-act="stage" data-i="${i}">Accepta</button></div>`}`}
 
@@ -286,6 +284,7 @@ document.addEventListener("click",e=>{
  const ix=e.target.closest("[data-ix]");if(ix){IX.lang=ix.dataset.ix;panel.querySelectorAll("[data-ix]").forEach(b=>b.classList.toggle("on",b==ix));drawIx();return}
  const hm=e.target.closest("[data-home]");if(hm){e.preventDefault();try{history.replaceState(null,"",location.pathname+location.search)}catch(_){}home();return}
  const g=e.target.closest("[data-go]");if(g){e.preventDefault();go(+g.dataset.go);return}
+ const inf=e.target.closest("[data-info]");if(inf){openInfo(inf.dataset.info);return}
  const lx=e.target.closest("[data-lex]");if(lx){openLex();return}
  const bk=e.target.closest("[data-back]");if(bk){const back=MSTACK.pop();if(back)back();return}
  const vb=e.target.closest("[data-w]");if(vb){const [vi,vj]=vb.dataset.w.split(":").map(Number);openWord(vi,vj);return}
@@ -322,6 +321,15 @@ function openLex(){if(!hasLex())return;
 mbox.addEventListener("input",e=>{if(e.target.id!="lexq")return;const q=norm(e.target.value).trim();let n=0;
  mbox.querySelectorAll(".lexl>div").forEach(d=>{const ok=!q||d.dataset.s.includes(q);d.hidden=!ok;if(ok)n++});
  document.getElementById("lexn").textContent=`${n} ${n==1?"paraula":"paraules"}`;document.getElementById("lex0").hidden=n>0});
+/* Icona ⓘ: les explicacions dels passos no es veuen a la pàgina; s'obren en el popup. */
+const infoBtn=(k,sm)=>`<button class="info${sm?" sm":""}" data-info="${k}" aria-label="Explicació" title="Explicació"><span aria-hidden="true">i</span></button>`;
+const CLICKINFO="Les paraules <span class=\"vbt\">subratllades amb punts</span> es poden clicar: s'obre una finestra amb les peces del verb, la fitxa de gramàtica o l'entrada de cultura.";
+function openInfo(k){let h;
+ if(k=="instr")h=`<div class="kind">Instruccions</div><h2>Com tradueixo cada paraula</h2><ul class="notes"><li><b>Una sola traducció per paraula.</b> A la graella, cada paraula en té una: la més literal que funciona en català i respecta la funció de la paraula a la frase.</li><li><b>Les altres opcions, a les observacions.</b> Si una paraula es pot traduir d'altres maneres, ho trobaràs sota la graella, amb «També: …».</li><li><b>Sempre la mateixa paraula.</b> Aquesta traducció és igual al lèxic, a la graella i a les traduccions literal i ajustada. Només a la traducció natural pots triar paraules més elegants.</li><li><b>L'ajustada només canvia la gramàtica.</b> Pots fer servir pronoms febles («a ell» → «li»), canviar el relatiu («els quals» → «que»), resoldre els participis («havent caigut» → «després de caure»), ajustar el temps dels verbs i ordenar la frase. Però les paraules han de ser les mateixes.</li><li><b>Partícules.</b> A la graella i a la literal, μέν i δέ sempre es tradueixen. A l'ajustada pots ometre μέν.</li><li><b>Al lèxic</b>, primer hi ha la traducció que fem servir; les altres opcions surten darrere, amb «També: …».</li><li><b>Quan hi ha dubte.</b> Si una paraula es pot entendre de dues maneres, una observació t'explica per què hem triat aquesta.</li></ul><h3>Paraules que es poden clicar</h3><p>${CLICKINFO}</p>`;
+ else if(k=="row:w")h=`<div class="kind">Graella</div><h2>Paraules</h2><ul class="notes"><li>${CLICKINFO}</li><li>Omple cada fila al paper i després prem «Accepta»: apareix la solució i la fila següent.</li></ul>`;
+ else if(k.startsWith("row:")){const r=+k.slice(4),T=ROWINFO()[r];if(T)h=`<div class="kind">Graella</div><h2>${UNIT_ITEMS[r][0]}</h2><h3>Què has de fer</h3><p>${T[0]}</p><h3>Per què</h3><p>${T[1]}</p>`}
+ else if(k=="ptc")h=`<div class="kind">Partícules</div><h2>Amaga les partícules</h2><p>L'oració funciona igual sense la partícula: només servia per connectar-la amb l'anterior.</p><p>Les partícules (${CURT&&CURT.lang=="Llatí"?"-que, autem, enim, itaque…":"μέν, δέ, τε…"}) no fan cap funció dins l'oració. Per això, quan treballes una oració sola, les pots amagar.</p>`;
+ if(h)showModal("g",h,false,()=>openInfo(k))}
 function closeModal(){modal.classList.remove("open");MSTACK=[];MCUR=null}
 modal.addEventListener("click",e=>{if(e.target==modal||e.target.closest("[data-close]")){e.stopPropagation();closeModal()}});
 document.addEventListener("keydown",e=>{if(e.key=="Escape"&&modal.classList.contains("open"))closeModal()});

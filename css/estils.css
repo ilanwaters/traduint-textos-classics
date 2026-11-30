@@ -55,6 +55,12 @@ dl.voc dt{font:italic 18px "EB Garamond",serif}dl.voc dd{margin:0;color:var(--mu
 .ptc{text-decoration:line-through;text-decoration-thickness:2px;opacity:.6}
 .noptc .ptc{display:none}
 table.gr td.pc,table.gr td.pc.r{color:var(--mut)}
+/* Icona ⓘ: explicació del pas en un popup */
+button.info{display:inline-flex;align-items:center;justify-content:center;width:1.15em;height:1.15em;min-width:22px;min-height:22px;padding:0;margin-left:4px;vertical-align:.12em;border:1.5px solid var(--terra);border-radius:50%;background:none;color:var(--terra);font:italic 700 .62em/1 "EB Garamond",serif;cursor:pointer;transition:background .15s,color .15s}
+button.info:hover,button.info:focus-visible{background:var(--terra);color:var(--bg)}
+button.info.sm{width:15px;height:15px;min-width:0;min-height:0;margin-left:0;vertical-align:1px;border-width:1px;font-size:11px;opacity:.75}button.info.sm:hover,button.info.sm:focus-visible{opacity:1}
+
+button.vbt{transition:background-color .15s,color .15s;border-radius:4px}button.vbt:hover,button.vbt:focus-visible{background:var(--pan);color:var(--terra)}
 .vbt{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted var(--terra);text-decoration-thickness:2px;text-underline-offset:5px}
 /* Popup de les peces del verb: mateix marc que les fitxes de gramàtica */
 #modal .vword{font:600 38px/1.1 "EB Garamond",serif;margin:4px 0 2px}
@@ -197,8 +203,9 @@ nav.steps.gen .genlist a:hover{background:var(--pan)}
 nav.steps.gen .genlist a.cur{background:var(--ink);color:var(--bg)}
 nav.steps.gen details summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;border-radius:8px;padding:7px 12px;min-height:40px;font:600 14px "Source Sans 3";color:var(--ink)}
 nav.steps.gen details summary::-webkit-details-marker{display:none}
-nav.steps.gen details summary::before{content:"+";width:.9em;color:var(--mut);font-weight:600}
-nav.steps.gen details[open]>summary::before{content:"–"}
+/* Plegables del menú: es despleguen clicant el nom; fletxeta discreta a la dreta */
+nav.steps.gen details summary::after{content:"";flex:none;margin-left:auto;width:.42em;height:.42em;border-right:1.5px solid var(--mut);border-bottom:1.5px solid var(--mut);transform:rotate(-45deg);transition:transform .15s;opacity:.7}
+nav.steps.gen details[open]>summary::after{transform:rotate(45deg)}
 nav.steps.gen details summary:hover{background:var(--pan)}
 nav.steps.gen details.mn summary{padding-left:24px;font-weight:600;font-size:13.5px;color:var(--mut)}
 nav.steps.gen details.mn a{padding-left:42px;font-weight:400}
@@ -207,11 +214,10 @@ nav.steps.gen details.mn a{padding-left:42px;font-weight:400}
  nav.steps.gen .genlist{display:block!important;margin:0;border:0;padding:0}
  nav.steps.gen .genlist a,nav.steps.gen details summary{min-height:36px}
 }
-/* Alineació: el text de les entrades fixes i de les lliçons comença on comença el dels títols plegables */
-nav.steps.gen .genlist>a{padding-left:calc(12px + .9em + 6px)}
-nav.steps.gen details.mn a{padding-left:calc(24px + 13.5px * .9 + 6px)}
+/* Sagnat del menú: cada nivell plegable, una mica més endins */
+nav.steps.gen details.mn a{padding-left:36px}
 /* Diccionari de cultura */
-nav.steps.gen details.mg>a{padding-left:calc(24px + 13.5px * .9 + 6px);font-weight:400}
+nav.steps.gen details.mg>a{padding-left:24px;font-weight:400}
 a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .ccards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:10px 0}
 .ccard{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:10px;color:inherit;text-decoration:none;background:var(--bg)}
