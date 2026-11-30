@@ -9,7 +9,7 @@ registraLlico({
 
 <h3>Per a qui és</h3>
 <p>Està pensada sobretot per als <b>estudiants de batxillerat que preparen la PAU</b> de llatí i de grec: els textos són d'examens reals, i cada pas reprodueix la feina que s'ha de fer el dia de la prova.</p>
-<p>Però també és per a <b>qualsevol persona que vulgui endinsar-se en el món dels textos clàssics</b>, encara que no hagi estudiat mai llatí ni grec, o que en faci anys i en vulgui recuperar la lectura.</p>
+<p>També serveix per a <b>qualsevol persona que s'hi vulgui acostar</b>, encara que no hagi estudiat mai llatí ni grec, o que en faci anys i en vulgui recuperar la lectura.</p>
 
 <h3>Per què</h3>
 <p>Els textos clàssics no es llegeixen de cop. Les oracions són llargues, les paraules canvien de forma segons la funció i l'ordre no és el del català. Molts estudiants hi veuen un trencaclosques impossible i abandonen.</p>
@@ -20,10 +20,10 @@ registraLlico({
 <p>Llegir els clàssics és entrar en contacte directe amb les persones que van pensar per primera vegada moltes de les idees que encara són nostres.</p>
 
 <h3>Qui hi ha al darrere</h3>
-<p>La web l'ha creada <b>Ilan Sánchez Fernández</b>, professor de geografia i història i d'història de l'art a Catalunya.</p>
-<p>El mètode va néixer per ajudar persones que s'acosten als textos clàssics per primera vegada, sense haver estudiat mai llatí ni grec o amb molt poca base. La idea era trobar una manera de llegir-los que funcionés des del primer dia, fos quin fos el punt de partida.</p>
+<p>La web l'ha creada <b>Ilan Sánchez Fernández</b>, professor de Geografia i Història i d'Història de l'Art del Departament d'Educació i Formació Professional de la Generalitat de Catalunya.</p>
+<p>Neix per ajudar els estudiants de batxillerat a preparar les proves d'accés a la universitat (PAU) de llatí i de grec, i per treballar la gramàtica des d'un enfocament pràctic: es va aprenent a mesura que el text la fa necessària. També està pensada per a totes les persones que, tinguin o no nocions de gramàtica, es vulguin apropar als textos originals de la cultura clàssica europea.</p>
 <p>La seva formació d'historiador explica la importància que la web dona a la cultura: els textos clàssics s'entenen millor quan se'n coneix el món.</p>
-<p>La graella d'anàlisi (casos possibles, cas que és aquí, funció, significat i traducció) s'inspira en la que proposen alguns manuals escolars de llatí. Desmuntar el text en frases és un procediment clàssic de l'ensenyament de les llengües antigues; aquesta web l'organitza pas a pas i hi afegeix les frases independents, les fitxes de gramàtica i de cultura, i els textos de la PAU.</p>
+<p>El mètode recull procediments clàssics de l'ensenyament de les llengües antigues, com desmuntar el text en frases o la graella d'anàlisi de molts manuals escolars, i els organitza pas a pas.</p>
 
 <h3>Fonts i ús</h3>
 <ul class="notes">
