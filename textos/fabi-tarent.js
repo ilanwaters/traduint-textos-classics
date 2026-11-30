@@ -65,12 +65,12 @@ registraText({
         ["in","preposició + abl.","—","CC de lloc (on) →","a"],
         ["Italia","Nom. / Abl. sg.","Abl. sg. f.","","Itàlia"],
         ["consul","Nom. / Voc. sg.","Nom. sg. m.","Aposició de Fabius Maximus","el cònsol"],
-        ["Fabius","Nom. sg.","Nom. sg. m.","Subjecte →","Fabi"],
-        ["Maximus","Nom. sg.","Nom. sg. m.","","Màxim"],
-        ["Tarentum","Nom. / Ac. sg. n.","Ac. sg. n.","CD","Tàrent"],
+        ["Fabius","Nom. sg.","Nom. sg. m.","Subjecte →","Fabi","c-fabi-maxim"],
+        ["Maximus","Nom. sg.","Nom. sg. m.","","Màxim","c-fabi-maxim"],
+        ["Tarentum","Nom. / Ac. sg. n.","Ac. sg. n.","CD","Tàrent","c-tarent"],
         ["recepit","3a sg. perfet ind. actiu (recipio)","","Verb","va reconquerir","g-compostos",{parts:[["re","preverbi","","re-, «de nou»"],["cep","arrel","arrel de perfet"],["it","desinència","3a sg. perfet"]]}]
       ],
-      notes: ["Italia podria ser nominatiu, però va regida per in, que aquí porta ablatiu: lloc on.","Consul és aposició de Fabius Maximus: va en el mateix cas, nominatiu.","Recipio, «reconquerir» (nota 2 de l'examen). També: recuperar. És un verb compost: re + capio."],
+      notes: ["Italia podria ser nominatiu, però va regida per in, que aquí porta ablatiu: lloc on.","Consul és aposició de Fabius Maximus: va en el mateix cas, nominatiu.","Els fets passen durant la segona guerra púnica, el 209 aC.","Recipio, «reconquerir» (nota 2 de l'examen). També: recuperar. És un verb compost: re + capio."],
       tr: ["Mentrestant a Itàlia el cònsol Fabi Màxim Tàrent va reconquerir","Mentrestant, a Itàlia, el cònsol Fabi Màxim va reconquerir Tàrent","Mentrestant, a Itàlia, el cònsol Fabi Màxim va reconquerir Tàrent"]
     },
     {
@@ -79,9 +79,9 @@ registraText({
       rows: [
         ["Ibi","adverbi","—","CC de lloc","allà"],
         ["etiam","adverbi","—","Adverbi","també"],
-        ["Carthalonem","Ac. sg.","Ac. sg. m.","CD","Cartaló"],
+        ["Carthalonem","Ac. sg.","Ac. sg. m.","CD","Cartaló","c-cartalo"],
         ["ducem","Ac. sg.","Ac. sg. m.","Aposició de Carthalonem","general"],
-        ["Hannibalis","Gen. sg.","Gen. sg. m.","CN de ducem","d'Anníbal"],
+        ["Hannibalis","Gen. sg.","Gen. sg. m.","CN de ducem","d'Anníbal","c-hannibal"],
         ["occidit","3a sg. ind. actiu: present o perfet (occido)","","Verb","va matar","g-compostos",{parts:[["oc","preverbi","","ob, «contra» (ob- > oc-)"],["cid","arrel"],["it","desinència","3a sg."]]}]
       ],
       notes: ["El subjecte és el·líptic: Fabi Màxim.","Una aposició va en el mateix cas que la paraula a la qual s'enganxa: Carthalonem i ducem, tots dos en acusatiu.","Occidit té la mateixa forma en present i en perfet. En una narració en passat, és perfet."],
@@ -94,10 +94,10 @@ registraText({
         ["XXV","numeral (indeclinable)","—","CD →","vint-i-cinc"],
         ["milia","Nom. / Ac. pl. n.","Ac. pl. n.","","milers"],
         ["hominum","Gen. pl.","Gen. pl. m.","CN (genitiu partitiu) →","d'homes"],
-        ["captiuorum","Gen. pl. m. / n.","Gen. pl. m.","","captius"],
+        ["captiuorum","Gen. pl. m. / n.","Gen. pl. m.","","captius","c-captius"],
         ["uendidit","3a sg. perfet ind. actiu (uendo)","","Verb","va vendre","",{parts:[["uend","arrel"],["id","temps","perfet"],["it","desinència","3a sg. perfet"]]}]
       ],
-      notes: ["Milia és un substantiu neutre plural i porta el que es compta en genitiu, com en català «milers de…».","No confonguis uendo («vendre») amb uenio («venir»).","Captiuorum és un adjectiu que concorda amb hominum."],
+      notes: ["Els captius, presoners de guerra, es venien com a esclaus.","Milia és un substantiu neutre plural i porta el que es compta en genitiu, com en català «milers de…».","No confonguis uendo («vendre») amb uenio («venir»).","Captiuorum és un adjectiu que concorda amb hominum."],
       tr: ["vint-i-cinc milers d'homes captius va vendre","va vendre vint-i-cinc milers d'homes captius","va vendre vint-i-cinc mil presoners"]
     },
     {
@@ -119,10 +119,10 @@ registraText({
         ["hominum","Gen. pl.","Gen. pl. m.","CN de pecuniam →","dels homes"],
         ["uenditorum","Gen. pl. m. / n.","Gen. pl. m.","","venuts"],
         ["ad","preposició + ac.","—","CC de lloc (direcció) →","a"],
-        ["fiscum","Ac. sg.","Ac. sg. m.","","el tresor públic"],
+        ["fiscum","Ac. sg.","Ac. sg. m.","","el tresor públic","c-fiscus"],
         ["rettulit","3a sg. perfet ind. actiu (refero)","","Verb","va portar","",{parts:[["re","preverbi","","re-, «enrere»"],["t","reduplicació","","resta de tetuli, l'antic perfet de fero"],["tul","arrel","arrel de perfet"],["it","desinència","3a sg. perfet"]]}]
       ],
-      notes: ["Rettulit és el perfet irregular de refero (refero, refers, referre, rettuli, relatum). Busca'l al diccionari per refero.","Uenditorum és el participi de perfet passiu de uendo: «venuts». Concorda amb hominum.","Pecunia és singular en llatí, però es tradueix en plural: «els diners»."],
+      notes: ["Rettulit és el perfet irregular de refero (refero, refers, referre, rettuli, relatum). Busca'l al diccionari per refero.","Uenditorum és el participi de perfet passiu de uendo: «venuts». Concorda amb hominum.","Pecunia és singular en llatí, però es tradueix en plural: «els diners».","Fiscus és un anacronisme: a l'època de Fabi Màxim, el tresor públic era l'aerarium. Eutropi fa servir la paraula del seu temps."],
       tr: ["els diners dels homes venuts al tresor públic va portar","va portar al tresor públic els diners dels homes venuts","va ingressar al tresor públic els diners de la venda dels presoners"]
     },
     {
@@ -131,15 +131,15 @@ registraText({
       rows: [
         ["Tum","adverbi","—","CC de temps","aleshores"],
         ["multae","Gen. / Dat. sg. / Nom. pl. f.","Nom. pl. f.","Subjecte →","moltes"],
-        ["ciuitates","Nom. / Ac. pl.","Nom. pl. f.","","ciutats"],
+        ["ciuitates","Nom. / Ac. pl.","Nom. pl. f.","","ciutats","c-socii"],
         ["Romanorum","Gen. pl. m. / n.","Gen. pl. m.","CN de ciuitates","dels romans"],
         ["rursus","adverbi","—","CC de temps","novament"],
         ["se","Ac. / Abl. sg. / pl.","Ac. pl. f.","CD","es"],
-        ["Fabio","Dat. / Abl. sg.","Dat. sg. m.","CI →","a Fabi"],
+        ["Fabio","Dat. / Abl. sg.","Dat. sg. m.","CI →","a Fabi","c-fabi-maxim"],
         ["Maximo","Dat. / Abl. sg.","Dat. sg. m.","","Màxim"],
         ["dediderunt","3a pl. perfet ind. actiu (dedo)","","Verb","van lliurar","g-compostos",{parts:[["de","preverbi","","de, «des de»"],["did","arrel","arrel de perfet"],["erunt","desinència","3a pl. perfet"]]}]
       ],
-      notes: ["La relativa quae ad Hannibalem transierant queda al mig: la traiem i l'analitzem a part.","Ciuitates podria ser acusatiu, però concorda amb dediderunt (3a pl.): és el subjecte. Multae és un adjectiu que hi concorda.","Se és reflexiu: es refereix al subjecte, les ciutats. Se dedere vol dir literalment «lliurar-se», és a dir, rendir-se.","Compte: dedo, dedere («lliurar») no és do, dare («donar»)."],
+      notes: ["La relativa quae ad Hannibalem transierant queda al mig: la traiem i l'analitzem a part.","Aquestes ciutats eren aliades de Roma (socii) que s'havien passat a Anníbal després de Cannes.","Ciuitates podria ser acusatiu, però concorda amb dediderunt (3a pl.): és el subjecte. Multae és un adjectiu que hi concorda.","Se és reflexiu: es refereix al subjecte, les ciutats. Se dedere vol dir literalment «lliurar-se», és a dir, rendir-se.","Compte: dedo, dedere («lliurar») no és do, dare («donar»)."],
       tr: ["Aleshores moltes ciutats dels romans novament es a Fabi Màxim van lliurar","Aleshores moltes ciutats dels romans es van lliurar novament a Fabi Màxim","Aleshores moltes ciutats dels romans es van tornar a rendir a Fabi Màxim"]
     },
     {
@@ -148,7 +148,7 @@ registraText({
       rows: [
         ["quae","Nom. sg. f. / Nom. pl. f. / Nom. / Ac. pl. n.","Nom. pl. f.","Subjecte","les quals","g-relsubj"],
         ["ad","preposició + ac.","—","CC de lloc (direcció) →","a"],
-        ["Hannibalem","Ac. sg.","Ac. sg. m.","","Anníbal"],
+        ["Hannibalem","Ac. sg.","Ac. sg. m.","","Anníbal","c-hannibal"],
         ["transierant","3a pl. plusquamperfet ind. actiu (transeo)","","Verb","s'havien passat","g-compostos",{parts:[["trans","preverbi","","trans, «a l'altra banda»"],["i","arrel"],["era","temps","plusquamperfet"],["nt","desinència","3a pl."]]}]
       ],
       notes: ["Antecedent de quae: ciuitates (femení plural). Per això quae és nominatiu plural femení i fa de subjecte de transierant.","Transierant és plusquamperfet (nota 6 de l'examen): l'acció és anterior a la del verb principal.","Transire ad aliquem: «passar-se al bàndol d'algú»."],

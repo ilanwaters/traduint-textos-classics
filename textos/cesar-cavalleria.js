@@ -9,7 +9,7 @@ registraText({
   title: "La cavalleria de Cèsar",
   source: "PAU 2026 (convocatòria ordinària, model 2), Universitat de les Illes Balears, Llatí II, text A. Juli Cèsar, De bello Gallico 4.37.2-4",
   sourceLink: "c-cesar",
-  context: "Any 55 aC: Cèsar torna de Britània a la Gàl·lia. Uns tres-cents soldats que han desembarcat lluny del campament són encerclats pels mòrins, un poble gal, i resisteixen com poden.",
+  context: "Any 55 aC, en plena guerra de les Gàl·lies: Cèsar acaba de tornar de la primera expedició a Britània. A la costa de la Gàl·lia, els morins, un poble belga, ataquen uns tres-cents soldats romans que han desembarcat lluny del campament, i Cèsar hi envia la cavalleria.",
   notes: ["fortissime: adverbi en grau superlatiu, «amb molta valentia», «molt valentament».","in conspectum uenire: «aparèixer»."],
   text: [
     [["Hac"],["re"],["nuntiata,","s"],["Caesar"],["omnem"],["equitatum"],["ad"],["suos"],["misit.","v"]],
@@ -72,12 +72,12 @@ registraText({
       rows: [
         ["Caesar","Nom. / Voc. sg.","Nom. sg. m.","Subjecte","Cèsar","c-cesar"],
         ["omnem","Ac. sg. m. / f.","Ac. sg. m.","CD →","tota"],
-        ["equitatum","Ac. sg. (4a decl.)","Ac. sg. m.","","la cavalleria","g-decl4"],
+        ["equitatum","Ac. sg. (4a decl.)","Ac. sg. m.","","la cavalleria","c-cavalleria"],
         ["ad","preposició + ac.","—","CC de lloc (direcció) →","a"],
         ["suos","Ac. pl. m.","Ac. pl. m.","","els seus"],
         ["misit","3a sg. perfet ind. actiu (mitto)","","Verb","va enviar","",{parts:[["mis","arrel","arrel de perfet"],["it","desinència","3a sg. perfet"]]}]
       ],
-      notes: ["Suos és un possessiu substantivat: «els seus», és a dir, els seus soldats.","Omnem és un adjectiu que concorda amb equitatum.","Equitatus, -us és de la 4a declinació: l'acusatiu singular fa -um, com a la 2a."],
+      notes: ["Suos és un possessiu substantivat: «els seus», és a dir, els seus soldats.","Omnem és un adjectiu que concorda amb equitatum.","Equitatus, -us és de la 4a declinació: l'acusatiu singular fa -um, com a la 2a.","La cavalleria de Cèsar sovint no eren ciutadans romans, sinó auxiliars gals i germànics."],
       tr: ["Cèsar tota la cavalleria als seus va enviar","Cèsar va enviar tota la cavalleria als seus","Cèsar va enviar tota la cavalleria a ajudar els seus"]
     },
     {
@@ -88,10 +88,10 @@ registraText({
         ["nostri","Gen. sg. m. / n. / Nom. pl. m.","Nom. pl. m.","Subjecte →","nostres"],
         ["milites","Nom. / Ac. pl.","Nom. pl. m.","","els soldats"],
         ["impetum","Ac. sg. (4a decl.)","Ac. sg. m.","CD","l'atac"],
-        ["hostium","Gen. pl.","Gen. pl. m.","CN d'impetum","dels enemics"],
+        ["hostium","Gen. pl.","Gen. pl. m.","CN d'impetum","dels enemics","c-morins"],
         ["sustinuerunt","3a pl. perfet ind. actiu (sustineo)","","Verb","van sostenir","g-compostos",{parts:[["sus","preverbi","","sub, «sota» (sub- > sus-)"],["tin","arrel"],["u","temps","perfet"],["erunt","desinència","3a pl. perfet"]]}]
       ],
-      notes: ["Per no perdre't en una frase llarga, busca primer tots els verbs conjugats: en aquesta oració n'hi ha tres. Les conjuncions atque i et et diuen que van coordinats i que comparteixen el subjecte.","Milites podria ser acusatiu, però concorda amb sustinuerunt (3a pl.): és el subjecte.","Sustineo és un verb compost: sub + teneo. Sustinuerunt, «van sostenir». També: van aguantar."],
+      notes: ["Per no perdre't en una frase llarga, busca primer tots els verbs conjugats: en aquesta oració n'hi ha tres. Les conjuncions atque i et et diuen que van coordinats i que comparteixen el subjecte.","Els enemics són els morins, un poble belga de la costa de la Gàl·lia.","Milites podria ser acusatiu, però concorda amb sustinuerunt (3a pl.): és el subjecte.","Sustineo és un verb compost: sub + teneo. Sustinuerunt, «van sostenir». També: van aguantar."],
       tr: ["Mentrestant els nostres soldats l'atac dels enemics van sostenir","Mentrestant, els nostres soldats van sostenir l'atac dels enemics","Mentrestant, els nostres soldats van aguantar l'atac dels enemics"]
     },
     {
@@ -147,7 +147,7 @@ registraText({
       txt: "hostes terga uerterunt",
       type: ["princ","Principal"],
       rows: [
-        ["hostes","Nom. / Ac. pl.","Nom. pl. m.","Subjecte","els enemics"],
+        ["hostes","Nom. / Ac. pl.","Nom. pl. m.","Subjecte","els enemics","c-morins"],
         ["terga","Nom. / Ac. pl. n.","Ac. pl. n.","CD","les esquenes"],
         ["uerterunt","3a pl. perfet ind. actiu (uerto)","","Verb","van girar","",{parts:[["uert","arrel","arrel de perfet"],["erunt","desinència","3a pl. perfet"]]}]
       ],
