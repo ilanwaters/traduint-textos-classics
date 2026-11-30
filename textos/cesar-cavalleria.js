@@ -206,7 +206,7 @@ registraText({
     },
     {
       num: "A.3", tipus: "Morfologia", punts: 1,
-      enunciat: "Indiqueu quina morfologia tenen les paraules subratllades al text (1 punt).",
+      enunciat: "Indiqueu quina morfologia tenen les paraules subratllades al text (1 punt): <i>re, milites, sustinuerunt, acceptis, equitatus</i>.",
       adaptat: "Enunciat original en català balear (UIB): «Indicau…»; adaptat al català central.",
       solucio: "<ul><li><b>re</b>: ablatiu singular femení de <i>res, rei</i> (5a declinació).</li><li><b>milites</b>: nominatiu plural masculí de <i>miles, militis</i> (3a declinació).</li><li><b>sustinuerunt</b>: 3a persona plural del perfet d'indicatiu actiu de <i>sustineo, -ere</i> (2a conjugació).</li><li><b>acceptis</b>: participi de perfet passiu, ablatiu plural neutre (concorda amb <i>uulneribus</i>), d'<i>accipio, -ere</i> (3a conjugació mixta).</li><li><b>equitatus</b>: nominatiu singular masculí d'<i>equitatus, -us</i> (4a declinació).</li></ul>"
     }

@@ -189,7 +189,7 @@ registraText({
     },
     {
       num: "B.3", tipus: "Morfologia", punts: 1,
-      enunciat: "Indiqueu quina morfologia tenen les paraules subratllades al text elegit (1 punt).",
+      enunciat: "Indiqueu quina morfologia tenen les paraules subratllades al text elegit (1 punt): <i>recepit, ducem, hominum, multae, quae</i>.",
       adaptat: "Enunciat original en català balear (UIB): «Indicau…»; adaptat al català central.",
       solucio: "<ul><li><b>recepit</b>: 3a persona singular del perfet d'indicatiu actiu de <i>recipio, -ere</i> (3a conjugació mixta).</li><li><b>ducem</b>: acusatiu singular masculí de <i>dux, ducis</i> (3a declinació).</li><li><b>hominum</b>: genitiu plural masculí d'<i>homo, -inis</i> (3a declinació).</li><li><b>multae</b>: nominatiu plural femení de l'adjectiu <i>multus, -a, -um</i> (1a classe, 2a-1a declinació). Concorda amb <i>ciuitates</i>.</li><li><b>quae</b>: pronom relatiu, nominatiu plural femení. L'antecedent és <i>ciuitates</i> i fa de subjecte de <i>transierant</i>.</li></ul>"
     }
