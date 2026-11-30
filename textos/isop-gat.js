@@ -79,7 +79,7 @@ registraText({
       type: ["princ","Principal"],
       rows: [
         ["Αἴλουρος","Nom. sg. (2a decl.)","Nom. sg. m.","Subjecte","gat"],
-        ["παρεγένετο","3a sg. aorist ind. mitjà (παραγίγνομαι)","","Verb","es va presentar","",{parts:[["παρ","preverbi"],["ε","augment"],["γέν","arrel","arrel d'aorist"],["ε","vocal temàtica"],["το","desinència","3a sg. mitjana"]]}],
+        ["παρεγένετο","3a sg. aorist ind. mitjà (παραγίγνομαι)","","Verb","es va presentar","",{parts:[["παρ","preverbi","","παρά, «al costat»"],["ε","augment"],["γέν","arrel","arrel d'aorist"],["ε","vocal temàtica"],["το","desinència","3a sg. mitjana"]]}],
         ["πρὸ","preposició + gen.","—","CC de lloc →","davant de"],
         ["τῆς","Gen. sg. f. (article)","Gen. sg. f.","","el"],
         ["ἐπαύλεως","Gen. sg. (3a decl., tema en -ι)","Gen. sg. f.","","corral"]
@@ -157,7 +157,7 @@ registraText({
       rows: [
         ["αἱ","Nom. pl. f. (article amb valor de pronom)","Nom. pl. f.","Subjecte","elles"],
         ["δὲ","partícula","—","Nexe","i, però"],
-        ["ἀπεκρίναντο","3a pl. aorist ind. mitjà (ἀποκρίνομαι)","","Verb","van respondre","",{parts:[["ἀπ","preverbi"],["ε","augment"],["κρίν","arrel"],["α","temps","aorist"],["ντο","desinència","3a pl. mitjana"]]}]
+        ["ἀπεκρίναντο","3a pl. aorist ind. mitjà (ἀποκρίνομαι)","","Verb","van respondre","",{parts:[["ἀπ","preverbi","","ἀπό, «des de»"],["ε","augment"],["κρίν","arrel"],["α","temps","aorist"],["ντο","desinència","3a pl. mitjana"]]}]
       ],
       notes: ["Ὁ δέ, ἡ δέ, αἱ δέ… a l'inici d'una oració: l'article fa de pronom i indica canvi de subjecte. Ara parlen les gallines: «i elles».","Ἀπεκρίναντο és un aorist mitjà (nota 4). L'augment va entre el prefix i l'arrel: ἀπ-ε-κρίναντο.","El que responen (2b i 2c) va en estil directe."],
       tr: ["elles i van respondre","i elles van respondre","Però elles li van respondre"]
@@ -179,7 +179,7 @@ registraText({
         ["ἐὰν","conjunció condicional (+ subj.)","—","Nexe","si"],
         ["σὺ","Nom. sg. (pronom personal de 2a pers.)","Nom. sg.","Subjecte","tu"],
         ["ἐντεῦθεν","adverbi de lloc","—","CC de lloc (d'on)","d'aquí"],
-        ["ἀπαλλαγῇς","2a sg. aorist subj. passiu (ἀπαλλάσσω)","","Verb","te'n vas","",{parts:[["ἀπ","preverbi"],["αλλαγ","arrel","arrel d'aorist passiu"],["ῇ","vocal temàtica","vocal de subjuntiu"],["ς","desinència","2a sg."]]}]
+        ["ἀπαλλαγῇς","2a sg. aorist subj. passiu (ἀπαλλάσσω)","","Verb","te'n vas","",{parts:[["ἀπ","preverbi","","ἀπό, «des de»"],["αλλαγ","arrel","arrel d'aorist passiu"],["ῇ","vocal temàtica","vocal de subjuntiu"],["ς","desinència","2a sg."]]}]
       ],
       notes: ["Ἐάν + subjuntiu: condicional eventual. Es refereix al futur: «si te'n vas».","Ἀπαλλάσσω en passiva vol dir «marxar» (nota 6). Ἀπαλλαγῇς és un aorist passiu sense -θ- (ἀπηλλάγην); en subjuntiu no porta augment.","Σύ és explícit perquè és emfàtic: el problema ets tu."],
       tr: ["si tu d'aquí te'n vas","si tu te'n vas d'aquí","si tu te'n vas d'aquí"]
@@ -206,7 +206,7 @@ registraText({
       rows: [
         ["κἂν","crasi de καὶ ἐάν (+ subj.)","—","Nexe","encara que"],
         ["χρηστότητα","Ac. sg. (3a decl.)","Ac. sg. f.","CD","bondat"],
-        ["ὑποκρίνωνται","3a pl. present subj. mitjà (ὑποκρίνομαι)","","Verb","fingeixin","",{parts:[["ὑπο","preverbi"],["κρίν","arrel"],["ω","vocal temàtica","vocal de subjuntiu"],["νται","desinència","3a pl. mitjana"]]}]
+        ["ὑποκρίνωνται","3a pl. present subj. mitjà (ὑποκρίνομαι)","","Verb","fingeixin","",{parts:[["ὑπο","preverbi","","ὑπό, «sota»"],["κρίν","arrel"],["ω","vocal temàtica","vocal de subjuntiu"],["νται","desinència","3a pl. mitjana"]]}]
       ],
       notes: ["Κἄν = καί + ἐάν (crasi). Amb subjuntiu, és concessiu: «encara que» (nota 7).","El subjecte són οἱ πονηροί, de la frase anterior.","Ὑποκρίνωνται: la -ω- llarga de la terminació és la marca del subjuntiu (indicatiu: ὑποκρίνονται).","D'ὑποκρίνομαι ve ὑποκριτής, «actor», i d'aquí el català «hipòcrita»: el que fa teatre."],
       tr: ["encara que bondat fingeixin","encara que fingeixin bondat","per molt que facin veure que són bons"]

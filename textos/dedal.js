@@ -95,7 +95,7 @@ registraText({
         ["Daedalum","Ac. sg.","Ac. sg.","CD","Dèdal","c-dedal"],
         ["in","preposició + ac.","—","CC de lloc a on →","a"],
         ["custodiam","Ac. sg.","Ac. sg.","","la presó"],
-        ["coniecit","3a sg. perfet ind. actiu (conicio)","","Verb","va llançar, va ficar","g-compostos",{parts:[["con","preverbi"],["iec","arrel","arrel de perfet"],["it","desinència","3a sg. perfet"]]}]
+        ["coniecit","3a sg. perfet ind. actiu (conicio)","","Verb","va llançar, va ficar","g-compostos",{parts:[["con","preverbi","","cum, «amb»"],["iec","arrel","arrel de perfet"],["it","desinència","3a sg. perfet"]]}]
       ],
       notes: ["In amb acusatiu indica direcció (lloc a on); amb ablatiu, lloc on. Compara-ho amb in quo.","Coniecit és un verb compost: con + iacio."],
       tr: ["Minos Dèdal a la presó va llançar","Minos va llançar Dèdal a la presó","Minos va fer tancar Dèdal a la presó"]
@@ -123,7 +123,7 @@ registraText({
       rows: [
         ["et","conjunció","—","Nexe (copulatiu)","i"],
         ["inde","adverbi","—","CC de lloc (d'on)","d'allà"],
-        ["avolarunt","3a pl. perfet ind. actiu (avolo) = avolaverunt","","Verb","van fugir volant","g-compostos",{parts:[["a","preverbi"],["vol","arrel"],["a","vocal temàtica"],["runt","desinència","3a pl. perfet (= -verunt)"]]}]
+        ["avolarunt","3a pl. perfet ind. actiu (avolo) = avolaverunt","","Verb","van fugir volant","g-compostos",{parts:[["a","preverbi","","ab, «lluny de»"],["vol","arrel"],["a","vocal temàtica"],["runt","desinència","3a pl. perfet (= -verunt)"]]}]
       ],
       notes: ["Avolarunt és la forma contracta d'avolaverunt.","El subjecte és el·líptic i plural: Dèdal i Ícar.","Avolo és un verb compost: a(b) + volo, «volar lluny d'un lloc»."],
       tr: ["i d'allà van fugir volant","i d'allà van fugir volant","i se'n van anar volant"]
@@ -152,7 +152,7 @@ registraText({
       type: ["princ","Principal"],
       rows: [
         ["Icarus","Nom. sg.","Nom. sg.","Subjecte","Ícar","c-icar"],
-        ["decidit","3a sg. ind. actiu: present (dēcĭdit) o perfet (dēcīdit)","","Verb","va caure","g-compostos",{parts:[["de","preverbi"],["cid","arrel"],["it","desinència","3a sg."]]}],
+        ["decidit","3a sg. ind. actiu: present (dēcĭdit) o perfet (dēcīdit)","","Verb","va caure","g-compostos",{parts:[["de","preverbi","","de, «avall»"],["cid","arrel"],["it","desinència","3a sg."]]}],
         ["in","preposició + ac.","—","CC de lloc a on →","a"],
         ["mare","Nom. / Ac. sg. n.","Ac. sg.","","el mar"]
       ],

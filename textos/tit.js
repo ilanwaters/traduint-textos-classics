@@ -57,7 +57,7 @@ registraText({
         ["Huic","Dat. sg. m. / f. / n.","Dat. sg. m.","Complement de successit","a aquest"],
         ["Titus","Nom. sg.","Nom. sg.","Subjecte","Tit","c-tit"],
         ["filius","Nom. sg.","Nom. sg.","Aposició de Titus","fill"],
-        ["successit","3a sg. perfet ind. actiu (succedo)","","Verb","va succeir","g-compostos",{parts:[["suc","preverbi","preverbi (sub-)"],["cess","arrel","arrel de perfet"],["it","desinència","3a sg. perfet"]]}]
+        ["successit","3a sg. perfet ind. actiu (succedo)","","Verb","va succeir","g-compostos",{parts:[["suc","preverbi","","sub, «sota» (sub- > suc-)"],["cess","arrel","arrel de perfet"],["it","desinència","3a sg. perfet"]]}]
       ],
       notes: ["Succedo regeix datiu: huic, «a aquest», és a dir, a Vespasià, de qui parlava el text anterior.","Filius és aposició de Titus: concorda amb ell en cas.","Succedo és un verb compost: sub + cedo, «venir darrere»."],
       tr: ["A aquest Tit fill va succeir","Tit, el fill, va succeir aquest","El va succeir el seu fill Tit"]
@@ -131,7 +131,7 @@ registraText({
         ["et","conjunció","—","","i"],
         ["tragoedias","Ac. pl.","Ac. pl. f.","","tragèdies"],
         ["Graece","adverbi","—","CC de manera","en grec"],
-        ["composuit","3a sg. perfet ind. actiu (compono)","","Verb","va compondre","g-compostos",{parts:[["com","preverbi"],["pos","arrel"],["u","temps","perfet"],["it","desinència","3a sg."]]}]
+        ["composuit","3a sg. perfet ind. actiu (compono)","","Verb","va compondre","g-compostos",{parts:[["com","preverbi","","cum, «amb»"],["pos","arrel"],["u","temps","perfet"],["it","desinència","3a sg."]]}]
       ],
       notes: ["Aquesta oració va juxtaposada a l'anterior, sense conjunció: és un asíndeton. En català hi podem posar una «i».","Poema, -atis és un neutre de la 3a declinació, d'origen grec: el plural fa -ata.","Latine… Graece: el contrast entre les dues llengües de la cultura romana."],
       tr: ["poemes i tragèdies en grec va compondre","va compondre poemes i tragèdies en grec","i va escriure poemes i tragèdies en grec"]

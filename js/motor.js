@@ -83,16 +83,32 @@ function marksFor(i,words){const toks=[];TEXT.forEach((p,pi)=>p.forEach(([w,m],t
 function ptcWord(w,m){if(isPE(m)){const r=w.match(/(que|ve|ne)([^\p{L}]*)$/u);if(r)return `${esc(w.slice(0,r.index))}<span class="ptc">-${esc(r[1])}</span>${esc(r[2])}`}
  return isP(m)?`<span class="ptc">${esc(w)}</span>`:esc(w)}
 function ptcHTML(i){const parts=UNITS[i].txt.split(/(\s+)/),M=marksFor(i,parts);return parts.map((w,j)=>ptcWord(w,M[j])).join("")}
-/* Descomposició de verbs: units[].rows[j] pot portar, al final, un objecte {parts:[[peça, tipus, etiqueta?],…]}.
-   Tipus: preverbi, augment, reduplicació, arrel, temps (o temps/aspecte), vocal temàtica, desinència. Sense etiqueta, surt el tipus. */
+/* Descomposició de verbs: units[].rows[j] pot portar, al final, un objecte {parts:[[peça, tipus, detall?, nota?],…]}.
+   Tipus: preverbi, augment, reduplicació, arrel, temps (o temps/aspecte), vocal temàtica, desinència.
+   A la graella el verb només queda marcat; en clicar-lo s'obre el popup de la paraula (openWord). */
 const VPT={preverbi:"pre",augment:"aug",reduplicacio:"red",arrel:"arr",temps:"tmp","temps/aspecte":"tmp",aspecte:"tmp",vocal:"voc","vocal tematica":"voc",desinencia:"des"};
 const VPL={pre:"preverbi",aug:"augment",red:"reduplicació",arr:"arrel",tmp:"temps",voc:"vocal temàtica",des:"desinència"};
 const vpType=t=>VPT[norm(t||"")]||"arr";
 const partsOf=r=>{const o=r.find(x=>x&&typeof x=="object"&&!Array.isArray(x));return o&&o.parts&&o.parts.length?o.parts:null};
 const fitxaOf=r=>typeof r[5]=="string"?r[5]:"";
-function vpHTML(P){const T=P.map(p=>vpType(p[1]));
- const tips=[];if(T.some((t,k)=>t=="pre"&&T[k+1]=="aug"))tips.push("L'augment va entre el preverbi i el verb.");if(T.includes("red"))tips.push("Reduplicació: marca del perfet.");
- return `<div class="vp" role="group" aria-label="${esc(P.map(p=>p[0]).join("-"))}">${P.map((p,k)=>`<span class="vpc vp-${T[k]}"><b>${esc(p[0])}</b><small>${esc(p[2]||VPL[T[k]])}</small></span>`).join("")}</div>${tips.map(t=>`<p class="vtip">${t}</p>`).join("")}`}
+/* El detall no repeteix el tipus: «arrel de perfet» sota «arrel» es mostra com «de perfet». */
+const vpDet=(d,t)=>{d=(d||"").trim();const L=VPL[t];return norm(d).startsWith(norm(L))?d.slice(L.length).trim():d};
+/* Popup únic per paraula de la graella: paraula en gran, peces (si té parts) i fitxes (la de la fila i la de cultura, si la
+   paraula és una forma del Diccionari). */
+function wordFitxes(r){const ids=[],fx=fitxaOf(r);if(fx)ids.push(fx);
+ for(const m of findForms(r[0].replace(/[\[\]]/g,"")))if(!ids.includes("c-"+m.id))ids.push("c-"+m.id);
+ return ids.filter(id=>id.startsWith("c-")?ENTRADES[id.slice(2)]:FITXES[id])}
+const clickable=r=>!!(partsOf(r)||wordFitxes(r).length);
+function openWord(i,j){const r=UNITS[i]&&UNITS[i].rows[j];if(!r)return;const P=partsOf(r),F=wordFitxes(r);if(!P&&!F.length)return;
+ let h=`<div class="kind">${P?"Verb · peces":"Paraula"}</div><h2 class="vword">${esc(r[0].replace(/[\[\]]/g,""))}</h2>`;
+ if(P){const T=P.map(p=>vpType(p[1]));
+  const tips=[];if(T.some((t,k)=>t=="pre"&&T[k+1]=="aug"))tips.push("L'augment va entre el preverbi i el verb.");if(T.includes("red"))tips.push("Reduplicació: marca del perfet.");
+  const pcs=P.map((p,k)=>{const d=vpDet(p[2],T[k]);return `<span class="vpw">${k?`<span class="vsep" aria-hidden="true">-</span>`:""}<span class="vpc vp-${T[k]}"><b>${esc(p[0])}</b><span class="t">${VPL[T[k]]}</span>${d?`<span class="d">${esc(d)}</span>`:""}${p[3]?`<span class="n">${esc(p[3])}</span>`:""}</span></span>`}).join("");
+  h+=`${r[1]?`<p class="van">${esc(r[1])}</p>`:""}<div class="vp" role="group" aria-label="${esc(P.map(p=>p[0]).join("-"))}">${pcs}</div>
+  ${tips.length?`<ul class="vtips">${tips.map(t=>`<li>${t}</li>`).join("")}</ul>`:""}
+  <div class="vleg">${Object.keys(VPL).map(t=>`<span><i class="vp-${t}"></i>${VPL[t]}</span>`).join("")}</div>`}
+ F.forEach((id,k)=>{h+=`${P||k?`<hr class="vhr">`:""}<section class="wfx">${fitxaHTML(id,true)}</section>`});
+ showModal((!P&&F.every(id=>id.startsWith("c-"))?"c":"g")+(P?" vb":""),h,!!P,()=>openWord(i,j))}
 const ptcBar=()=>`<div class="ptcbar"><button class="btn" data-act="ptc" aria-pressed="${!!st.noptc}">${st.noptc?"Mostra les partícules":"Amaga les partícules"}</button><span class="hint">L'oració funciona igual sense la partícula: només servia per connectar-la amb l'anterior.</span></div>`;
 /* Funció d'una partícula a la graella: sempre «connector», i al darrere l'explicació que ja tingués (sense «Nexe»). */
 function connLabel(f){let x=(f||"").replace(/ →$/,"").replace(/^(nexe|connector)\b[:.]?\s*/i,"").replace(/^\((.*)\)$/,"$1").trim();
@@ -109,10 +125,8 @@ function rUnit(i){const u=UNITS[i],s=st.stage[i]||0;
  const M0=marksFor(i,u.rows.map(r=>r[0])),anyP=M0.some(m=>m.includes("p"));
  const keep=u.rows.map((r,j)=>!(st.noptc&&isP(M0[j])));
  const R=u.rows.filter((r,j)=>keep[j]),M=M0.filter((m,j)=>keep[j]),IX=u.rows.map((r,j)=>j).filter(j=>keep[j]);
- const wcell=(r,j)=>{const w=ptcWord(r[0],M[j]),fx=fitxaOf(r),P=partsOf(r);if(!P)return fx?fl(fx,w):lk(w);
-  const key=i+":"+IX[j],open=!!(st.vp&&st.vp.has(key));
-  return `<button class="vbt" data-act="vp" data-k="${key}" aria-expanded="${open}" title="${open?"Plega":"Mostra"} les peces del verb">${w}</button>${fx?`<a class="g fxl" data-f="${fx}">fitxa</a>`:""}${open?vpHTML(P):""}`};
- const anyV=R.some(partsOf);
+ const wcell=(r,j)=>{const w=ptcWord(r[0],M[j]);return clickable(r)?`<button class="vbt" data-w="${i}:${IX[j]}" aria-haspopup="dialog">${w}</button>`:w};
+ const anyV=R.some(clickable);
  const F=R.map((r,j)=>{if(isP(M[j]))return connLabel(r[3]);
   if(r[3]===""&&j&&isP(M[j-1])){let k=j-1;while(k>=0&&(isP(M[k])||R[k][3]===""))k--;return k>=0?R[k][3].replace(/ →$/,"")+" (continua)":""}
   return r[3]});
@@ -132,7 +146,7 @@ function rUnit(i){const u=UNITS[i],s=st.stage[i]||0;
  <p class="la${st.noptc?" noptc":""}" style="margin:6px 0">${ptcHTML(i)}</p>
  ${voc.length?`<details class="card"><summary><h3 style="display:inline">Vocabulari de la frase</h3></summary><dl class="voc" style="margin-top:10px">${voc.map(v=>`<dt>${esc(v[0])}</dt><dd>${esc(v[1])}</dd>`).join("")}</dl></details>`:""}
  <div class="task fade" aria-live="polite">${task}</div>
- ${anyP?ptcBar():""}<div class="scroll${st.noptc?" noptc":""}"><table class="gr">${head}${body}</table></div>${anyV?`<p class="hint" style="margin:6px 0 0">Toca un verb amb <span class="vbt" style="cursor:default">línia discontínua</span> per veure'n les peces.</p>`:""}
+ ${anyP?ptcBar():""}<div class="scroll${st.noptc?" noptc":""}"><table class="gr">${head}${body}</table></div>${anyV?`<p class="hint" style="margin:6px 0 0">Toca una paraula <span class="vbt" style="cursor:default">subratllada amb punts</span> per veure'n les peces o la fitxa.</p>`:""}
  ${s>=3?`<div class="card"><h3>Observacions</h3><ul class="notes">${(()=>{const used=new Set();return u.notes.map(n=>`<li>${autoLink(esc(n),{mode:"popup",once:true,used})}</li>`).join("")})()}</ul></div>`:""}
  ${done?"":`<div class="btns"><button class="btn pri" data-act="stage" data-i="${i}">Accepta</button></div>`}`}
 
@@ -250,21 +264,30 @@ document.addEventListener("click",e=>{
  const ix=e.target.closest("[data-ix]");if(ix){IX.lang=ix.dataset.ix;panel.querySelectorAll("[data-ix]").forEach(b=>b.classList.toggle("on",b==ix));drawIx();return}
  const hm=e.target.closest("[data-home]");if(hm){e.preventDefault();try{history.replaceState(null,"",location.pathname+location.search)}catch(_){}home();return}
  const g=e.target.closest("[data-go]");if(g){e.preventDefault();go(+g.dataset.go);return}
- const f=e.target.closest("[data-f]");if(f){openF(f.dataset.f);return}
+ const bk=e.target.closest("[data-back]");if(bk){const back=MSTACK.pop();if(back)back();return}
+ const vb=e.target.closest("[data-w]");if(vb){const [vi,vj]=vb.dataset.w.split(":").map(Number);openWord(vi,vj);return}
+ const f=e.target.closest("[data-f]");if(f){if(MCUR&&modal.classList.contains("open")&&f.closest("#mbox"))MSTACK.push(MCUR);openF(f.dataset.f);return}
  const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
- if(a=="orac")st.orac=true;else if(a=="sep")st.sep=true;else if(a=="indep")st.indep=true;else if(a=="list")st.list=true;else if(a=="hint")st.hint=true;else if(a=="units")st.units=true;else if(a=="full")st.full=true;else if(a=="fs")st.fs=(st.fs||0)+1;else if(a=="ptc")st.noptc=!st.noptc;else if(a=="vp"){const S=st.vp||(st.vp=new Set()),k=b.dataset.k;S.has(k)?S.delete(k):S.add(k)}
+ if(a=="orac")st.orac=true;else if(a=="sep")st.sep=true;else if(a=="indep")st.indep=true;else if(a=="list")st.list=true;else if(a=="hint")st.hint=true;else if(a=="units")st.units=true;else if(a=="full")st.full=true;else if(a=="fs")st.fs=(st.fs||0)+1;else if(a=="ptc")st.noptc=!st.noptc;
  else if(a=="preg")(st.preg||(st.preg=new Set())).add(+b.dataset.i);
  else if(a=="stage"){const i=b.dataset.i;st.stage[i]=(st.stage[i]||0)+1}
  const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(e){}
 });
 panel.addEventListener("toggle",e=>{const d=e.target;if(!d.dataset||d.dataset.po===undefined)return;const S=st.po||(st.po=new Set());d.open?S.add(+d.dataset.po):S.delete(+d.dataset.po)},true);
 const modal=document.getElementById("modal"),mbox=document.getElementById("mbox");
-function openF(id){
- if(id.startsWith("c-")){const e=ENTRADES[id.slice(2)];if(!e)return;const im=e.imatges[0];mbox.className="box c";
-  mbox.innerHTML=`<div class="kind">Cultura${e.categoria?" · "+esc(e.categoria):""}</div><h2>${esc(e.titol)}</h2>${im?`<figure class="cimg"><img src="img/cultura/${esc(im.fitxer)}" alt="${esc((im.peu||e.titol).replace(/<[^>]+>/g,""))}"><figcaption>${im.peu||""}</figcaption></figure>`:""}<p>${esc(e.resum)}</p><div class="btns"><a class="btn pri" href="#cultura-${e.id}" data-close="1">Llegeix l'entrada completa</a><button class="btn" data-close="1">Tanca</button></div>`;
-  modal.classList.add("open");mbox.querySelector("[data-close]").focus();return}
-const f=FITXES[id];if(!f)return;mbox.className="box "+f.k;mbox.innerHTML=`<div class="kind">${f.k=="g"?"Gramàtica":"Cultura"}</div><h2>${esc(f.t)}</h2>${f.h}<div class="btns"><button class="btn" data-close="1">Tanca</button></div>`;modal.classList.add("open");mbox.querySelector("[data-close]").focus()}
-modal.addEventListener("click",e=>{if(e.target==modal||e.target.closest("[data-close]")){e.stopPropagation();modal.classList.remove("open")}});
-document.addEventListener("keydown",e=>{if(e.key=="Escape")modal.classList.remove("open")});
+/* Contingut d'una fitxa (gramàtica o cultura). sub: dins el popup d'una paraula (títol més petit). */
+function fitxaHTML(id,sub){const H=sub?"h3":"h2";
+ if(id.startsWith("c-")){const e=ENTRADES[id.slice(2)];if(!e)return "";const im=e.imatges[0];
+  return `<div class="kind kc">Cultura${e.categoria?" · "+esc(e.categoria):""}</div><${H} class="fxt">${esc(e.titol)}</${H}>${im?`<figure class="cimg"><img src="img/cultura/${esc(im.fitxer)}" alt="${esc((im.peu||e.titol).replace(/<[^>]+>/g,""))}"><figcaption>${im.peu||""}</figcaption></figure>`:""}<p>${esc(e.resum)}</p><p><a class="btn pri" href="#cultura-${e.id}" data-close="1">Llegeix l'entrada completa</a></p>`}
+ const f=FITXES[id];if(!f)return "";return `<div class="kind${f.k=="c"?" kc":""}">${f.k=="g"?"Gramàtica":"Cultura"}</div><${H} class="fxt">${esc(f.t)}</${H}>${f.h}`}
+/* Finestra emergent. MSTACK guarda d'on venim quan, des d'un popup, s'obre una altra fitxa (botó «← Enrere»). */
+let MSTACK=[],MCUR=null;
+function showModal(cls,html,full,again){modal.classList.toggle("vfull",!!full);mbox.className="box "+cls;MCUR=again;
+ mbox.innerHTML=`${MSTACK.length?`<button class="btn mback" data-back="1">← Enrere</button>`:""}${html}<div class="btns"><button class="btn" data-close="1">Tanca</button></div>`;
+ modal.classList.add("open");mbox.scrollTop=0;(mbox.querySelector("[data-back]")||mbox.querySelector("[data-close]")).focus()}
+function openF(id){const h=fitxaHTML(id,false);if(!h)return;const c=id.startsWith("c-")||(FITXES[id]&&FITXES[id].k=="c");showModal(c?"c":"g",h,false,()=>openF(id))}
+function closeModal(){modal.classList.remove("open");MSTACK=[];MCUR=null}
+modal.addEventListener("click",e=>{if(e.target==modal||e.target.closest("[data-close]")){e.stopPropagation();closeModal()}});
+document.addEventListener("keydown",e=>{if(e.key=="Escape"&&modal.classList.contains("open"))closeModal()});
 route();
 }
