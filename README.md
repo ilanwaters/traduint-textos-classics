@@ -139,7 +139,7 @@ Valen per a tots els textos. L'alumne els veu a la pantalla «Instruccions».
 | `indep`, `indepTask` | versió independent de cada frase `[frase, regla]` i instrucció de la pantalla |
 | `otr`, `fulltr` | traducció de cada oració i del text sencer |
 | `links` | (opcional, en desús) ja no es fa servir: les paraules de cultura s'enllacen soles a partir de les `formes` del Diccionari |
-| `preguntes` | (opcional) preguntes de l'examen. Si n'hi ha, apareix el pas «8. Preguntes» i l'etiqueta «amb preguntes» a la portada i a l'índex. Vegeu a sota |
+| `preguntes` | (opcional) preguntes de l'examen. Si n'hi ha, apareix el pas «8. Preguntes» i l'etiqueta «Preguntes model PAU» a la portada i a l'índex, amb un title que llista els tipus de pregunta (camp `tipus`): «Morfologia i sintaxi». Vegeu a sota |
 
 ### Preguntes d'examen
 
@@ -149,8 +149,8 @@ Valen per a tots els textos. L'alumne els veu a la pantalla «Instruccions».
 |---|---|
 | `num` | número de la pregunta a l'examen, com a text: `"2"` o `"A.2"` |
 | `tipus` | tipus de pregunta: `"Morfologia"`, `"Sintaxi"`, `"Lèxic"`… |
-| `punts` | puntuació: `1`, `0.5`… |
-| `enunciat` | enunciat (admet `<i>` i `<b>`) |
+| `punts` | puntuació: `1`, `0.5`… Es guarda a les dades, però no es mostra a la web |
+| `enunciat` | enunciat (admet `<i>` i `<b>`), sense la puntuació: res de «(1 punt)» |
 | `solucio` | solució (admet `<i>`, `<b>` i llistes `<ul><li>`) |
 | `frase` | (opcional) etiqueta de la frase simple relacionada, com `"2b"`: sota la solució surt un enllaç a la seva graella |
 | `adaptat` | (opcional) nota curta sobre l'enunciat, per exemple si s'ha traduït o adaptat: surt sota l'enunciat, en gris i petit |

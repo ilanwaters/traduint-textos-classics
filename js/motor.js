@@ -183,14 +183,16 @@ ${btn?`<div class="btns"><button class="btn pri" data-act="fs">${btn}</button></
 
 function rPreg(){const P=CURT.preguntes,sh=st.preg||(st.preg=new Set());
  return `<h2>Preguntes de l'examen</h2>${P.map((q,k)=>{const fi=q.frase?LAB.indexOf(q.frase):-1;
-  return `<div class="card preg"><p class="pq">${esc(q.num)}. ${esc(q.tipus)} · ${esc(String(q.punts).replace(".",","))} ${q.punts==1?"punt":"punts"}</p><div class="pe">${q.enunciat}</div>${q.original?`<details class="porig" data-po="${k}"${st.po&&st.po.has(k)?" open":""}><summary>${q.adaptat?`<span>${esc(q.adaptat)}</span>`:""}<span class="vo">Veure l'original</span></summary><div class="po">${q.original}</div></details>`:q.adaptat?`<p class="porig">${esc(q.adaptat)}</p>`:""}
+  return `<div class="card preg"><p class="pq">${esc(q.num)}. ${esc(q.tipus)}</p><div class="pe">${q.enunciat}</div>${q.original?`<details class="porig" data-po="${k}"${st.po&&st.po.has(k)?" open":""}><summary>${q.adaptat?`<span>${esc(q.adaptat)}</span>`:""}<span class="vo">Veure l'original</span></summary><div class="po">${q.original}</div></details>`:q.adaptat?`<p class="porig">${esc(q.adaptat)}</p>`:""}
   ${sh.has(k)?`<div class="psol r fade">${q.solucio}</div>${fi>=0?`<p class="hint" style="margin:8px 0 0"><a href="#" data-go="${fi+7}">Mira la graella de la frase ${esc(q.frase)}</a></p>`:""}`:`<div class="btns" style="margin-bottom:0"><button class="btn pri" data-act="preg" data-i="${k}">Mostra la solució</button></div>`}</div>`}).join("")}`}
 
 const nav=document.getElementById("steps"),panel=document.getElementById("panel");
 const LANGS=["Llatí","Grec"],slug=l=>l=="Llatí"?"llati":"grec";
 function setHead(brand,h1,sub){document.getElementById("brand").innerHTML=brand;document.getElementById("h1").textContent=h1;document.getElementById("sub").textContent=sub}
 const meta=t=>[t.autor,t.prova].filter(Boolean).map(esc).join(" · ");
-const ambP=t=>t.preguntes&&t.preguntes.length?`<span class="ambp">amb preguntes</span>`:"";
+/* Etiqueta «Preguntes model PAU»; el title llista els tipus de pregunta: «Morfologia i sintaxi». */
+const tipusP=t=>{const T=[...new Set(t.preguntes.map(q=>q.tipus).filter(Boolean))].map((x,i)=>i?x.toLocaleLowerCase("ca"):x);return T.length>1?T.slice(0,-1).join(", ")+" i "+T[T.length-1]:T.join("")};
+const ambP=t=>t.preguntes&&t.preguntes.length?`<span class="ambp" title="${esc(tipusP(t))}">Preguntes model PAU</span>`:"";
 const HOMEA=`<a href="#" data-home="1" style="color:inherit">Inici</a>`;
 const LLENG={"Llatí":"Introducció al llatí","Grec":"Introducció al grec"};
 const NIVELLS={1:"Els senyals bàsics",2:"Temps i veus",3:"Les construccions de la PAU"};
