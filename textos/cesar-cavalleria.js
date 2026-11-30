@@ -1,4 +1,4 @@
-/* Cèsar envia la cavalleria per ajudar els seus soldats mentre ells lluiten amb coratge — Llatí
+/* La cavalleria de Cèsar — Llatí
    Font: PAU 2026 (convocatòria ordinària, model 2), Universitat de les Illes Balears, Llatí II, text A. Juli Cèsar, De bello Gallico 4.37.2-4
    Format: vegeu README.md */
 registraText({
@@ -6,7 +6,7 @@ registraText({
   autor: "Juli Cèsar",
   prova: "PAU 2026 · Illes Balears",
   lang: "Llatí",
-  title: "Cèsar envia la cavalleria per ajudar els seus soldats mentre ells lluiten amb coratge",
+  title: "La cavalleria de Cèsar",
   source: "PAU 2026 (convocatòria ordinària, model 2), Universitat de les Illes Balears, Llatí II, text A. Juli Cèsar, De bello Gallico 4.37.2-4",
   sourceLink: "c-cesar",
   context: "Any 55 aC: Cèsar torna de Britània a la Gàl·lia. Uns tres-cents soldats que han desembarcat lluny del campament són encerclats pels mòrins, un poble gal, i resisteixen com poden.",
@@ -201,14 +201,13 @@ registraText({
   preguntes: [
     {
       num: "A.2", tipus: "Sintaxi", punts: 2, frase: "1a",
-      enunciat: "Anàlisi sintàctica: <i>Hac re nuntiata, Caesar omnem equitatum ad suos misit. Interim nostri milites impetum hostium sustinuerunt atque fortissime pugnauerunt.</i>",
-      adaptat: "Enunciats originals de la UIB, en català. Només s'hi ha adaptat el format.",
+      enunciat: "Anàlisi sintàctica del període següent (2 punts): <i>Hac re nuntiata, Caesar omnem equitatum ad suos misit. Interim nostri milites impetum hostium sustinuerunt atque fortissime pugnauerunt.</i>",
       solucio: "<p><b>Primera oració</b>: és simple.</p><ul><li><i>Hac re nuntiata</i>: ablatiu absolut amb valor de CC de temps. <i>re</i> fa de subjecte, <i>nuntiata</i> és el predicat (participi) i <i>hac</i> és el determinant de <i>re</i>.</li><li><i>Caesar</i>: subjecte.</li><li><i>misit</i>: nucli del predicat.</li><li><i>omnem equitatum</i>: CD (<i>omnem</i> és un adjectiu que concorda amb <i>equitatum</i>).</li><li><i>ad suos</i>: CC de lloc (direcció). <i>suos</i> és un adjectiu possessiu substantivat.</li></ul><p><b>Segona oració</b>: són dues oracions coordinades copulatives, unides per <i>atque</i>.</p><ul><li><i>nostri milites</i>: subjecte comú de les dues oracions (<i>nostri</i> és un adjectiu que concorda amb <i>milites</i>).</li><li><i>Interim</i>: CC de temps.</li><li>1a coordinada: <i>sustinuerunt</i> és el nucli del predicat i <i>impetum</i> és el CD. <i>hostium</i> és el CN d'<i>impetum</i>.</li><li>2a coordinada: <i>pugnauerunt</i> és el nucli del predicat i <i>fortissime</i> és el CC de mode.</li></ul>"
     },
     {
       num: "A.3", tipus: "Morfologia", punts: 1,
-      enunciat: "Morfologia de les paraules subratllades: <i>re, milites, sustinuerunt, acceptis, equitatus</i>.",
-      adaptat: "Enunciats originals de la UIB, en català. Només s'hi ha adaptat el format.",
+      enunciat: "Indiqueu quina morfologia tenen les paraules subratllades al text (1 punt).",
+      adaptat: "Enunciat original en català balear (UIB): «Indicau…»; adaptat al català central.",
       solucio: "<ul><li><b>re</b>: ablatiu singular femení de <i>res, rei</i> (5a declinació).</li><li><b>milites</b>: nominatiu plural masculí de <i>miles, militis</i> (3a declinació).</li><li><b>sustinuerunt</b>: 3a persona plural del perfet d'indicatiu actiu de <i>sustineo, -ere</i> (2a conjugació).</li><li><b>acceptis</b>: participi de perfet passiu, ablatiu plural neutre (concorda amb <i>uulneribus</i>), d'<i>accipio, -ere</i> (3a conjugació mixta).</li><li><b>equitatus</b>: nominatiu singular masculí d'<i>equitatus, -us</i> (4a declinació).</li></ul>"
     }
   ]

@@ -1,4 +1,4 @@
-/* Fabi Màxim, cònsol de Roma, actua contra els cartaginesos vençuts a la ciutat de Tarent — Llatí
+/* Fabi Màxim reconquereix Tàrent — Llatí
    Font: PAU 2026 (convocatòria ordinària, model 2), Universitat de les Illes Balears, Llatí II, text B. Eutropi, Breviarium Historiae Romanae 3.16
    Format: vegeu README.md */
 registraText({
@@ -6,7 +6,7 @@ registraText({
   autor: "Eutropi",
   prova: "PAU 2026 · Illes Balears",
   lang: "Llatí",
-  title: "Fabi Màxim, cònsol de Roma, actua contra els cartaginesos vençuts a la ciutat de Tarent",
+  title: "Fabi Màxim reconquereix Tàrent",
   source: "PAU 2026 (convocatòria ordinària, model 2), Universitat de les Illes Balears, Llatí II, text B. Eutropi, Breviarium Historiae Romanae 3.16",
   sourceLink: "c-eutropi",
   context: "Segona guerra púnica, any 209 aC. Anníbal fa anys que lluita a Itàlia, i algunes ciutats aliades de Roma s'han passat al seu bàndol. Eutropi, que al segle IV va resumir tota la història de Roma en un breviari, explica com el cònsol Fabi Màxim reconquereix Tàrent.",
@@ -184,14 +184,13 @@ registraText({
   preguntes: [
     {
       num: "B.2", tipus: "Sintaxi", punts: 2, frase: "1a",
-      enunciat: "Anàlisi sintàctica: <i>Interea in Italia consul Fabius Maximus Tarentum recepit. Ibi etiam Carthalonem, ducem Hannibalis, occidit; XXV milia hominum captiuorum uendidit.</i>",
-      adaptat: "Enunciats originals de la UIB, en català. Només s'hi ha adaptat el format.",
+      enunciat: "Anàlisi sintàctica del període següent (2 punts): <i>Interea in Italia consul Fabius Maximus Tarentum recepit. Ibi etiam Carthalonem, ducem Hannibalis, occidit; XXV milia hominum captiuorum uendidit.</i>",
       solucio: "<p><b>Primera oració</b>: és simple.</p><ul><li><i>Fabius Maximus</i>: subjecte. <i>consul</i> n'és l'aposició.</li><li><i>recepit</i>: nucli del predicat.</li><li><i>Tarentum</i>: CD.</li><li><i>Interea</i>: CC de temps.</li><li><i>in Italia</i>: CC de lloc (on).</li></ul><p><b>Segona oració</b>: són dues oracions coordinades per juxtaposició (asíndeton). El subjecte és el·líptic (Fabi Màxim).</p><ul><li>1a coordinada: <i>occidit</i> és el nucli del predicat i <i>Carthalonem</i> és el CD. <i>ducem</i> és l'aposició de <i>Carthalonem</i> i <i>Hannibalis</i> és el CN de <i>ducem</i>. <i>Ibi</i> és CC de lloc i <i>etiam</i> és un adverbi.</li><li>2a coordinada: <i>uendidit</i> és el nucli del predicat. <i>XXV milia</i> és el CD i <i>hominum</i> n'és el CN (genitiu partitiu). <i>captiuorum</i> és un adjectiu que concorda amb <i>hominum</i>.</li></ul>"
     },
     {
       num: "B.3", tipus: "Morfologia", punts: 1,
-      enunciat: "Morfologia de les paraules subratllades: <i>recepit, ducem, hominum, multae, quae</i>.",
-      adaptat: "Enunciats originals de la UIB, en català. Només s'hi ha adaptat el format.",
+      enunciat: "Indiqueu quina morfologia tenen les paraules subratllades al text elegit (1 punt).",
+      adaptat: "Enunciat original en català balear (UIB): «Indicau…»; adaptat al català central.",
       solucio: "<ul><li><b>recepit</b>: 3a persona singular del perfet d'indicatiu actiu de <i>recipio, -ere</i> (3a conjugació mixta).</li><li><b>ducem</b>: acusatiu singular masculí de <i>dux, ducis</i> (3a declinació).</li><li><b>hominum</b>: genitiu plural masculí d'<i>homo, -inis</i> (3a declinació).</li><li><b>multae</b>: nominatiu plural femení de l'adjectiu <i>multus, -a, -um</i> (1a classe, 2a-1a declinació). Concorda amb <i>ciuitates</i>.</li><li><b>quae</b>: pronom relatiu, nominatiu plural femení. L'antecedent és <i>ciuitates</i> i fa de subjecte de <i>transierant</i>.</li></ul>"
     }
   ]
