@@ -281,6 +281,8 @@ figure.hmap figcaption a{color:inherit;text-decoration-color:var(--terra);text-u
 .scards{align-items:start}
 .scard{border:1px solid var(--line);border-top:3px solid var(--terra);border-radius:10px;background:var(--bg)}
 .scard>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:16px 18px;border-radius:10px}
+/* Tancades, totes igual d'altes quan van en fila: hi cap un títol de dues línies */
+@media(min-width:701px){.scard>summary{box-sizing:border-box;min-height:calc(2 * 1.2 * 21px + 32px)}}
 .scard>summary::-webkit-details-marker{display:none}
 .scard>summary::after{content:"";grid-column:2;grid-row:1;align-self:center;width:.5em;height:.5em;border-right:1.5px solid var(--mut);border-bottom:1.5px solid var(--mut);transform:rotate(45deg);transition:transform .15s}
 .scard[open]>summary::after{transform:rotate(-135deg)}
