@@ -219,7 +219,7 @@ const APARTATS=[
 const APX=id=>APARTATS.findIndex(a=>a.id==id);
 /* Lliçons d'una llengua en l'ordre del menú: apartat i, dins de l'apartat, «ordre». */
 const llicsDe=l=>LLICONS.filter(x=>x.llengua==l&&APX(x.apartat)>=0).sort((a,b)=>APX(a.apartat)-APX(b.apartat)||a.ordre-b.ordre);
-const MOPEN=new Set();
+const MOPEN=new Set(),SOPEN=new Set();
 function genMenu(cur){CURT=null;nav.hidden=false;nav.classList.add("gen");nav.classList.remove("open");document.getElementById("layout").classList.add("side");
  const it=(h,t)=>`<a href="#${h}"${h==""?' data-home="1"':""} class="${h==cur?"cur ":""}seen"${h==cur?' aria-current="page"':""}>${esc(t)}</a>`;
  const C=LLICONS.find(x=>x.id==cur);
@@ -243,11 +243,38 @@ function home(){genMenu("");
  const group=l=>{const L=TEXTS.filter(t=>t.lang==l);if(!L.length)return"";const R=L.slice(-4).reverse();
   return `<section class="lang"><div class="lh"><h2>${l}</h2><a class="more" href="#textos-${slug(l)}">Tots els textos de ${l.toLowerCase()} (${L.length})</a></div><div class="cards">${R.map(t=>`<a class="tcard" href="#${t.id}"><span class="tt">${esc(t.title)}</span><span class="ts">${meta(t)}</span>${tags(t)}</a>`).join("")}</div></section>`};
  const first=l=>llicsDe(l).find(x=>x.apartat=="intro"),fl=first("Llatí"),fg=first("Grec");
- const card=(t,p,b)=>`<div class="scard"><h3>${t}</h3><p>${p}</p><div class="sbtn">${b}</div></div>`;
+ /* «Per on començo?»: tres targetes desplegables (<details>). Tancades: títol i una línia; obertes: enllaços amb mitja línia
+    que diu per a què serveixen, i els botons. Una pàgina que no existeix no surt; un enllaç sense cap pàgina, tampoc. */
+ const lk=L=>{L=L.filter(([h])=>h!=null);return L.length?L.map(([h,t])=>`<a href="#${h}">${esc(t)}</a>`).join(" · "):""};
+ const li=(L,d,pre)=>{const x=lk(L);return x?`<li><span class="sl">${pre?`<b>${esc(pre)}</b>: `:""}${x}</span><span class="sd">${d}</span></li>`:""};
+ const lic=id=>LLICONS.some(x=>x.id==id)?id:null,pau1=l=>{const x=llicsDe(l).find(y=>y.apartat=="pau");return x?x.id:null};
+ const LG=f=>LANGS.map(l=>[f(l),l.toLowerCase()]);
+ const rt=LANGS.map(recText);
+ const card=(k,t,p,L,b)=>`<details class="scard" data-sk="${k}"${SOPEN.has(k)?" open":""}><summary><span class="sh">${t}</span><span class="sp">${p}</span></summary><ul class="sll">${L.join("")}</ul><div class="sbtn">${b}</div></details>`;
  panel.innerHTML=`<section class="start" aria-labelledby="sth"><h2 id="sth">Per on començo?</h2><div class="scards">
-  ${card("Preparo la PAU",(PAU["Llatí"]||PAU["Grec"]?`<span class="spau">Què entra a la PAU: el resum de les orientacions oficials (${LANGS.filter(l=>PAU[l]).map(l=>`<a href="#pau-${slug(l)}">${l.toLowerCase()}</a>`).join(", ")})</span>`:"")+"Aprèn el mètode en cinc minuts i posa'l en pràctica amb un examen real.",`<a class="btn pri" href="#metode">Comença</a>`)}
-  ${card("No he fet mai llatí ni grec","Comença per la Introducció de la gramàtica i tradueix el teu primer text.",(fl?`<a class="btn" href="#${fl.id}">Llatí</a>`:"")+(fg?`<a class="btn" href="#${fg.id}">Grec</a>`:""))}
-  ${card("M'interessa la història","Una guia per situar Roma i Grècia, i els personatges que surten als textos.",`<a class="btn" href="#${HISTORIES.some(h=>h.id=="roma")?"historia-roma":"cultura"}">Obre la guia</a>`)}
+  ${card("pau","Preparo la PAU","Aprèn el mètode en cinc minuts i posa'l en pràctica amb un examen real.",[
+   li(LG(l=>PAU[l]?"pau-"+slug(l):null),"el resum de les orientacions oficials.","Què entra a la PAU"),
+   li([["metode","El mètode"]],"com traduir pas a pas, en cinc minuts."),
+   li([["textos","Textos d'exàmens reals"]],"amb les preguntes model PAU resoltes."),
+   li(LG(pau1),"el que més surt a les preguntes de gramàtica.","Les construccions de la PAU"),
+   li(LG(l=>hasTau(l)?"taules-"+slug(l):null),"declinacions, pronoms i verbs.","Taules de consulta"),
+   li([...LANGS.map(l=>[hasEt(l)?"etims-"+slug(l):null,"Ètims "+ADJ[l][1]]),...LANGS.map(l=>[hasExp(l)?"expressions-"+slug(l):null,"Expressions "+ADJ[l][2]])],"els ètims i les expressions de la llista oficial de la PAU, i els ètims grecs.","Lèxic"),
+   li([["cultura-cat-autors-i-obres","Autors i obres"],["cultura-cat-llocs","Llocs i patrimoni"],...HISTORIES.filter(h=>h.id=="roma"||h.id=="grecia").map(h=>["historia-"+h.id,h.titol])],"la cultura que entra a la PAU.","Cultura per a la PAU")
+  ],`<a class="btn pri" href="#metode">Comença</a>`)}
+  ${card("zero","No he fet mai llatí ni grec","Comença per la Introducció de la gramàtica i tradueix el teu primer text.",[
+   li(LG(l=>{const x=llicsDe(l).find(y=>y.apartat=="intro");return x?x.id:null}),"els senyals bàsics per començar a llegir, sense memoritzar declinacions.","Introducció"),
+   li([[lic("grec-alfabet"),"L'alfabet grec"]],"per llegir el grec des de zero."),
+   li(LG(l=>lic(slug(l)+"-diccionari")),"com es busca una paraula.","El diccionari"),
+   li([["metode","El mètode"]],"com traduir pas a pas."),
+   li(rt.map(t=>[t?t.id:null,t?t.title:""]),"un primer text per posar-ho en pràctica.","Primer text")
+  ],(fl?`<a class="btn" href="#${fl.id}">Llatí</a>`:"")+(fg?`<a class="btn" href="#${fg.id}">Grec</a>`:""))}
+  ${card("hist","M'interessa la història","Una guia per situar Roma i Grècia, i els personatges que surten als textos.",[
+   li(HISTORIES.map(h=>["historia-"+h.id,h.titol.replace(/^Història de /,"")]),"una línia del temps per èpoques.","Guia d'història"),
+   li([["cultura-cat-historia","Personatges i fets"]],"les entrades d'història del Diccionari, de la A a la Z."),
+   li([["cultura-cat-mitologia","Mitologia"]],"els mites que surten als textos, separats de la història."),
+   li([["cultura-mapa","Mapa dels textos"]],"on passa cada text."),
+   li([["cultura","Diccionari de cultura"]],"totes les entrades.")
+  ],`<a class="btn" href="#${HISTORIES.some(h=>h.id=="roma")?"historia-roma":"cultura"}">Obre la guia</a>`)}
  </div></section>${LANGS.map(group).join("")}`}
 function metode(){genMenu("metode");const L=LLICONS.find(x=>x.id=="metode");setHead(HOMEA,L?L.titol:"El mètode","");
  const R=LANGS.map(recText).filter(Boolean);
@@ -380,6 +407,8 @@ function route(){endTour();const id=(location.hash||"").slice(1),T=TEXTS.find(t=
   if(!tourSeen())setTimeout(()=>{if(CURT===T)startTour()},400)}
  render()}
 window.addEventListener("hashchange",route);
+/* Targetes de la portada: recorda quines són obertes mentre no es recarrega la pàgina */
+panel.addEventListener("toggle",e=>{const d=e.target;if(d.matches&&d.matches("details.scard"))d.open?SOPEN.add(d.dataset.sk):SOPEN.delete(d.dataset.sk)},true);
 /* ---- Visita guiada: la primera vegada que s'obre un text (es desa al localStorage) i des de «Com funciona?» ----
    Es mostra sobre la graella de la primera frase que té paraules clicables; en acabar, torna al pas on era l'alumne. */
 const TOURK="ttc-visita-vista";let TOURMEM=false,TOUR=null;

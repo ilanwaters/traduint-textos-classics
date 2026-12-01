@@ -278,9 +278,21 @@ figure.hmap figcaption a{color:inherit;text-decoration-color:var(--terra);text-u
 .start{margin:4px 0 26px}
 .start h2{margin:6px 0 10px}
 .scards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.scard{display:flex;flex-direction:column;padding:16px 18px;border:1px solid var(--line);border-top:3px solid var(--terra);border-radius:10px;background:var(--bg)}
-.scard h3{font:600 21px/1.2 "EB Garamond",serif;margin:0 0 6px}
-.scard p{margin:0 0 14px;color:var(--mut);font-size:15.5px;flex:1}
+.scards{align-items:start}
+.scard{border:1px solid var(--line);border-top:3px solid var(--terra);border-radius:10px;background:var(--bg)}
+.scard>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:16px 18px;border-radius:10px}
+.scard>summary::-webkit-details-marker{display:none}
+.scard>summary::after{content:"";grid-column:2;grid-row:1;align-self:center;width:.5em;height:.5em;border-right:1.5px solid var(--mut);border-bottom:1.5px solid var(--mut);transform:rotate(45deg);transition:transform .15s}
+.scard[open]>summary::after{transform:rotate(-135deg)}
+.scard>summary:hover{background:var(--pan)}.scard>summary:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+.scard .sh{grid-column:1;grid-row:1;font:600 21px/1.2 "EB Garamond",serif}
+.scard .sp{grid-column:1/-1;color:var(--mut);font-size:15.5px}
+ul.sll{list-style:none;margin:0;padding:0 18px}
+ul.sll li{padding:8px 0;border-top:1px solid var(--line);line-height:1.4}
+ul.sll .sl b{font-weight:600}ul.sll .sl a{color:var(--blu);font-weight:600;text-underline-offset:3px}
+@media(min-width:701px){.scard>summary{min-height:8.2em;align-content:start}}
+ul.sll .sd{display:block;color:var(--mut);font-size:14.5px}
+.scard .sbtn{padding:12px 18px 16px}
 .sbtn{display:flex;gap:8px;flex-wrap:wrap}
 .sbtn .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-width:6.5em}
 @media(max-width:700px){.scards{grid-template-columns:minmax(0,1fr)}}
@@ -384,7 +396,6 @@ dl.etf dt{font-weight:600;color:var(--mut)}dl.etf dd{margin:0}
 @media(max-width:600px){dl.etf{grid-template-columns:1fr;gap:0}dl.etf dd{margin-bottom:6px}}
 /* Què entra a la PAU (#pau-llati, #pau-grec) */
 p.lead.lxi a.pal{margin-left:0;font:inherit;color:var(--blu);white-space:normal}p.lead.lxi a.pal::after{content:none}
-.scard .spau{display:block;margin:0 0 8px;color:var(--ink)}.scard .spau a{color:var(--blu);font-weight:600}
 p.pauh{margin:0 0 4px}p.pauf{margin:0 0 8px;color:var(--mut);font-size:15px}p.pauf a{color:var(--blu)}
 h2.pbh{font:600 23px/1.25 "EB Garamond",serif;margin:26px 0 6px}
 ul.pau{list-style:none;margin:0;padding:0}

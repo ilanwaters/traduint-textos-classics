@@ -43,7 +43,7 @@ registraPau("Grec", {
       { t: "Haver llegit les lectures obligatòries i conèixer-ne el contingut, la trama, els personatges i el context.", on: [] }
     ]},
     { titol: "Lectures obligatòries (PAU 2027 i 2028)", punts: [
-      { t: "<i>Odissea</i>.", on: [] },
+      { t: "<i>Odissea</i>.", on: ["cultura-odissea"] },
       { t: "<i>Medea</i>, d'Eurípides.", on: [] },
       { t: "<i>Els núvols</i>, d'Aristòfanes.", on: [] }
     ]},
@@ -53,7 +53,7 @@ registraPau("Grec", {
       { t: "Vocabulari culte i científic d'origen grec en català (o en castellà).", on: ["etims-grec", "grec-transcripcio"] }
     ]},
     { titol: "4. La idiosincràsia dels grecs i el seu llegat", punts: [
-      { t: "Comprensió d'obres senceres o de parts escollides de la literatura grega, sobretot de l'epopeia homèrica i del drama: temàtica, protagonistes i característiques del gènere.", on: [] },
+      { t: "Comprensió d'obres senceres o de parts escollides de la literatura grega, sobretot de l'epopeia homèrica i del drama: temàtica, protagonistes i característiques del gènere.", on: ["cultura-odissea"] },
       { t: "Les restes arqueològiques dels jaciments (Empúries) i els museus que tenim a l'abast.", on: ["historia-grecia-arcaica"] },
       { t: "Els gèneres literaris en prosa, sobretot la historiografia d'època clàssica, i els fets històrics que expliquen.", on: ["historia-grecia"] },
       { t: "Les produccions artístiques dels grecs antics i la seva funció (temples i teatres), i la seva influència fins avui.", on: [] }

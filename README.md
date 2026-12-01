@@ -68,7 +68,7 @@ Les pàgines generals tenen un menú lateral. Al mòbil, el menú s'obre amb el 
 
 ## Orientació per a qui arriba sol
 
-- **Portada: «Per on començo?».** Tres targetes abans de la llista de textos: «Preparo la PAU» (primer, l'enllaç «Què entra a la PAU: el resum de les orientacions oficials (llatí, grec)»; després, el botó que porta a `#metode`), «No he fet mai llatí ni grec» (porta a la primera lliçó de la Introducció de cada llengua) i «M'interessa la història» (porta a `#historia-roma`).
+- **Portada: «Per on començo?».** Tres targetes desplegables (`<details>`) abans de la llista de textos, totes tancades per defecte: «Preparo la PAU», «No he fet mai llatí ni grec» i «M'interessa la història». Tancades, mostren el títol i una línia; tota la targeta s'obre amb un clic o amb el teclat. Obertes, mostren una llista curta d'enllaços, cadascun amb mitja línia que diu per a què serveix, i els botons de sempre («Comença», «Llatí» i «Grec», «Obre la guia»). Els enllaços es fan sols a `home()` (`js/motor.js`): una pàgina que no existeix (per exemple, `#taules-grec`) no hi surt. La web recorda quines targetes són obertes fins que es recarrega la pàgina.
 - **«Següent», al final de cada pàgina** (es calcula sol, no cal escriure'l):
   - lliçó: la lliçó següent, en l'ordre del menú (apartat i `ordre`); a l'última lliçó de cada apartat, a més, «Ara posa-ho en pràctica» amb el text `recomanat` de la llengua;
   - «El mètode»: «Tradueix el teu primer text», amb el text recomanat de llatí i el de grec;
