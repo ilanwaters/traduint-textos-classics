@@ -245,7 +245,7 @@ function home(){genMenu("");
  const first=l=>llicsDe(l).find(x=>x.apartat=="intro"),fl=first("Llatí"),fg=first("Grec");
  const card=(t,p,b)=>`<div class="scard"><h3>${t}</h3><p>${p}</p><div class="sbtn">${b}</div></div>`;
  panel.innerHTML=`<section class="start" aria-labelledby="sth"><h2 id="sth">Per on començo?</h2><div class="scards">
-  ${card("Preparo la PAU","Aprèn el mètode en cinc minuts i posa'l en pràctica amb un examen real.",`<a class="btn pri" href="#metode">Comença</a>`)}
+  ${card("Preparo la PAU",(PAU["Llatí"]||PAU["Grec"]?`<span class="spau">Què entra a la PAU: el resum de les orientacions oficials (${LANGS.filter(l=>PAU[l]).map(l=>`<a href="#pau-${slug(l)}">${l.toLowerCase()}</a>`).join(", ")})</span>`:"")+"Aprèn el mètode en cinc minuts i posa'l en pràctica amb un examen real.",`<a class="btn pri" href="#metode">Comença</a>`)}
   ${card("No he fet mai llatí ni grec","Comença per la Introducció de la gramàtica i tradueix el teu primer text.",(fl?`<a class="btn" href="#${fl.id}">Llatí</a>`:"")+(fg?`<a class="btn" href="#${fg.id}">Grec</a>`:""))}
   ${card("M'interessa la història","Una guia per situar Roma i Grècia, i els personatges que surten als textos.",`<a class="btn" href="#${HISTORIES.some(h=>h.id=="roma")?"historia-roma":"cultura"}">Obre la guia</a>`)}
  </div></section>${LANGS.map(group).join("")}`}
@@ -366,6 +366,7 @@ function route(){endTour();const id=(location.hash||"").slice(1),T=TEXTS.find(t=
  if(id=="sobre"){sobre();return}
  if(id.startsWith("taules-")){const l=LANGS.find(x=>"taules-"+slug(x)==id);if(l&&hasTau(l)){taulesPage(l);return}}
  if(id.startsWith("etims-")){const l=LANGS.find(x=>"etims-"+slug(x)==id);if(hasEt(l)){etimsPage(l);return}}
+ if(id.startsWith("pau-")){const l=LANGS.find(x=>"pau-"+slug(x)==id);if(l&&PAU[l]){pauPage(l);return}}
  if(id.startsWith("expressions-")){const l=LANGS.find(x=>"expressions-"+slug(x)==id);if(hasExp(l)){exprPage(l);return}}
  if(id=="cultura"){cultIndex();return}
  if(id=="cultura-mapa"){cultMapa();return}
@@ -516,7 +517,7 @@ function taulesPage(l){genMenu("taules-"+slug(l));setHead(HOMEA,"Taules de consu
 const hasEt=l=>!!(l&&ETIMS[l]&&ETIMS[l].length),hasExp=l=>!!(l&&EXPRESSIONS[l]&&EXPRESSIONS[l].length);
 const ADJ={"Llatí":["llatí","llatins","llatines"],"Grec":["grec","grecs","gregues"]};
 /* Pàgines fixes de cada apartat del menú, abans de les lliçons */
-const APFIX=(l,ap)=>ap=="morfologia"?(hasTau(l)?[["taules-"+slug(l),"Taules de consulta"]]:[]):
+const APFIX=(l,ap)=>ap=="pau"?(PAU[l]?[["pau-"+slug(l),"Què entra a la PAU"]]:[]):ap=="morfologia"?(hasTau(l)?[["taules-"+slug(l),"Taules de consulta"]]:[]):
  ap=="lexic"?[...(hasEt(l)?[["etims-"+slug(l),"Ètims"]]:[]),...(hasExp(l)?[["expressions-"+slug(l),"Expressions "+ADJ[l][2]]]:[])]:[];
 const plain=h=>String(h).replace(/<[^>]+>/g,"");
 /* Normalització per comparar: sense accents, esperits ni majúscules; en llatí, a més, v = u i j = i */
@@ -547,11 +548,26 @@ const lexList=(cls,items,html)=>`<div class="etl ${cls}">${items.map(x=>`<sectio
 function etimsPage(l){genMenu("etims-"+slug(l));const A=ADJ[l];setHead(HOMEA,"Ètims "+A[1],`${LLENG[l]} · Lèxic`);
  const E=ETIMS[l].map(e=>({e,k:lnorm(etLabel(e),l).replace(/[^\p{L}]/gu,""),s:lnorm(plain(etimHTML(e,"b"))+" "+e.id.slice(2),l)})).sort((a,b)=>a.k<b.k?-1:a.k>b.k?1:0);
  const tr=l=="Grec"&&LLICONS.some(x=>x.id=="grec-transcripcio")?` <a href="#grec-transcripcio">Com passa el grec al català</a>`:"";
- panel.innerHTML=`<p class="lead lxi">${l=="Llatí"?"La llista oficial de les orientacions de la PAU.":"Els ètims grecs més habituals en el vocabulari culte i científic."}${tr}</p>`+
+ panel.innerHTML=`<p class="lead lxi">${l=="Llatí"?`La llista oficial de les ${pauA(l,"orientacions de la PAU")}.`:`Els ètims grecs més habituals en el vocabulari culte i científic, que ${pauA(l,"entra a la PAU")}.`}${tr}</p>`+
   lexSearch(E.length,["ètim","ètims"],l)+lexList("",E,x=>etimHTML(x.e,"h3"))}
+/* ---- Què entra a la PAU (pau/*.js): #pau-llati, #pau-grec ----
+   Cada punt porta els enllaços a les pàgines que el treballen (camp «on»: adreces sense #). El nom de l'enllaç surt sol
+   (títol de la lliçó, de l'entrada, de l'època…); una adreça que no existeix no surt. Si no en queda cap: «Properament». */
+const pauA=(l,t)=>PAU[l]?`<a class="pal" href="#pau-${slug(l)}">${t}</a>`:t;
+function pauNom(h){const L=LLICONS.find(x=>x.id==h);if(L)return L.titol;const T=TEXTS.find(x=>x.id==h);if(T)return "Text: "+T.title;
+ if(h=="metode")return "El mètode";if(h.startsWith("cultura-")&&ENTRADES[h.slice(8)])return ENTRADES[h.slice(8)].titol;
+ for(const l of LANGS){const s=slug(l);if(h=="taules-"+s&&hasTau(l))return "Taules de consulta";if(h=="etims-"+s&&hasEt(l))return "Ètims "+ADJ[l][1];
+  if(h=="expressions-"+s&&hasExp(l))return "Expressions "+ADJ[l][2];if(h=="textos-"+s&&TEXTS.some(t=>t.lang==l))return "Textos de "+l.toLowerCase()}
+ for(const H of HISTORIES){if(h=="historia-"+H.id)return H.titol;const E=(H.epoques||[]).find(e=>h=="historia-"+H.id+"-"+e.id);if(E)return E.titol}
+ return null}
+function pauPage(l){genMenu("pau-"+slug(l));const P=PAU[l];setHead(HOMEA,"Què entra a la PAU",`${LLENG[l]} · ${APARTATS[APX("pau")].nom}`);
+ const on=a=>{const A=(a||[]).map(h=>[h,pauNom(h)]).filter(x=>x[1]);return A.length?A.map(([h,n])=>`<a href="#${h}">${esc(n)}</a>`).join(""):`<span class="prop">Properament</span>`};
+ const ul=(L,c)=>`<ul class="pau${c?" "+c:""}">${L.map(p=>`<li><div class="pt">${p.t}</div>${p.sub?"":`<div class="pon">${on(p.on)}</div>`}${p.sub?ul(p.sub,"sub"):""}</li>`).join("")}</ul>`;
+ panel.innerHTML=`<p class="lead pauh">Resum de les orientacions oficials per a l'examen de ${esc(P.materia)} de la PAU, curs ${esc(P.curs)}.</p><p class="pauf">Font: ${P.font.map(([u,t])=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")}</p>`+
+  P.blocs.map(b=>`<h2 class="pbh">${esc(b.titol)}</h2>`+ul(b.punts)).join("")}
 function exprPage(l){genMenu("expressions-"+slug(l));setHead(HOMEA,"Expressions "+ADJ[l][2],`${LLENG[l]} · Lèxic`);
  const X=EXPRESSIONS[l].map(x=>({x,k:lnorm(plain(x.expr),l).replace(/[^\p{L}]/gu,""),s:lnorm([x.expr,x.trad,x.sentit,x.grup].map(plain).join(" "),l)})).sort((a,b)=>a.k<b.k?-1:a.k>b.k?1:0);
- panel.innerHTML=`<p class="lead lxi">Les locucions i citacions llatines de la llista oficial de les orientacions de la PAU, amb la traducció i el sentit que tenen avui.</p>`+
+ panel.innerHTML=`<p class="lead lxi">Les locucions i citacions llatines de la llista oficial de les ${pauA(l,"orientacions de la PAU")}, amb la traducció i el sentit que tenen avui.</p>`+
   lexSearch(X.length,["expressió","expressions"],l)+lexList("exl",X,({x})=>`<h3 class="eth">${x.art?`<span class="exa">${esc(x.art)}${x.art.endsWith("'")?"":" "}</span>`:""}<i>${esc(x.expr)}</i></h3><p class="ext">${x.trad}</p><p class="exs">${x.sentit}</p><p class="exg">${esc(x.grup)}</p>`)}
 panel.addEventListener("input",e=>{if(e.target.id!="etq")return;const l=CURL(),q=lnorm(e.target.value,l).trim();let n=0;
  panel.querySelectorAll(".etl>section").forEach(d=>{const ok=!q||d.dataset.s.includes(q);d.hidden=!ok;if(ok)n++});

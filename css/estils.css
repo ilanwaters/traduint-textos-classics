@@ -382,3 +382,15 @@ dl.etf dt{font-weight:600;color:var(--mut)}dl.etf dd{margin:0}
 .exl p{margin:0 0 6px;font-size:15.5px}.exl p.ext{color:var(--mut)}.exl p.exg{margin:8px 0 0;font-size:13px;font-weight:600;color:var(--terra);text-transform:uppercase;letter-spacing:.04em}
 #modal .et h2.eth{font-size:26px;margin:4px 0 12px}#modal .et dl.etf{font-size:16.5px}
 @media(max-width:600px){dl.etf{grid-template-columns:1fr;gap:0}dl.etf dd{margin-bottom:6px}}
+/* Què entra a la PAU (#pau-llati, #pau-grec) */
+p.lead.lxi a.pal{margin-left:0;font:inherit;color:var(--blu);white-space:normal}p.lead.lxi a.pal::after{content:none}
+.scard .spau{display:block;margin:0 0 8px;color:var(--ink)}.scard .spau a{color:var(--blu);font-weight:600}
+p.pauh{margin:0 0 4px}p.pauf{margin:0 0 8px;color:var(--mut);font-size:15px}p.pauf a{color:var(--blu)}
+h2.pbh{font:600 23px/1.25 "EB Garamond",serif;margin:26px 0 6px}
+ul.pau{list-style:none;margin:0;padding:0}
+ul.pau>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,15em);gap:4px 18px;padding:9px 0;border-top:1px solid var(--line)}
+ul.pau>li>.pt{line-height:1.5}
+ul.pau .pon{display:flex;flex-direction:column;gap:2px;font-size:15px}ul.pau .pon a{color:var(--blu);text-underline-offset:3px}
+ul.pau .prop{color:var(--mut);font-size:14px;font-style:italic}
+ul.pau.sub{grid-column:1/-1;margin:4px 0 0 18px}ul.pau.sub>li{padding:6px 0;border-top:1px dashed var(--line)}
+@media(max-width:700px){ul.pau>li{grid-template-columns:minmax(0,1fr)}ul.pau .pon{flex-direction:row;flex-wrap:wrap;gap:2px 14px}ul.pau.sub{margin-left:12px}}

@@ -10,12 +10,13 @@ Web: https://ilanwaters.github.io/traduint-textos-classics/
 ```
 index.html            pàgina base: capçalera, menú i la llista de scripts
 css/estils.css        estils
-js/registre.js        crea TEXTS, FITXES, LLICONS, ENTRADES, CATEGORIES, HISTORIES, TAULES, ETIMS i EXPRESSIONS (es carrega primer)
+js/registre.js        crea TEXTS, FITXES, LLICONS, ENTRADES, CATEGORIES, HISTORIES, TAULES, ETIMS, EXPRESSIONS i PAU (es carrega primer)
 js/motor.js           dibuixa les pantalles; no cal tocar-lo per afegir textos
 fitxes/gramatica.js   fitxes de gramàtica (claus g-…)
 taules/*.js           taules de consulta de morfologia, una per llengua (llati.js; més endavant, grec.js)
 etims/*.js            ètims, un fitxer per llengua (llati.js, grec.js)
 expressions/*.js      expressions llatines (llati.js)
+pau/*.js              «Què entra a la PAU»: resum de les orientacions oficials, un per llengua (llati.js, grec.js)
 cultura/*.js          entrades del Diccionari de cultura (un fitxer per entrada)
 cultura/categories.js categories del Diccionari, amb la seva introducció
 historia/*.js         guies d'història (un fitxer per història: roma.js, grecia.js)
@@ -26,6 +27,7 @@ llicons/llati/*.js    lliçons de la Gramàtica llatina
 llicons/grec/*.js     lliçons de la Gramàtica grega
 llicons/metode.js     pàgina «El mètode»
 llicons/sobre.js      pàgina «Qui som i per què»
+docs/                 orientacions oficials de la PAU (orientacions-pau-llati.pdf, orientacions-pau-grec.pdf); les versions anteriors, a docs/arxiu/
 PENDENT.md            feina pendent
 ```
 
@@ -60,12 +62,13 @@ Les pàgines generals tenen un menú lateral. Al mòbil, el menú s'obre amb el 
 | `#taules-llati` | Taules de consulta de llatí (contingut a `taules/llati.js`); `#taules-grec` quan hi hagi `taules/grec.js` |
 | `#etims-llati`, `#etims-grec` | Ètims (contingut a `etims/*.js`) |
 | `#expressions-llati` | Expressions llatines (contingut a `expressions/llati.js`) |
+| `#pau-llati`, `#pau-grec` | Què entra a la PAU (contingut a `pau/*.js`) |
 | `#sobre` | Qui som i per què (contingut a `llicons/sobre.js`) |
 | `#<id del text>` | Un text |
 
 ## Orientació per a qui arriba sol
 
-- **Portada: «Per on començo?».** Tres targetes abans de la llista de textos: «Preparo la PAU» (porta a `#metode`), «No he fet mai llatí ni grec» (porta a la primera lliçó de la Introducció de cada llengua) i «M'interessa la història» (porta a `#historia-roma`).
+- **Portada: «Per on començo?».** Tres targetes abans de la llista de textos: «Preparo la PAU» (primer, l'enllaç «Què entra a la PAU: el resum de les orientacions oficials (llatí, grec)»; després, el botó que porta a `#metode`), «No he fet mai llatí ni grec» (porta a la primera lliçó de la Introducció de cada llengua) i «M'interessa la història» (porta a `#historia-roma`).
 - **«Següent», al final de cada pàgina** (es calcula sol, no cal escriure'l):
   - lliçó: la lliçó següent, en l'ordre del menú (apartat i `ordre`); a l'última lliçó de cada apartat, a més, «Ara posa-ho en pràctica» amb el text `recomanat` de la llengua;
   - «El mètode»: «Tradueix el teu primer text», amb el text recomanat de llatí i el de grec;
@@ -165,8 +168,8 @@ registraTaules("Llatí", [              // "Llatí" o "Grec": la llengua dels te
 
 Bloc 2 del marc curricular (Plurilingüisme). A cada gramàtica, l'apartat «Lèxic» del menú porta:
 
-- **Ètims** (`#etims-llati`, `#etims-grec`): tota la llista en fitxes petites, per ordre alfabètic, amb un cercador que troba per l'ètim o per una paraula catalana («agricultura» → *ager* i *colo*). Compara sense accents, esperits ni majúscules; en llatí, *u* = *v* i *i* = *j*; en grec, també troba per la clau transcrita («anthropos»). Una línia d'introducció a dalt; a la de grec, l'enllaç a «Com passa el grec al català».
-- **Expressions llatines** (`#expressions-llati`, només llatí): igual, amb cercador.
+- **Ètims** (`#etims-llati`, `#etims-grec`): tota la llista en fitxes petites, per ordre alfabètic, amb un cercador que troba per l'ètim o per una paraula catalana («agricultura» → *ager* i *colo*). Compara sense accents, esperits ni majúscules; en llatí, *u* = *v* i *i* = *j*; en grec, també troba per la clau transcrita («anthropos»). Una línia d'introducció a dalt, que enllaça a «Què entra a la PAU» (`#pau-llati` o `#pau-grec`); a la de grec, a més, l'enllaç a «Com passa el grec al català».
+- **Expressions llatines** (`#expressions-llati`, només llatí): igual, amb cercador; la introducció també enllaça a `#pau-llati`.
 - **Com passa el grec al català** (`llicons/grec/transcripcio.js`, només grec): una lliçó breu amb la transcripció (θ → t, φ → f, χ → c/qu, υ → i, αι → e, esperit aspre → h…), amb exemples de la llista.
 
 ### Ètims
@@ -193,14 +196,14 @@ registraEtims("Grec", [
 ```
 
 - **Llatí** (`etims/llati.js`): l'Annex 1 de les orientacions de la PAU (`docs/orientacions-pau-llati.pdf`), copiat tal com és: no s'hi afegeix ni se'n treu cap ètim ni cap derivat. Té `lemes` quan l'ètim té més d'una paraula (*concilium / consilium*, *filius, filia*, *magister, magistra*).
-- **Grec** (`etims/grec.js`): no és oficial. Base: `docs/etims-grecs-ca.txt`; s'hi afegeixen els ètims i els exemples de `docs/etims-grecs.txt` (en castellà) que hi faltaven, passats al català, i, com a complement, els de `docs/grec-etimologia.pdf` i `docs/etimologia-i-lexic.pdf`. Aquestes quatre llistes són d'altres professors: es fan servir per treballar, però no es publiquen (són a `.gitignore`, com `docs/examens/`). Les orientacions oficials de la PAU sí que són al repositori. Els ètims amb `font: "afegit"` (κράτος, ἐπί, κέντρον, ἀγών, στόμα) no surten a cap llista: hi són perquè els demanen les preguntes d'etimologia dels textos. Els mots porten l'enunciat complet (genitiu i article; adjectius amb les terminacions), com al lèxic dels textos.
+- **Grec** (`etims/grec.js`): no és oficial. Base: `docs/etims-grecs-ca.txt`; s'hi afegeixen els ètims i els exemples de `docs/etims-grecs.txt` (en castellà) que hi faltaven, passats al català, i, com a complement, els de `docs/grec-etimologia.pdf` i `docs/etimologia-i-lexic.pdf`. Aquestes quatre llistes són d'altres professors: es fan servir per treballar, però no es publiquen (són a `.gitignore`, com `docs/examens/`). Les orientacions oficials de la PAU sí que són al repositori. Els ètims amb `font: "afegit"` (κράτος, ἐπί, κέντρον, ἀγών, στόμα, φημί, λύκος, σύν, δίκη, ὄρνις, οὖς, ἀκούω, ἀπό) no surten a cap llista: hi són perquè els demanen les preguntes d'etimologia dels textos. Els mots porten l'enunciat complet (genitiu i article; adjectius amb les terminacions), com al lèxic dels textos.
 - **Exemples al DIEC.** Tots els exemples catalans dels ètims grecs han de ser al DIEC o, si són termes científics o tècnics, al TERMCAT (Cercaterm). Es poden donar en femení o com a nom quan l'entrada és l'adjectiu: *fonètica*, *tècnica*. Els noms propis van al camp `noms`, només si són la forma catalana establerta i aclareixen l'ètim (*Aristòtil*, *Mesopotàmia*).
 
 **Enllaços des dels textos.** Al 📖 Lèxic i al «Vocabulari de la frase» de cada graella, al costat de l'enunciat, surt una etiqueta discreta («ètim») que obre la fitxa de l'ètim en una finestra emergent; si n'hi ha més d'un, cada etiqueta porta el nom de l'ètim. Des de la finestra, «Tots els ètims» porta a la pàgina de la llengua.
 
 - **Automàtic**: si el lema (la primera paraula de l'enunciat) coincideix amb un ètim, sense accents ni esperits. Si coincideix amb més d'un (*lego*), es queda el que comparteix una altra forma de l'enunciat (*legi*, *lectum*).
 - **Manual**: per als compostos i derivats, que no es troben sols, la tercera posició de l'entrada de `vocab` porta les claus: `["Ἀρίστιππος, -ου ὁ","Aristip",["e-aristos","e-hippos"]]`. Si hi és, substitueix la cerca automàtica.
-- **Preguntes d'etimologia**: el camp `etims` de la pregunta (vegeu «Preguntes d'examen»). Ara el porten Aristip A.4 i Ícar 2.1 i 2.2.
+- **Preguntes d'etimologia**: el camp `etims` de la pregunta (vegeu «Preguntes d'examen»). Ara el porten Aristip A.4, Ícar 2.1 i 2.2, i les preguntes 4.1 i 4.2 del Llop i el lleó i d'Odisseu i les sirenes.
 
 ### Expressions
 
@@ -216,6 +219,30 @@ registraExpressions("Llatí", [
     sentit: "Persona de tota confiança…" }  // sentit actual (admet <i>); si hi ha una llegenda, es diu
 ]);
 ```
+
+## Què entra a la PAU
+
+`#pau-llati` i `#pau-grec`: el resum de les orientacions oficials de la PAU de cada llengua, per blocs, en punts breus i fidels al document (no s'hi afegeix res que no hi sigui). Al costat de cada punt, els enllaços a les pàgines de la web que el treballen; si no n'hi ha cap, «Properament». És la primera entrada de l'apartat «Les construccions de la PAU» de cada gramàtica, i s'hi arriba també des de la portada i des de les pàgines de Lèxic.
+
+- **Llatí** (`pau/llati.js`): `docs/orientacions-pau-llati.pdf` (PAU 2027, curs 2026-27), amb l'Annex 3 (monuments) i les lectures obligatòries. La versió del curs 2025-26 és a `docs/arxiu/orientacions-pau-llati-26.pdf`: només canvien els anys, les lectures (que ara són només per a la PAU 2027) i la zona 19 de l'equip; els annexos 1, 2 i 3 són idèntics. De moment, la font enllaça només a la pàgina general del Canal Universitats.
+- **Grec** (`pau/grec.js`): `docs/orientacions-pau-grec.pdf` (curs 2026-27), amb les lectures obligatòries (*Odissea*, *Medea*, *Els núvols*). La font enllaça al PDF oficial i a la pàgina general del Canal Universitats.
+
+```js
+registraPau("Llatí", {
+  materia: "Llengua i Cultura Llatines",
+  curs: "2026-27",
+  font: [["https://universitats.gencat.cat", "Canal Universitats (Generalitat de Catalunya)"]],  // [adreça, nom], …
+  blocs: [
+    { titol: "Bloc 1. La llengua llatina", punts: [
+      { t: "Sintaxi de l'oració simple.", on: ["llati-verb"] },   // t admet <i>
+      { t: "Preposicions i conjuncions més habituals.", on: [] },  // sense enllaços: «Properament»
+      { t: "Literatura: principals gèneres i autors llatins.", sub: [ /* punts */ ] }  // subpunts
+    ]}
+  ]
+});
+```
+
+`on` porta adreces sense `#`: lliçons (`llati-relatiu`), textos (`dedal`), `metode`, `textos-llati`, `taules-llati`, `etims-grec`, `expressions-llati`, entrades de Cultura (`cultura-dedal`) i èpoques de les guies (`historia-roma-august`). El nom de l'enllaç surt sol (el títol de la pàgina), i una adreça que encara no existeix no es mostra: quan es fa la pàgina, l'enllaç apareix sol.
 
 ## Diccionari de cultura
 

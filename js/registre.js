@@ -1,5 +1,5 @@
 /* Registre de textos, fitxes, lliçons, entrades del Diccionari de cultura, guies d'història, taules de consulta, ètims i expressions. Es carrega abans que tota la resta. */
-const TEXTS=[],FITXES={},LLICONS=[],ENTRADES={},CATEGORIES=[],HISTORIES=[],TAULES={},ETIMS={},EXPRESSIONS={};
+const TEXTS=[],FITXES={},LLICONS=[],ENTRADES={},CATEGORIES=[],HISTORIES=[],TAULES={},ETIMS={},EXPRESSIONS={},PAU={};
 function registraText(t){TEXTS.push(t)}
 /* Les fitxes de cultura antigues (clau c-…, k:"c") es converteixen en entrades del Diccionari
    si no n'hi ha cap amb el mateix id. Les de gramàtica (g-…) continuen sent fitxes. */
@@ -15,3 +15,5 @@ function registraTaules(llengua,t){(TAULES[llengua]=TAULES[llengua]||[]).push(..
 /* Lèxic (etims/*.js i expressions/*.js): una llista per llengua. */
 function registraEtims(llengua,e){(ETIMS[llengua]=ETIMS[llengua]||[]).push(...e)}
 function registraExpressions(llengua,e){(EXPRESSIONS[llengua]=EXPRESSIONS[llengua]||[]).push(...e)}
+/* Què entra a la PAU (pau/*.js): el resum de les orientacions oficials, un per llengua. */
+function registraPau(llengua,p){PAU[llengua]=p}
