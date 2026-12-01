@@ -23,17 +23,17 @@ registraFitxes({
   "g-perfpas": {
     k: "g",
     t: "El perfet passiu",
-    h: "<p>Participi perfet + present de <i>sum</i>: <i>conclusus est</i> = «va ser tancat».</p><p>El participi concorda amb el subjecte, i per això ajuda a trobar-lo quan no hi és.</p>"
+    h: "<p>Participi perfet + present de <i>sum</i>: <i>conclusus est</i> = «va ser tancat».</p><p>El participi concorda amb el subjecte, i per això ajuda a trobar-lo quan no hi és.</p><p class=\"tmore\">Més a la lliçó: <a href=\"#llati-participi\" data-close=\"1\">El participi</a> · <a href=\"#llati-passiva\" data-close=\"1\">La passiva i els deponents</a></p>"
   },
   "g-ablabs": {
     k: "g",
     t: "L'ablatiu absolut",
-    h: "<h3>Què és</h3><p>Un nom (o pronom) i un participi, tots dos en <b>ablatiu</b>, que formen un bloc independent: no fan de subjecte ni de complement del verb principal. Equival a una subordinada circumstancial.</p>\n<h3>Com reconèixer-lo</h3><ol class=\"notes\"><li>Hi ha un <b>participi en ablatiu</b> (<i>cognitā, calefactā, regnante</i>).</li><li>Hi ha un <b>nom en ablatiu</b> que hi concorda (<i>re, cerā</i>).</li><li>El bloc no depèn de cap preposició ni del verb principal, i sovint va entre comes.</li></ol>\n<h3>Tipus</h3><table class=\"t\"><tr><th>Participi</th><th>Exemple</th><th>Valor</th></tr><tr><td>Perfet</td><td><i>urbe captā</i><br>«presa la ciutat»</td><td>Anterior i passiu</td></tr><tr><td>Present</td><td><i>Caesare regnante</i><br>«regnant Cèsar»</td><td>Simultani i actiu</td></tr><tr><td>Sense participi</td><td><i>Cicerone consule</i><br>«sent Ciceró cònsol»</td><td>S'hi sobreentén «ser»</td></tr></table>\n<h3>Com traduir-lo</h3><ol class=\"notes\"><li><b>Literal, amb participi:</b> «coneguda la cosa», «escalfada la cera».</li><li><b>Amb gerundi:</b> «havent-se escalfat la cera».</li><li><b>Amb una subordinada</b>, segons el context: temporal (<i>quan, després que, mentre</i>), causal (<i>com que, perquè</i>) o concessiva (<i>encara que</i>). És la traducció més natural: «quan se'n va assabentar», «quan el sol va fondre la cera».</li></ol>\n<p>Si el participi és passiu, l'agent va amb <i>a, ab</i> + ablatiu: <i>a sole cerā calefactā</i>, «escalfada la cera pel sol».</p>\n<h3>Truc per entendre'l</h3><p>Passa'l a frase independent: posa el nom i el participi en nominatiu i afegeix <i>est</i>. <i>Re cognitā</i> → <i>res cognita est</i>, «el fet va ser conegut».</p>"
+    h: "<h3>Què és</h3><p>Un nom (o pronom) i un participi, tots dos en <b>ablatiu</b>, que formen un bloc independent: no fan de subjecte ni de complement del verb principal. Equival a una subordinada circumstancial.</p>\n<h3>Com reconèixer-lo</h3><ol class=\"notes\"><li>Hi ha un <b>participi en ablatiu</b> (<i>cognitā, calefactā, regnante</i>).</li><li>Hi ha un <b>nom en ablatiu</b> que hi concorda (<i>re, cerā</i>).</li><li>El bloc no depèn de cap preposició ni del verb principal, i sovint va entre comes.</li></ol>\n<h3>Tipus</h3><table class=\"t\"><tr><th>Participi</th><th>Exemple</th><th>Valor</th></tr><tr><td>Perfet</td><td><i>urbe captā</i><br>«presa la ciutat»</td><td>Anterior i passiu</td></tr><tr><td>Present</td><td><i>Caesare regnante</i><br>«regnant Cèsar»</td><td>Simultani i actiu</td></tr><tr><td>Sense participi</td><td><i>Cicerone consule</i><br>«sent Ciceró cònsol»</td><td>S'hi sobreentén «ser»</td></tr></table>\n<h3>Com traduir-lo</h3><ol class=\"notes\"><li><b>Literal, amb participi:</b> «coneguda la cosa», «escalfada la cera».</li><li><b>Amb gerundi:</b> «havent-se escalfat la cera».</li><li><b>Amb una subordinada</b>, segons el context: temporal (<i>quan, després que, mentre</i>), causal (<i>com que, perquè</i>) o concessiva (<i>encara que</i>). És la traducció més natural: «quan se'n va assabentar», «quan el sol va fondre la cera».</li></ol>\n<p>Si el participi és passiu, l'agent va amb <i>a, ab</i> + ablatiu: <i>a sole cerā calefactā</i>, «escalfada la cera pel sol».</p>\n<h3>Truc per entendre'l</h3><p>Passa'l a frase independent: posa el nom i el participi en nominatiu i afegeix <i>est</i>. <i>Re cognitā</i> → <i>res cognita est</i>, «el fet va ser conegut».</p><p class=\"tmore\">Més a la lliçó: <a href=\"#llati-participis\" data-close=\"1\">Participis: concertat i ablatiu absolut</a></p>"
   },
   "g-partconc": {
     k: "g",
     t: "El participi concertat",
-    h: "<p>Un participi que concorda en cas, nombre i gènere amb un nom de la frase: <i>Icarus … volans</i>.</p><p>El participi de present expressa una acció simultània: «volant», «mentre volava», «com que volava».</p>"
+    h: "<p>Un participi que concorda en cas, nombre i gènere amb un nom de la frase: <i>Icarus … volans</i>.</p><p>El participi de present expressa una acció simultània: «volant», «mentre volava», «com que volava».</p><p class=\"tmore\">Més a la lliçó: <a href=\"#llati-participis\" data-close=\"1\">Participis: concertat i ablatiu absolut</a></p>"
   },
   "g-compostos": {
     k: "g",
@@ -63,7 +63,7 @@ registraFitxes({
   "g-deponent": {
     k: "g",
     t: "Verbs deponents",
-    h: "<p>Tenen forma passiva però significat actiu: <i>sequor</i>, «segueixo»; <i>secutus sum</i>, «vaig seguir».</p><p>A l'enunciat ja es veu: <i>sequor, -eris, -i, secutus sum</i>. No tradueixis mai un deponent en passiva.</p>"
+    h: "<p>Tenen forma passiva però significat actiu: <i>sequor</i>, «segueixo»; <i>secutus sum</i>, «vaig seguir».</p><p>A l'enunciat ja es veu: <i>sequor, -eris, -i, secutus sum</i>. No tradueixis mai un deponent en passiva.</p><p class=\"tmore\">Més a la lliçó: <a href=\"#llati-passiva\" data-close=\"1\">La passiva i els deponents</a></p>"
   },
   "g-acext": {
     k: "g",

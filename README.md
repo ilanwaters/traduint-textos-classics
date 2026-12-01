@@ -88,7 +88,9 @@ Els nivells són els mateixos per a les dues llengües (els noms són a `NIVELLS
 2. Temps i veus
 3. Les construccions de la PAU
 
-Per afegir una lliçó nova, crea el fitxer i afegeix-ne la línia a `index.html`, al bloc de lliçons. El menú es fa sol a partir de `llengua`, `nivell` i `ordre`. Ara mateix tenen contingut «Veu mitjana i passiva» (grec) i les dues lliçons de diccionari; les altres diuen «Properament».
+Per afegir una lliçó nova, crea el fitxer i afegeix-ne la línia a `index.html`, al bloc de lliçons. El menú es fa sol a partir de `llengua`, `nivell` i `ordre`. Ara mateix tenen contingut «Veu mitjana i passiva» (grec), les dues lliçons de diccionari i, en llatí, «El participi» (`#llati-participi`, nivell 2, ordre 2), «La passiva i els deponents» (`#llati-passiva`, nivell 2, ordre 3) i «Participis: concertat i ablatiu absolut» (`#llati-participis`, nivell 3); les altres diuen «Properament».
+
+**Enllaços entre lliçons i fitxes.** Les lliçons s'enllacen entre elles amb `<a href="#<id>">` i amb les Taules amb `data-taula` (vegeu «Taules de consulta»). Una fitxa de gramàtica pot acabar amb `<p class="tmore">Més a la lliçó: <a href="#llati-passiva" data-close="1">…</a></p>`: `data-close` tanca la finestra abans d'anar-hi. Ara el porten `g-perfpas` (El participi i La passiva), `g-deponent` (La passiva), `g-partconc` i `g-ablabs` (Participis: concertat i ablatiu absolut).
 
 **Explicacions llargues (ⓘ).** Dins de l'`html`, un `<div class="mes" data-t="Més sobre l'enunciat">…</div>` no es veu: la seva icona ⓘ surt al final del títol `<h3>` anterior i, en clicar-la, s'hi desplega a sota. `data-t` és el text de la icona (si no n'hi ha, «Més explicació»). Posa'l darrere del contingut breu de cada apartat.
 
