@@ -5,7 +5,10 @@
 registraPau("Llatí", {
   materia: "Llengua i Cultura Llatines",
   curs: "2026-27",
-  font: [["https://universitats.gencat.cat", "Canal Universitats (Generalitat de Catalunya)"]],
+  font: [
+    ["https://universitats.gencat.cat/web/.content/01_acces_i_admissio/proves-acces-PAU-PAP/ambits/llati/02.-PAU27.-Orientacions-examen-de-Llengua-i-cultura-llatines.pdf", "Orientacions (PDF)"],
+    ["https://universitats.gencat.cat", "Canal Universitats (Generalitat de Catalunya)"]
+  ],
   blocs: [
     { titol: "Bloc 1. La llengua llatina", punts: [
       { t: "Característiques d'una llengua flexiva. Nocions bàsiques de fonètica i de prosòdia.", on: ["llati-ordre"] },

@@ -404,3 +404,4 @@ ul.pau .pon{display:flex;flex-direction:column;gap:2px;font-size:15px}ul.pau .po
 ul.pau .prop{color:var(--mut);font-size:14px;font-style:italic}
 ul.pau.sub{grid-column:1/-1;margin:4px 0 0 18px}ul.pau.sub>li{padding:6px 0;border-top:1px dashed var(--line)}
 @media(max-width:700px){ul.pau>li{grid-template-columns:minmax(0,1fr)}ul.pau .pon{flex-direction:row;flex-wrap:wrap;gap:2px 14px}ul.pau.sub{margin-left:12px}}
+.cimg figcaption a{color:var(--blu);text-underline-offset:2px}

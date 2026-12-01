@@ -3,7 +3,6 @@
 ## Orientacions de la PAU
 
 - Quan es publiquin les orientacions de llatí del curs 2027-28, actualitzar `docs/orientacions-pau-llati.pdf` (l'antic, a `docs/arxiu/`), `#pau-llati` (`pau/llati.js`) i, si cal, l'Annex 1 (`etims/llati.js`) i l'Annex 2 (`expressions/llati.js`).
-- Posar a `pau/llati.js` l'enllaç directe al PDF oficial de llatí, al costat de la pàgina general del Canal Universitats.
 
 ## Taules de consulta de grec
 

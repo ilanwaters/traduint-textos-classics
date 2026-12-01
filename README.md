@@ -224,7 +224,7 @@ registraExpressions("Llatí", [
 
 `#pau-llati` i `#pau-grec`: el resum de les orientacions oficials de la PAU de cada llengua, per blocs, en punts breus i fidels al document (no s'hi afegeix res que no hi sigui). Al costat de cada punt, els enllaços a les pàgines de la web que el treballen; si no n'hi ha cap, «Properament». És la primera entrada de l'apartat «Les construccions de la PAU» de cada gramàtica, i s'hi arriba també des de la portada i des de les pàgines de Lèxic.
 
-- **Llatí** (`pau/llati.js`): `docs/orientacions-pau-llati.pdf` (PAU 2027, curs 2026-27), amb l'Annex 3 (monuments) i les lectures obligatòries. La versió del curs 2025-26 és a `docs/arxiu/orientacions-pau-llati-26.pdf`: només canvien els anys, les lectures (que ara són només per a la PAU 2027) i la zona 19 de l'equip; els annexos 1, 2 i 3 són idèntics. De moment, la font enllaça només a la pàgina general del Canal Universitats.
+- **Llatí** (`pau/llati.js`): `docs/orientacions-pau-llati.pdf` (PAU 2027, curs 2026-27), amb l'Annex 3 (monuments) i les lectures obligatòries. La versió del curs 2025-26 és a `docs/arxiu/orientacions-pau-llati-26.pdf`: només canvien els anys, les lectures (que ara són només per a la PAU 2027) i la zona 19 de l'equip; els annexos 1, 2 i 3 són idèntics. La font enllaça al PDF oficial i a la pàgina general del Canal Universitats.
 - **Grec** (`pau/grec.js`): `docs/orientacions-pau-grec.pdf` (curs 2026-27), amb les lectures obligatòries (*Odissea*, *Medea*, *Els núvols*). La font enllaça al PDF oficial i a la pàgina general del Canal Universitats.
 
 ```js
