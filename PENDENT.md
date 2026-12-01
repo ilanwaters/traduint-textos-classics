@@ -1,5 +1,9 @@
 # Pendent
 
+## Taules de consulta de grec
+
+`taules/grec.js` amb el mateix format que `taules/llati.js` (vegeu README.md, «Taules de consulta»): article, 1a, 2a i 3a declinació, adjectius, pronoms (αὐτός, οὗτος, ὅς) i verb (desinències, augment, marques de temps, εἰμί, participis). Quan hi sigui, el botó 📋 Taules sortirà sol als textos de grec.
+
 ## Versió en castellà
 
 Objectiu: que la web es pugui fer servir en català o en castellà, amb un selector «CA / ES» a la capçalera.

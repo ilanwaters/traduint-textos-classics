@@ -220,7 +220,7 @@ function genMenu(cur){CURT=null;nav.hidden=false;nav.classList.add("gen");nav.cl
  /* Dins de Cultura, «Història» és un subgrup: les guies (historia/*.js) i la categoria del Diccionari. */
  const hist=grp("Cultura-historia","mn","Història",HISTORIES.map(h=>it("historia-"+h.id,h.titol)).join("")+it("cultura-cat-historia","Personatges i fets (A–Z)"),cur.startsWith("historia")||cur=="cultura-cat-historia");
  nav.innerHTML=`<button class="menubtn" aria-expanded="false" data-menu="1">Menú</button><div class="genlist">`+it("","Inici")+it("textos","Textos")+it("metode","El mètode")+
-  LANGS.map(lang).join("")+
+  LANGS.map(lang).join("")+taulesMenu(it,grp,cur)+
   grp("Cultura","mg","Cultura",it("cultura","Totes les entrades (A–Z)")+it("cultura-mapa","Mapa dels textos")+CATEGORIES.map(c=>c.id=="historia"?hist:it("cultura-cat-"+c.id,c.nom)).join(""),cur.startsWith("cultura")||cur.startsWith("historia"))+
   it("sobre",sb?sb.titol:"Qui som i per què")+`</div>`}
 function home(){genMenu("");
@@ -330,6 +330,7 @@ function route(){endTour();const id=(location.hash||"").slice(1),T=TEXTS.find(t=
  if(id=="textos"||id.startsWith("textos-")){const l=LANGS.find(x=>"textos-"+slug(x)==id);index(l);return}
  if(id=="metode"){metode();return}
  if(id=="sobre"){sobre();return}
+ if(id.startsWith("taules-")){const l=LANGS.find(x=>"taules-"+slug(x)==id);if(l&&hasTau(l)){taulesPage(l);return}}
  if(id=="cultura"){cultIndex();return}
  if(id=="cultura-mapa"){cultMapa();return}
  if(id.startsWith("cultura-cat-")){const c=CATEGORIES.find(x=>"cultura-cat-"+x.id==id);if(c){cultCat(c);return}}
@@ -338,7 +339,7 @@ function route(){endTour();const id=(location.hash||"").slice(1),T=TEXTS.find(t=
  const Ll=LLICONS.find(x=>x.id==id);if(Ll){llico(Ll);return}
  if(!T){home();return}
  if(CURT!==T){load(T);document.getElementById("h1").textContent=T.title;document.getElementById("sub").textContent="";
-  document.getElementById("brand").innerHTML=`<a href="#" data-home="1" style="color:inherit">Inici</a>${hasLex()?LEXBTN("lexhd"):""}<button class="howhd" data-tour="1">Com funciona?</button>`;nav.hidden=false;nav.classList.remove("gen","open");
+  document.getElementById("brand").innerHTML=`<a href="#" data-home="1" style="color:inherit">Inici</a><span class="hdt"><button class="howhd" data-tour="1">Com funciona?</button>${hasLex()?LEXBTN("lexhd"):""}${hasTauT()?TAUBTN("lexhd"):""}</span>`;nav.hidden=false;nav.classList.remove("gen","open");
   if(!tourSeen())setTimeout(()=>{if(CURT===T)startTour()},400)}
  render()}
 window.addEventListener("hashchange",route);
@@ -387,7 +388,7 @@ function endTour(restore){const T=TOUR;if(!T)return;TOUR=null;removeEventListene
  if(restore&&CURT){st.step=T.back.step;st.seen=T.back.seen;render();try{window.scrollTo(0,0)}catch(e){}}}
 function render(){
  document.getElementById("layout").classList.add("side");
- let g=false;nav.innerHTML=STEPS.map((s,i)=>{const fr=s[0].startsWith("Frase ");let pre="";if(fr&&!g){g=true;pre=`<span class="grp">6. Graelles</span>`}if(i==1&&hasLex())pre=LEXBTN("lex");
+ let g=false;nav.innerHTML=STEPS.map((s,i)=>{const fr=s[0].startsWith("Frase ");let pre="";if(fr&&!g){g=true;pre=`<span class="grp">6. Graelles</span>`}if(i==1)pre=(hasLex()?LEXBTN("lex"):"")+(hasTauT()?TAUBTN("lex"):"");
   return pre+`<button class="${i==st.step?"cur":""} ${st.seen.has(i)?"seen":""} ${fr?"sub":""}" data-go="${i}">${fr?`<span class="fw">Frase </span>`+s[0].replace("Frase ",""):s[0]}${fr?`<small>${esc(UNITS[i-7].type[1])}</small>`:""}</button>`}).join("")+`<button class="howbtn" data-tour="1">Com funciona?</button>`;
  const NX=nextText(CURT);
  const last=st.step==STEPS.length-1;
@@ -405,6 +406,11 @@ document.addEventListener("click",e=>{
  const g=e.target.closest("[data-go]");if(g){e.preventDefault();go(+g.dataset.go);return}
  const inf=e.target.closest("[data-info]");if(inf){openInfo(inf.dataset.info);return}
  const lx=e.target.closest("[data-lex]");if(lx){openLex();return}
+ const tu=e.target.closest("[data-tau]");if(tu){openTaules(CURT.lang);return}
+ const ta=e.target.closest("[data-taula]");if(ta){e.preventDefault();const [s,tid]=ta.dataset.taula.split(":"),l=LANGS.find(x=>slug(x)==s);if(!hasTau(l))return;
+  if(MCUR&&modal.classList.contains("open")&&ta.closest("#mbox"))MSTACK.push(MCUR);openTaules(l,null,tid);return}
+ const tbb=e.target.closest("[data-tb]");if(tbb){tauBloc(tbb);return}
+ const ti=e.target.closest("[data-ti]");if(ti){const x=ti.closest(".tbw").querySelector(`[data-tio="${ti.dataset.ti}"]`);x.hidden=!x.hidden;ti.setAttribute("aria-expanded",!x.hidden);return}
  const bk=e.target.closest("[data-back]");if(bk){const back=MSTACK.pop();if(back)back();return}
  const vb=e.target.closest("[data-w]");if(vb){const [vi,vj]=vb.dataset.w.split(":").map(Number);openWord(vi,vj);return}
  const f=e.target.closest("[data-f]");if(f){if(MCUR&&modal.classList.contains("open")&&f.closest("#mbox"))MSTACK.push(MCUR);openF(f.dataset.f);return}
@@ -425,7 +431,7 @@ function fitxaHTML(id,sub){const H=sub?"h3":"h2";
 let MSTACK=[],MCUR=null;
 function showModal(cls,html,full,again){modal.classList.toggle("vfull",!!full);mbox.className="box "+cls;MCUR=again;
  mbox.innerHTML=`${MSTACK.length?`<button class="btn mback" data-back="1">← Enrere</button>`:""}${html}<div class="btns"><button class="btn" data-close="1">Tanca</button></div>`;
- modal.classList.add("open");mbox.scrollTop=0;(mbox.querySelector("[data-back]")||mbox.querySelector("[data-close]")).focus()}
+ modal.classList.add("open");mbox.scrollTop=0;(mbox.querySelector("[data-back]")||mbox.querySelector("[data-close]")).focus({preventScroll:true})}
 function openF(id){const h=fitxaHTML(id,false);if(!h)return;const c=id.startsWith("c-")||(FITXES[id]&&FITXES[id].k=="c");showModal(c?"c":"g",h,false,()=>openF(id))}
 /* Lèxic del text: tot el vocab en un popup, ordenat i amb cercador. No canvia de pas: en tancar, l'alumne és on era. */
 const hasLex=()=>!!(CURT&&VOCAB&&VOCAB.length);
@@ -440,6 +446,35 @@ function openLex(){if(!hasLex())return;
 mbox.addEventListener("input",e=>{if(e.target.id!="lexq")return;const q=norm(e.target.value).trim();let n=0;
  mbox.querySelectorAll(".lexl>div").forEach(d=>{const ok=!q||d.dataset.s.includes(q);d.hidden=!ok;if(ok)n++});
  document.getElementById("lexn").textContent=`${n} ${n==1?"paraula":"paraules"}`;document.getElementById("lex0").hidden=n>0});
+/* ---- Taules de consulta (taules/*.js) ----
+   Una sola funció (taulesHTML) les pinta a la finestra «📋 Taules» dels textos i a la pàgina #taules-<llengua>.
+   A dalt, la tria de bloc; a sota, les taules del bloc, cadascuna amb el seu ⓘ (es desplega sota el títol). */
+const TBLOCS=[["noms","Noms"],["adjectius","Adjectius"],["pronoms","Pronoms"],["verb","Verb"]],TBLOC={};
+const hasTau=l=>!!(l&&TAULES[l]&&TAULES[l].length),hasTauT=()=>!!(CURT&&hasTau(CURT.lang));
+const TAUBTN=cls=>`<button class="${cls}" data-tau="1" aria-haspopup="dialog">📋 Taules</button>`;
+const tiBtn=(k,lbl)=>`<button class="info" data-ti="${k}" aria-expanded="false" aria-label="${lbl}" title="${lbl}"><span aria-hidden="true">i</span></button>`;
+const TGEN=`<p>Són per consultar mentre tradueixes, no per memoritzar: busca la terminació que tens al text i mira quines opcions té.</p><p>L'arrel surt en <span class="ta">gris</span> i la terminació en negre. En <b>negreta</b>, les terminacions traïdores: les que poden ser més d'un cas, nombre o forma. Quan en trobis una, no triïs a l'atzar: mira la concordança (quin nom o adjectiu l'acompanya), el verb (singular o plural), les preposicions i el sentit. Cada taula té el seu ⓘ amb trucs.</p>`;
+function taulesHTML(l,bloc){const T=TAULES[l]||[],B=TBLOCS.filter(([b])=>T.some(t=>t.bloc==b));
+ if(!B.some(([b])=>b==bloc))bloc=B[0][0];TBLOC[l]=bloc;
+ return `<div class="tbar"><div class="seg" role="group" aria-label="Bloc">${B.map(([b,n])=>`<button data-tb="${b}" class="${b==bloc?"on":""}" aria-pressed="${b==bloc}">${n}</button>`).join("")}</div>${tiBtn("gen","Com es llegeixen les taules")}</div>
+ <div class="tinfo" data-tio="gen" hidden>${TGEN}</div>
+ ${T.filter(t=>t.bloc==bloc).map(t=>`<section class="taula" data-tid="${t.id}"><h3>${t.titol}${t.info?tiBtn(t.id,"Trucs per reconèixer-les"):""}</h3>${t.info?`<div class="tinfo" data-tio="${t.id}" hidden>${t.info}</div>`:""}<div class="tsc">${t.html}</div></section>`).join("")}`}
+/* Canvi de bloc: es repinta només el contenidor; si la barra ja estava enganxada a dalt, es torna al principi de les taules. */
+function tauBloc(b){const w=b.closest(".tbw"),inM=!!w.closest("#mbox");w.innerHTML=taulesHTML(w.dataset.l,b.dataset.tb);
+ w.querySelector(`[data-tb="${b.dataset.tb}"]`).focus({preventScroll:true});
+ const top=w.getBoundingClientRect().top-(inM?mbox.getBoundingClientRect().top:0);
+ if(top<0){if(inM)mbox.scrollTop+=top;else try{window.scrollTo(0,window.scrollY+top)}catch(e){}}}
+/* Finestra emergent (com el Lèxic): no canvia de pas. tid: obre el bloc de la taula i hi baixa (enllaç des de les fitxes). */
+function openTaules(l,bloc,tid){if(!hasTau(l))return;const t=tid&&TAULES[l].find(x=>x.id==tid);if(t)bloc=t.bloc;
+ showModal("g lex tau",`<div class="kind">Taules de consulta · ${esc(l)}</div><div class="tbw" data-l="${esc(l)}">${taulesHTML(l,bloc||TBLOC[l])}</div>`,true,()=>openTaules(l,TBLOC[l]));
+ if(t){const s=mbox.querySelector(`[data-tid="${tid}"]`),bar=mbox.querySelector(".tbar");
+  mbox.scrollTop+=s.getBoundingClientRect().top-mbox.getBoundingClientRect().top-bar.offsetHeight-8}}
+function taulesPage(l){genMenu("taules-"+slug(l));setHead(HOMEA,"Taules de consulta",`${l} · noms, adjectius, pronoms i verb`);
+ panel.innerHTML=`<div class="tbw" data-l="${esc(l)}">${taulesHTML(l,TBLOC[l])}</div>`}
+/* Al menú lateral: un enllaç si només hi ha taules d'una llengua; un grup plegable si n'hi ha de més. */
+function taulesMenu(it,grp,cur){const L=LANGS.filter(hasTau);if(!L.length)return "";
+ if(L.length==1)return it("taules-"+slug(L[0]),"Taules de consulta");
+ return grp("Taules","mg","Taules de consulta",L.map(l=>it("taules-"+slug(l),l)).join(""),cur.startsWith("taules"))}
 /* Icona ⓘ: les explicacions dels passos no es veuen a la pàgina; s'obren en el popup. */
 const infoBtn=(k,sm)=>`<button class="info${sm?" sm":""}" data-info="${k}" aria-label="Explicació" title="Explicació"><span aria-hidden="true">i</span></button>`;
 const CLICKINFO="Les paraules <span class=\"vbt\">subratllades amb punts</span> es poden clicar: s'obre una finestra amb les peces del verb, la fitxa de gramàtica o l'entrada de cultura.";

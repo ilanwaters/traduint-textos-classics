@@ -10,9 +10,10 @@ Web: https://ilanwaters.github.io/traduint-textos-classics/
 ```
 index.html            pàgina base: capçalera, menú i la llista de scripts
 css/estils.css        estils
-js/registre.js        crea TEXTS, FITXES, LLICONS, ENTRADES i CATEGORIES (es carrega primer)
+js/registre.js        crea TEXTS, FITXES, LLICONS, ENTRADES, CATEGORIES, HISTORIES i TAULES (es carrega primer)
 js/motor.js           dibuixa les pantalles; no cal tocar-lo per afegir textos
 fitxes/gramatica.js   fitxes de gramàtica (claus g-…)
+taules/*.js           taules de consulta de morfologia, una per llengua (llati.js; més endavant, grec.js)
 cultura/*.js          entrades del Diccionari de cultura (un fitxer per entrada)
 cultura/categories.js categories del Diccionari, amb la seva introducció
 historia/*.js         guies d'història (un fitxer per història: roma.js, grecia.js)
@@ -52,6 +53,7 @@ Les pàgines generals tenen un menú lateral. Al mòbil, el menú s'obre amb el 
 | `#cultura-<id>` | Una entrada: `#cultura-dedal` |
 | `#historia-roma`, `#historia-grecia` | Guia d'història: línia del temps per èpoques |
 | `#historia-<història>-<època>` | Una època dins de la guia: `#historia-roma-puniques` |
+| `#taules-llati` | Taules de consulta de llatí (contingut a `taules/llati.js`); `#taules-grec` quan hi hagi `taules/grec.js` |
 | `#sobre` | Qui som i per què (contingut a `llicons/sobre.js`) |
 | `#<id del text>` | Un text |
 
@@ -88,6 +90,30 @@ Els nivells són els mateixos per a les dues llengües (els noms són a `NIVELLS
 Per afegir una lliçó nova, crea el fitxer i afegeix-ne la línia a `index.html`, al bloc de lliçons. El menú es fa sol a partir de `llengua`, `nivell` i `ordre`. Ara mateix totes les lliçons diuen «Properament».
 
 `llicons/metode.js` i `llicons/sobre.js` fan servir el mateix format amb `llengua: "general"`: no surten als grups del menú, sinó a les seves entrades fixes.
+
+## Taules de consulta
+
+Taules de morfologia per reconèixer formes mentre es tradueix, no per memoritzar (bloc 1 del marc curricular, Traducció). Hi ha un fitxer per llengua, `taules/llati.js`, que s'afegeix a `index.html` just després de les fitxes:
+
+```js
+registraTaules("Llatí", [              // "Llatí" o "Grec": la llengua dels textos on surten
+  { id: "decl4",                       // únic dins de la llengua; serveix per enllaçar-hi
+    bloc: "noms",                      // "noms", "adjectius", "pronoms" o "verb"
+    titol: "4a declinació: <i>exitus, -us</i> · <i>cornu, -us</i>", // admet <i>
+    html: `<table class="t">…</table>`,  // la taula, amb class="t" com a les fitxes
+    info: `<p>…</p>` }                 // trucs per desfer l'ambigüitat: surten en clicar la ⓘ del títol
+]);
+```
+
+- **Ordre.** Les taules surten en l'ordre del fitxer, agrupades per bloc. L'ordre i el nom dels blocs són a `TBLOCS`, a `js/motor.js`; un bloc sense taules no surt.
+- **Com s'escriuen.** A `taules/llati.js`, l'HTML es fa amb unes funcions petites del mateix fitxer, perquè els paradigmes no tinguin errors de còpia. Una forma s'escriu `"ros|am"` (arrel en gris, terminació en negre), `"ros|*ae"` (terminació traïdora, en negreta) o `"*haec"` (forma sencera traïdora). Dins d'una cel·la, les formes se separen amb `, ` o ` / `.
+- **Negreta = traïdora**: la terminació pot ser més d'un cas, nombre o forma (`-ae`, `-i`, `-is`, `-a`, `-us`, `-e`…). La ⓘ de cada taula explica com desfer el dubte (concordança, verb, preposicions, context). La ⓘ de la barra de blocs explica com es llegeixen les taules.
+- **On surten:**
+  - Als textos, el botó **📋 Taules**, als mateixos llocs que 📖 Lèxic (a la capçalera al mòbil i al menú de passos, just després de Lèxic). Obre una finestra emergent, com el Lèxic: no canvia de pas i, en tancar-la, l'alumne és on era. Mostra les taules de la llengua del text; si encara no n'hi ha (grec), el botó no surt.
+  - A la pàgina `#taules-<llengua>` (`#taules-llati`), al menú lateral com a «Taules de consulta». Si mai hi ha taules de més d'una llengua, l'entrada del menú es torna un grup plegable amb una línia per llengua.
+  - Totes dues fan servir les mateixes dades i la mateixa funció (`taulesHTML`, a `js/motor.js`): a dalt, la tria de bloc (Noms · Adjectius · Pronoms · Verb); a sota, les taules del bloc. El bloc triat es recorda mentre no es recarrega la pàgina.
+- **Enllaç des de les fitxes.** Una fitxa de gramàtica pot portar al final `<p class="tmore"><a href="#taules-llati" data-taula="llati:decl4">Veure totes les taules</a></p>`: obre la finestra de Taules al bloc de la taula `decl4` i hi baixa. Si s'obre des d'una altra finestra, «← Enrere» hi torna. Ara el porten `g-adj3`, `g-decl4`, `g-decl5` i `g-relatiu`.
+- **Mòbil.** Les taules tenen com a molt quatre columnes curtes, perquè hi càpiguen a 360 px. Si mai n'hi ha una de més ampla, es desplaça de costat dins del seu requadre, sense moure la pàgina.
 
 ## Diccionari de cultura
 

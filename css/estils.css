@@ -80,7 +80,7 @@ button.vbt{transition:background-color .15s,color .15s;border-radius:4px}button.
 .veu a{display:inline-block;margin-top:6px;font-weight:600;color:var(--blu);text-decoration:underline;text-underline-offset:4px}
 /* Lèxic: eina de consulta (no és un pas) */
 nav.steps button.lex{font-style:italic;color:var(--terra);border-style:dashed}
-.lexhd{display:none;float:right;font:600 14px "Source Sans 3";border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--terra);padding:3px 12px;cursor:pointer}
+.lexhd{display:none;font:600 14px "Source Sans 3";border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--terra);padding:3px 12px;cursor:pointer}
 @media(max-width:899px){.lexhd{display:inline-block}}
 .lexs{position:sticky;top:-20px;z-index:1;background:var(--bg);margin:0 -22px;padding:10px 22px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .lexs input{flex:1;min-width:12em;font:400 17px "Source Sans 3";padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
@@ -302,7 +302,7 @@ p.next .ts{font-size:14px}
 p.nextt{margin:0;align-self:center;text-align:right}
 /* «Com funciona?»: al menú de passos (ordinador) i a la capçalera (mòbil) */
 .howbtn{display:none}
-.howhd{float:right;margin-right:6px;font:600 14px "Source Sans 3";border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--mut);padding:3px 12px;cursor:pointer}
+.howhd{font:600 14px "Source Sans 3";border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--mut);padding:3px 12px;cursor:pointer}
 @media(min-width:900px){.howhd{display:none}
  .layout.side nav.steps button.howbtn{display:block;margin-top:10px;border-top:1px solid var(--line);border-radius:0;font-weight:400;font-size:13.5px;color:var(--mut);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}}
 /* Visita guiada */
@@ -321,3 +321,25 @@ p.nextt{margin:0;align-self:center;text-align:right}
 .tour-ar.a-b{top:-7px;margin-left:-7px}.tour-ar.a-t{bottom:-7px;margin-left:-7px}
 .tour-ar.a-r{left:-7px;margin-top:-7px}.tour-ar.a-l{right:-7px;margin-top:-7px}.tour-ar.a-n{display:none}
 @media(prefers-reduced-motion:reduce){.tour-hole,.tour-bub{transition:none}}
+/* Taules de consulta (📋 Taules): finestra dels textos i pàgina #taules-<llengua> */
+.hdt{float:right;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+@media(max-width:899px){.hdt .lexhd,.hdt .howhd{padding:3px 10px}}
+@media(min-width:900px){.layout.side nav.steps button.lex+button.lex{margin-top:-4px;border-top:0}}
+.tbar{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+#modal .tbar{top:-20px;margin:0 -22px;padding:10px 22px}
+.tbar .seg{flex:1 1 auto}.tbar .seg button{flex:1 1 auto;padding:0 10px}
+.tbar button.info{font-size:22px;flex:none}
+.tinfo{background:var(--pan);border-left:3px solid var(--blu);border-radius:0 8px 8px 0;padding:10px 14px;margin:6px 0 12px;font-size:15.5px;line-height:1.5}
+.tinfo[hidden]{display:none}.tinfo p{margin:0 0 6px}.tinfo p:last-child{margin:0}
+.tbw>.tinfo{margin-top:14px}
+section.taula{margin-top:26px}
+section.taula h3{font:600 21px/1.25 "EB Garamond",serif;margin:0 0 6px}
+#modal .tau .kind{margin-bottom:4px}
+.tsc{overflow-x:auto}.tsc table.t{max-width:720px}
+.tsc table.t td{font-size:16px}
+.tsc table.t th[scope=row]{color:var(--mut);font-weight:600;white-space:nowrap}
+.tsc table.t th[scope=col]{font-weight:600}
+table.t tr.tsec th{padding:14px 8px 4px;font:600 12.5px "Source Sans 3";letter-spacing:.06em;text-transform:uppercase;color:var(--terra)}
+.tf{white-space:nowrap}.tbw .tx{display:block;margin-top:2px;font-size:15px}.tbw .ta{color:var(--mut)}.tbw b{font-weight:700;color:var(--ink)}
+p.tmore{margin:12px 0 0;font-size:15px}p.tmore a{color:var(--blu);font-weight:600;text-underline-offset:3px;cursor:pointer}p.tmore a::after{content:" →"}
+@media(max-width:600px){.tbar .seg button{padding:0 4px;font-size:14px}.tsc table.t th,.tsc table.t td{padding:6px 5px}.tsc table.t td{font-size:15.5px}section.taula h3{font-size:19.5px}}

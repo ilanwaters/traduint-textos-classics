@@ -3,22 +3,22 @@ registraFitxes({
   "g-adj3": {
     k: "g",
     t: "Adjectius de la 3a declinació",
-    h: "<p>Com <i>inextricabilis, -e</i>: dues terminacions. Tenen tema en <i>-i</i>, per això l'ablatiu singular acaba en <b>-i</b>.</p><table class=\"t\"><tr><th></th><th>Sg. m./f.</th><th>Sg. n.</th><th>Pl. m./f.</th><th>Pl. n.</th></tr><tr><td>Nom.</td><td>-is</td><td>-e</td><td>-es</td><td>-ia</td></tr><tr><td>Ac.</td><td>-em</td><td>-e</td><td>-es</td><td>-ia</td></tr><tr><td>Gen.</td><td colspan=\"2\">-is</td><td colspan=\"2\">-ium</td></tr><tr><td>Dat.</td><td colspan=\"2\">-i</td><td colspan=\"2\">-ibus</td></tr><tr><td>Abl.</td><td colspan=\"2\">-i</td><td colspan=\"2\">-ibus</td></tr></table><p><i>-i</i> pot ser datiu o ablatiu singular: decideix la concordança amb el nom.</p>"
+    h: "<p>Com <i>inextricabilis, -e</i>: dues terminacions. Tenen tema en <i>-i</i>, per això l'ablatiu singular acaba en <b>-i</b>.</p><table class=\"t\"><tr><th></th><th>Sg. m./f.</th><th>Sg. n.</th><th>Pl. m./f.</th><th>Pl. n.</th></tr><tr><td>Nom.</td><td>-is</td><td>-e</td><td>-es</td><td>-ia</td></tr><tr><td>Ac.</td><td>-em</td><td>-e</td><td>-es</td><td>-ia</td></tr><tr><td>Gen.</td><td colspan=\"2\">-is</td><td colspan=\"2\">-ium</td></tr><tr><td>Dat.</td><td colspan=\"2\">-i</td><td colspan=\"2\">-ibus</td></tr><tr><td>Abl.</td><td colspan=\"2\">-i</td><td colspan=\"2\">-ibus</td></tr></table><p><i>-i</i> pot ser datiu o ablatiu singular: decideix la concordança amb el nom.</p><p class=\"tmore\"><a href=\"#taules-llati\" data-taula=\"llati:adj3\">Veure totes les taules</a></p>"
   },
   "g-decl4": {
     k: "g",
     t: "Quarta declinació",
-    h: "<p>Noms en <i>-us, -us</i>, com <i>exitus, -us</i>.</p><table class=\"t\"><tr><th></th><th>Singular</th><th>Plural</th></tr><tr><td>Nom.</td><td>exitus</td><td>exitus</td></tr><tr><td>Ac.</td><td>exitum</td><td>exitus</td></tr><tr><td>Gen.</td><td>exitus</td><td>exituum</td></tr><tr><td>Dat.</td><td>exitui</td><td>exitibus</td></tr><tr><td>Abl.</td><td>exitu</td><td>exitibus</td></tr></table>"
+    h: "<p>Noms en <i>-us, -us</i>, com <i>exitus, -us</i>.</p><table class=\"t\"><tr><th></th><th>Singular</th><th>Plural</th></tr><tr><td>Nom.</td><td>exitus</td><td>exitus</td></tr><tr><td>Ac.</td><td>exitum</td><td>exitus</td></tr><tr><td>Gen.</td><td>exitus</td><td>exituum</td></tr><tr><td>Dat.</td><td>exitui</td><td>exitibus</td></tr><tr><td>Abl.</td><td>exitu</td><td>exitibus</td></tr></table><p class=\"tmore\"><a href=\"#taules-llati\" data-taula=\"llati:decl4\">Veure totes les taules</a></p>"
   },
   "g-decl5": {
     k: "g",
     t: "Cinquena declinació",
-    h: "<p>Noms en <i>-es, -ei</i>, com <i>res, rei</i> (cosa) i <i>dies, diei</i> (dia).</p><table class=\"t\"><tr><th></th><th>Singular</th><th>Plural</th></tr><tr><td>Nom.</td><td>res</td><td>res</td></tr><tr><td>Ac.</td><td>rem</td><td>res</td></tr><tr><td>Gen.</td><td>rei</td><td>rerum</td></tr><tr><td>Dat.</td><td>rei</td><td>rebus</td></tr><tr><td>Abl.</td><td>re</td><td>rebus</td></tr></table>"
+    h: "<p>Noms en <i>-es, -ei</i>, com <i>res, rei</i> (cosa) i <i>dies, diei</i> (dia).</p><table class=\"t\"><tr><th></th><th>Singular</th><th>Plural</th></tr><tr><td>Nom.</td><td>res</td><td>res</td></tr><tr><td>Ac.</td><td>rem</td><td>res</td></tr><tr><td>Gen.</td><td>rei</td><td>rerum</td></tr><tr><td>Dat.</td><td>rei</td><td>rebus</td></tr><tr><td>Abl.</td><td>re</td><td>rebus</td></tr></table><p class=\"tmore\"><a href=\"#taules-llati\" data-taula=\"llati:decl5\">Veure totes les taules</a></p>"
   },
   "g-relatiu": {
     k: "g",
     t: "El pronom relatiu",
-    h: "<table class=\"t\"><tr><th></th><th>Masc.</th><th>Fem.</th><th>Neutre</th></tr><tr><td>Nom. sg.</td><td>qui</td><td>quae</td><td>quod</td></tr><tr><td>Ac. sg.</td><td>quem</td><td>quam</td><td>quod</td></tr><tr><td>Gen. sg.</td><td colspan=\"3\">cuius</td></tr><tr><td>Dat. sg.</td><td colspan=\"3\">cui</td></tr><tr><td>Abl. sg.</td><td>quo</td><td>qua</td><td>quo</td></tr><tr><td>Nom. pl.</td><td>qui</td><td>quae</td><td>quae</td></tr><tr><td>Ac. pl.</td><td>quos</td><td>quas</td><td>quae</td></tr><tr><td>Gen. pl.</td><td>quorum</td><td>quarum</td><td>quorum</td></tr><tr><td>Dat./Abl. pl.</td><td colspan=\"3\">quibus</td></tr></table><p><b>Regla d'or:</b> concorda amb l'antecedent en gènere i nombre; el cas depèn de la seva funció dins la subordinada.</p>"
+    h: "<table class=\"t\"><tr><th></th><th>Masc.</th><th>Fem.</th><th>Neutre</th></tr><tr><td>Nom. sg.</td><td>qui</td><td>quae</td><td>quod</td></tr><tr><td>Ac. sg.</td><td>quem</td><td>quam</td><td>quod</td></tr><tr><td>Gen. sg.</td><td colspan=\"3\">cuius</td></tr><tr><td>Dat. sg.</td><td colspan=\"3\">cui</td></tr><tr><td>Abl. sg.</td><td>quo</td><td>qua</td><td>quo</td></tr><tr><td>Nom. pl.</td><td>qui</td><td>quae</td><td>quae</td></tr><tr><td>Ac. pl.</td><td>quos</td><td>quas</td><td>quae</td></tr><tr><td>Gen. pl.</td><td>quorum</td><td>quarum</td><td>quorum</td></tr><tr><td>Dat./Abl. pl.</td><td colspan=\"3\">quibus</td></tr></table><p><b>Regla d'or:</b> concorda amb l'antecedent en gènere i nombre; el cas depèn de la seva funció dins la subordinada.</p><p class=\"tmore\"><a href=\"#taules-llati\" data-taula=\"llati:relatiu\">Veure totes les taules</a></p>"
   },
   "g-perfpas": {
     k: "g",
