@@ -280,17 +280,16 @@ figure.hmap figcaption a{color:inherit;text-decoration-color:var(--terra);text-u
 .scards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .scards{align-items:start}
 .scard{border:1px solid var(--line);border-top:3px solid var(--terra);border-radius:10px;background:var(--bg)}
-.scard>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:16px 18px;border-radius:10px}
+.scard>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:16px 18px;border-radius:10px}
 .scard>summary::-webkit-details-marker{display:none}
 .scard>summary::after{content:"";grid-column:2;grid-row:1;align-self:center;width:.5em;height:.5em;border-right:1.5px solid var(--mut);border-bottom:1.5px solid var(--mut);transform:rotate(45deg);transition:transform .15s}
 .scard[open]>summary::after{transform:rotate(-135deg)}
 .scard>summary:hover{background:var(--pan)}.scard>summary:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
 .scard .sh{grid-column:1;grid-row:1;font:600 21px/1.2 "EB Garamond",serif}
-.scard .sp{grid-column:1/-1;color:var(--mut);font-size:15.5px}
+.scard .sp{margin:0;padding:0 18px 10px;color:var(--mut);font-size:15.5px}
 ul.sll{list-style:none;margin:0;padding:0 18px}
 ul.sll li{padding:8px 0;border-top:1px solid var(--line);line-height:1.4}
 ul.sll .sl b{font-weight:600}ul.sll .sl a{color:var(--blu);font-weight:600;text-underline-offset:3px}
-@media(min-width:701px){.scard>summary{min-height:8.2em;align-content:start}}
 ul.sll .sd{display:block;color:var(--mut);font-size:14.5px}
 .scard .sbtn{padding:12px 18px 16px}
 .sbtn{display:flex;gap:8px;flex-wrap:wrap}

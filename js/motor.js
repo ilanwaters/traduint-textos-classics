@@ -243,14 +243,14 @@ function home(){genMenu("");
  const group=l=>{const L=TEXTS.filter(t=>t.lang==l);if(!L.length)return"";const R=L.slice(-4).reverse();
   return `<section class="lang"><div class="lh"><h2>${l}</h2><a class="more" href="#textos-${slug(l)}">Tots els textos de ${l.toLowerCase()} (${L.length})</a></div><div class="cards">${R.map(t=>`<a class="tcard" href="#${t.id}"><span class="tt">${esc(t.title)}</span><span class="ts">${meta(t)}</span>${tags(t)}</a>`).join("")}</div></section>`};
  const first=l=>llicsDe(l).find(x=>x.apartat=="intro"),fl=first("Llatí"),fg=first("Grec");
- /* «Per on començo?»: tres targetes desplegables (<details>). Tancades: títol i una línia; obertes: enllaços amb mitja línia
+ /* «Per on començo?»: tres targetes desplegables (<details>). Tancades: només el títol; obertes: una línia, enllaços amb mitja línia
     que diu per a què serveixen, i els botons. Una pàgina que no existeix no surt; un enllaç sense cap pàgina, tampoc. */
  const lk=L=>{L=L.filter(([h])=>h!=null);return L.length?L.map(([h,t])=>`<a href="#${h}">${esc(t)}</a>`).join(" · "):""};
  const li=(L,d,pre)=>{const x=lk(L);return x?`<li><span class="sl">${pre?`<b>${esc(pre)}</b>: `:""}${x}</span><span class="sd">${d}</span></li>`:""};
  const lic=id=>LLICONS.some(x=>x.id==id)?id:null,pau1=l=>{const x=llicsDe(l).find(y=>y.apartat=="pau");return x?x.id:null};
  const LG=f=>LANGS.map(l=>[f(l),l.toLowerCase()]);
  const rt=LANGS.map(recText);
- const card=(k,t,p,L,b)=>`<details class="scard" data-sk="${k}"${SOPEN.has(k)?" open":""}><summary><span class="sh">${t}</span><span class="sp">${p}</span></summary><ul class="sll">${L.join("")}</ul><div class="sbtn">${b}</div></details>`;
+ const card=(k,t,p,L,b)=>`<details class="scard" data-sk="${k}"${SOPEN.has(k)?" open":""}><summary><span class="sh">${t}</span></summary><p class="sp">${p}</p><ul class="sll">${L.join("")}</ul><div class="sbtn">${b}</div></details>`;
  panel.innerHTML=`<section class="start" aria-labelledby="sth"><h2 id="sth">Per on començo?</h2><div class="scards">
   ${card("pau","Preparo la PAU","Aprèn el mètode en cinc minuts i posa'l en pràctica amb un examen real.",[
    li(LG(l=>PAU[l]?"pau-"+slug(l):null),"el resum de les orientacions oficials.","Què entra a la PAU"),
