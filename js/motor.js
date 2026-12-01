@@ -165,7 +165,7 @@ function rUnit(i){const u=UNITS[i],s=st.stage[i]||0;
  const voc=UVOC[i].map(k=>VOCAB.find(v=>v[0].split(/[ ,]/)[0]==k)).filter(Boolean);
  return `<p class="hint" style="margin:14px 0 0"><a href="#" data-go="5" style="color:var(--mut)">Totes les frases</a></p><h2>Frase ${LAB[i]} ${typeF(u.type[1])?`<button class="tag tagb ${u.type[0]}" style="vertical-align:middle" data-f="${typeF(u.type[1])}" aria-haspopup="dialog" title="Què és ${esc(/^(sub|completiva)/.test(u.type[1].toLowerCase())?"una "+u.type[1].toLowerCase().replace(/^sub\. /,"subordinada "):"un "+u.type[1].toLowerCase())}?">${u.type[1]}</button>`:`<span class="tag ${u.type[0]}" style="vertical-align:middle">${u.type[1]}</span>`}</h2>
  <p class="la${st.noptc?" noptc":""}" style="margin:6px 0">${ptcHTML(i)}</p>
- ${voc.length?`<details class="card"><summary><h3 style="display:inline">Vocabulari de la frase</h3></summary><dl class="voc" style="margin-top:10px">${voc.map(v=>`<dt>${esc(v[0])}</dt><dd>${esc(v[1])}</dd>`).join("")}</dl></details>`:""}
+ ${voc.length?`<details class="card"><summary><h3 style="display:inline">Vocabulari de la frase</h3>${dicLink(CURT.lang)}</summary><dl class="voc" style="margin-top:10px">${voc.map(v=>`<dt>${esc(v[0])}</dt><dd>${esc(v[1])}</dd>`).join("")}</dl></details>`:""}
  ${anyP?ptcBar():""}<div class="scroll${st.noptc?" noptc":""}"><table class="gr">${head}${body}</table></div>
  ${s>=3?`<div class="card"><h3>Observacions</h3><ul class="notes">${(()=>{const used=new Set();return u.notes.map(n=>`<li>${autoLink(esc(n),{mode:"popup",once:true,used})}</li>`).join("")})()}</ul></div>`:""}
  ${done?"":`<div class="btns"><button class="btn pri" data-act="stage" data-i="${i}">Accepta</button></div>`}`}
@@ -240,9 +240,27 @@ function metode(){genMenu("metode");const L=LLICONS.find(x=>x.id=="metode");setH
 function sobre(){genMenu("sobre");const L=LLICONS.find(x=>x.id=="sobre");setHead(HOMEA,L?L.titol:"Qui som i per què","");
  panel.innerHTML=L?`<div class="llico">${L.html}</div>`:`<p>Properament.</p>`}
 /* Al final de cada lliçó: la següent (en l'ordre del menú) i, si és l'última del nivell, el text recomanat de la llengua. */
+/* Explicacions llargues de les lliçons: un <div class="mes"> s'amaga i la seva ⓘ va al títol (h3) anterior. */
+function mesInfo(){panel.querySelectorAll(".llico .mes").forEach((d,k)=>{let p=d.previousElementSibling;while(p&&p.tagName!="H3")p=p.previousElementSibling;
+ p=p||d.previousElementSibling;if(!p)return;d.classList.add("tinfo");d.dataset.tio="m"+k;d.hidden=true;p.insertAdjacentHTML("beforeend",tiBtn("m"+k,d.dataset.t||"Més explicació"))})}
+/* Pràctica al final d'una lliçó (camp «practica»): l'alumne escriu sota quina paraula buscaria la forma al diccionari.
+   Es compara la primera paraula de la resposta, sense majúscules, accents ni esperits (en llatí, u = v i i = j). */
+const DICL={"Llatí":"llati-diccionari","Grec":"grec-diccionari"};
+const dicLink=l=>{const id=DICL[l];return id&&LLICONS.some(x=>x.id==id)?`<a class="info dic" href="#${id}" data-close="1" aria-label="Com es busca al diccionari" title="Com es busca al diccionari"><span aria-hidden="true">i</span></a>`:""};
+function pracHTML(L){const P=L.practica;if(!P||!P.length)return "";const gr=L.llengua=="Grec";
+ return `<section class="prac" data-id="${L.id}"><h3>Practica: on ho buscaries? ${tiBtn("pi","Com funciona")}</h3>
+ <div class="tinfo" data-tio="pi" hidden><p>Són formes dels textos de la web. Escriu la paraula que buscaries al diccionari (només la primera forma de l'enunciat, com <i>${gr?"λύω":"capio"}</i>) i prem «Comprova». No cal escriure ${gr?"accents ni esperits":"accents"}, i les majúscules no compten.</p><p>Si la cliques, la ⓘ de la solució t'explica el raonament: quina terminació hem tret i per què.</p></div>
+ <ol class="pl">${P.map((p,k)=>{const T=TEXTS.find(t=>t.id==p.text);return `<li class="pi" data-k="${k}"><p class="pf"><span class="pw" ${gr?'lang="grc"':""}>${esc(p.forma)}</span>${T?` <a class="ts" href="#${T.id}">${esc(T.title)}</a>`:""}</p>
+ <div class="prow"><input type="text" placeholder="Paraula del diccionari" aria-label="On buscaries ${esc(p.forma)}?" autocomplete="off" autocapitalize="off" spellcheck="false" ${gr?'lang="grc"':""}><button class="btn" data-pc="1">Comprova</button></div><div class="pres" aria-live="polite" hidden></div></li>`}).join("")}</ol></section>`}
+function checkPrac(li){const sec=li.closest(".prac"),L=LLICONS.find(x=>x.id==sec.dataset.id),k=+li.dataset.k,p=L.practica[k],inp=li.querySelector("input"),v=inp.value.trim();
+ if(!v){inp.focus();return}
+ const n=s=>{let x=norm(s).replace(/[^\p{L}]/gu,"");return L.llengua=="Llatí"?x.replace(/v/g,"u").replace(/j/g,"i"):x};
+ const ok=[].concat(p.lema).some(l=>n(l)==n(v.split(/[\s,;]+/)[0])),r=li.querySelector(".pres");
+ li.classList.remove("ok","ko");li.classList.add(ok?"ok":"ko");
+ r.innerHTML=`<p><span class="pv">${ok?"✓ Correcte.":"✗ No és aquesta."}</span> Al diccionari: <span class="pen" ${L.llengua=="Grec"?'lang="grc"':""}>${p.enunciat}</span>${tiBtn("p"+k,"Per què")}</p><div class="tinfo" data-tio="p${k}" hidden>${p.per}</div>`;r.hidden=false}
 function llico(L){genMenu(L.id);setHead(HOMEA,L.titol,`${LLENG[L.llengua]} · Nivell ${L.nivell}. ${NIVELLS[L.nivell]||""}`);
  const O=LLICONS.filter(x=>x.llengua==L.llengua).sort((a,b)=>a.nivell-b.nivell||a.ordre-b.ordre),N=O[O.indexOf(L)+1],R=recText(L.llengua);
- panel.innerHTML=`<div class="llico">${L.html}</div>`+((!N||N.nivell!=L.nivell)&&R?nextLink("Ara posa-ho en pràctica","#"+R.id,R.title):"")+(N?nextLink("Següent","#"+N.id,N.titol):"")}
+ panel.innerHTML=`<div class="llico">${L.html}</div>`+pracHTML(L)+((!N||N.nivell!=L.nivell)&&R?nextLink("Ara posa-ho en pràctica","#"+R.id,R.title):"")+(N?nextLink("Següent","#"+N.id,N.titol):"");mesInfo()}
 /* ---- Diccionari de cultura: pàgines ---- */
 const CATID=nom=>(CATEGORIES.find(c=>c.nom==nom)||{}).id;
 const ENTS=()=>Object.values(ENTRADES).sort((a,b)=>a.titol.localeCompare(b.titol,"ca"));
@@ -410,7 +428,8 @@ document.addEventListener("click",e=>{
  const ta=e.target.closest("[data-taula]");if(ta){e.preventDefault();const [s,tid]=ta.dataset.taula.split(":"),l=LANGS.find(x=>slug(x)==s);if(!hasTau(l))return;
   if(MCUR&&modal.classList.contains("open")&&ta.closest("#mbox"))MSTACK.push(MCUR);openTaules(l,null,tid);return}
  const tbb=e.target.closest("[data-tb]");if(tbb){tauBloc(tbb);return}
- const ti=e.target.closest("[data-ti]");if(ti){const x=ti.closest(".tbw").querySelector(`[data-tio="${ti.dataset.ti}"]`);x.hidden=!x.hidden;ti.setAttribute("aria-expanded",!x.hidden);return}
+ const pc=e.target.closest("[data-pc]");if(pc){checkPrac(pc.closest(".pi"));return}
+ const ti=e.target.closest("[data-ti]");if(ti){const x=ti.closest(".prac,.tbw,.llico").querySelector(`[data-tio="${ti.dataset.ti}"]`);x.hidden=!x.hidden;ti.setAttribute("aria-expanded",!x.hidden);return}
  const bk=e.target.closest("[data-back]");if(bk){const back=MSTACK.pop();if(back)back();return}
  const vb=e.target.closest("[data-w]");if(vb){const [vi,vj]=vb.dataset.w.split(":").map(Number);openWord(vi,vj);return}
  const f=e.target.closest("[data-f]");if(f){if(MCUR&&modal.classList.contains("open")&&f.closest("#mbox"))MSTACK.push(MCUR);openF(f.dataset.f);return}
@@ -438,11 +457,12 @@ const hasLex=()=>!!(CURT&&VOCAB&&VOCAB.length);
 const LEXBTN=cls=>`<button class="${cls}" data-lex="1" aria-haspopup="dialog">📖 Lèxic</button>`;
 function openLex(){if(!hasLex())return;
  const L=VOCAB.map(v=>({v,k:norm(v[0]).replace(/[^\p{L}\s]/gu,"").trim(),s:norm(v[0]+" "+v[1])})).sort((a,b)=>a.k<b.k?-1:a.k>b.k?1:0);
- showModal("g lex",`<div class="kind">Lèxic · ${esc(CURT.lang)}</div><h2>${esc(CURT.title)}</h2>
+ showModal("g lex",`<div class="kind">Lèxic · ${esc(CURT.lang)}</div><h2>${esc(CURT.title)}${dicLink(CURT.lang)}</h2>
  <div class="lexs"><input type="search" id="lexq" placeholder="Cerca una paraula (sense accents ni esperits)" aria-label="Cerca al lèxic" autocomplete="off" spellcheck="false"><span class="hint" id="lexn">${L.length} paraules</span></div>
  <dl class="voc lexl">${L.map(x=>`<div data-s="${esc(x.s)}"><dt>${esc(x.v[0])}</dt><dd>${esc(x.v[1])}</dd></div>`).join("")}</dl>
  <p class="hint" id="lex0" hidden>Cap paraula del lèxic no coincideix amb la cerca.</p>`,true,openLex);
  if(matchMedia("(hover:hover)").matches)document.getElementById("lexq").focus()}
+panel.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.closest(".prac input")){e.preventDefault();checkPrac(e.target.closest(".pi"))}});
 mbox.addEventListener("input",e=>{if(e.target.id!="lexq")return;const q=norm(e.target.value).trim();let n=0;
  mbox.querySelectorAll(".lexl>div").forEach(d=>{const ok=!q||d.dataset.s.includes(q);d.hidden=!ok;if(ok)n++});
  document.getElementById("lexn").textContent=`${n} ${n==1?"paraula":"paraules"}`;document.getElementById("lex0").hidden=n>0});

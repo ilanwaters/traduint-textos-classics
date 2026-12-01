@@ -56,8 +56,8 @@ dl.voc dt{font:italic 18px "EB Garamond",serif}dl.voc dd{margin:0;color:var(--mu
 .noptc .ptc{display:none}
 table.gr td.pc,table.gr td.pc.r{color:var(--mut)}
 /* Icona ⓘ: explicació del pas en un popup */
-button.info{display:inline-flex;align-items:center;justify-content:center;width:1.15em;height:1.15em;min-width:22px;min-height:22px;padding:0;margin-left:4px;vertical-align:.12em;border:1.5px solid var(--terra);border-radius:50%;background:none;color:var(--terra);font:italic 700 .62em/1 "EB Garamond",serif;cursor:pointer;transition:background .15s,color .15s}
-button.info:hover,button.info:focus-visible{background:var(--terra);color:var(--bg)}
+button.info,a.info{display:inline-flex;align-items:center;justify-content:center;width:1.15em;height:1.15em;min-width:22px;min-height:22px;padding:0;margin-left:4px;vertical-align:.12em;border:1.5px solid var(--terra);border-radius:50%;background:none;color:var(--terra);font:italic 700 .62em/1 "EB Garamond",serif;cursor:pointer;transition:background .15s,color .15s}
+button.info:hover,button.info:focus-visible,a.info:hover,a.info:focus-visible{background:var(--terra);color:var(--bg)}
 button.info.sm{width:15px;height:15px;min-width:0;min-height:0;margin-left:0;vertical-align:1px;border-width:1px;font-size:11px;opacity:.75}button.info.sm:hover,button.info.sm:focus-visible{opacity:1}
 
 button.vbt{transition:background-color .15s,color .15s;border-radius:4px}button.vbt:hover,button.vbt:focus-visible{background:var(--pan);color:var(--terra)}
@@ -343,3 +343,19 @@ table.t tr.tsec th{padding:14px 8px 4px;font:600 12.5px "Source Sans 3";letter-s
 .tf{white-space:nowrap}.tbw .tx{display:block;margin-top:2px;font-size:15px}.tbw .ta{color:var(--mut)}.tbw b{font-weight:700;color:var(--ink)}
 p.tmore{margin:12px 0 0;font-size:15px}p.tmore a{color:var(--blu);font-weight:600;text-underline-offset:3px;cursor:pointer}p.tmore a::after{content:" →"}
 @media(max-width:600px){.tbar .seg button{padding:0 4px;font-size:14px}.tsc table.t th,.tsc table.t td{padding:6px 5px}.tsc table.t td{font-size:15.5px}section.taula h3{font-size:19.5px}}
+/* Lliçons de diccionari: enllaç ⓘ (Lèxic i Vocabulari de la frase) i pràctica */
+a.info{text-decoration:none}a.info.dic{font-size:.62em;margin-left:8px;vertical-align:.25em;opacity:.8}summary a.info.dic{font-size:14px;vertical-align:2px}
+.prac{margin-top:30px;padding-top:6px;border-top:1px solid var(--line)}
+.prac h3{margin:18px 0 8px}
+ol.pl{list-style:none;padding:0;margin:0;counter-reset:pl}
+.pi{padding:12px 0;border-bottom:1px solid var(--line);counter-increment:pl}
+.pf{margin:0 0 8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+.pf::before{content:counter(pl);font:600 14px "Source Sans 3";color:var(--terra);min-width:1.2em}
+.pw{font:600 23px/1.2 "EB Garamond",serif}.pf .ts{font-size:13.5px;color:var(--mut)}
+.prow{display:flex;gap:8px;flex-wrap:wrap;padding-left:calc(1.2em + 12px)}
+.prow input{flex:1 1 12em;font:400 18px "Source Sans 3";min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.pi.ok input{border-color:var(--vp-tmp)}.pi.ko input{border-color:var(--red)}
+.pres{padding-left:calc(1.2em + 12px);margin-top:8px}.pres>p{margin:0}
+.pv{font-weight:600;color:var(--mut);margin-right:4px}.pi.ok .pv{color:var(--vp-tmp)}
+.pen{font:600 19px "EB Garamond",serif;color:var(--red)}
+@media(max-width:600px){.prow,.pres{padding-left:0}}

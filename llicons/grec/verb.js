@@ -5,6 +5,6 @@ registraLlico({
   llengua: "Grec",
   nivell: 1,
   titol: "El verb: persona i nombre",
-  ordre: 3,
+  ordre: 4,
   html: `<p>Properament.</p>`
 });

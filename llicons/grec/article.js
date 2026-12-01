@@ -5,6 +5,6 @@ registraLlico({
   llengua: "Grec",
   nivell: 1,
   titol: "L'article et diu el cas",
-  ordre: 2,
+  ordre: 3,
   html: `<p>Properament.</p>`
 });

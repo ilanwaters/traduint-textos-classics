@@ -5,6 +5,6 @@ registraLlico({
   llengua: "Llatí",
   nivell: 1,
   titol: "Les terminacions traïdores",
-  ordre: 4,
+  ordre: 5,
   html: `<p>Properament.</p>`
 });

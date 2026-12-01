@@ -77,7 +77,8 @@ registraLlico({
   nivell: 3,                      // 1, 2 o 3
   titol: "El relatiu",
   ordre: 1,                       // posició dins del nivell
-  html: `<p>…</p>`                // contingut (HTML)
+  html: `<p>…</p>`,               // contingut (HTML)
+  practica: [ … ]                 // (opcional) exercici al final; vegeu «Pràctica»
 });
 ```
 
@@ -87,7 +88,34 @@ Els nivells són els mateixos per a les dues llengües (els noms són a `NIVELLS
 2. Temps i veus
 3. Les construccions de la PAU
 
-Per afegir una lliçó nova, crea el fitxer i afegeix-ne la línia a `index.html`, al bloc de lliçons. El menú es fa sol a partir de `llengua`, `nivell` i `ordre`. Ara mateix totes les lliçons diuen «Properament».
+Per afegir una lliçó nova, crea el fitxer i afegeix-ne la línia a `index.html`, al bloc de lliçons. El menú es fa sol a partir de `llengua`, `nivell` i `ordre`. Ara mateix tenen contingut «Veu mitjana i passiva» (grec) i les dues lliçons de diccionari; les altres diuen «Properament».
+
+**Explicacions llargues (ⓘ).** Dins de l'`html`, un `<div class="mes" data-t="Més sobre l'enunciat">…</div>` no es veu: la seva icona ⓘ surt al final del títol `<h3>` anterior i, en clicar-la, s'hi desplega a sota. `data-t` és el text de la icona (si no n'hi ha, «Més explicació»). Posa'l darrere del contingut breu de cada apartat.
+
+### Lliçons de diccionari
+
+«Com es busca una paraula al diccionari» (bloc 1 del marc curricular, Traducció): `llicons/llati/diccionari.js` (`#llati-diccionari`, nivell 1, ordre 4, després de «Les terminacions que delaten el cas») i `llicons/grec/diccionari.js` (`#grec-diccionari`, nivell 1, ordre 2, després de «L'alfabet»). Expliquen l'enunciat, com passar de la forma del text a la del diccionari, els paranys, com triar el significat (lligat als «Criteris de traducció») i les abreviatures. Les enllacen, amb una icona ⓘ discreta («Com es busca al diccionari») que porta a la lliçó de la llengua del text:
+
+- el títol de la finestra del 📖 Lèxic;
+- el títol «Vocabulari de la frase» de cada graella.
+
+### Pràctica
+
+`practica` (opcional) afegeix un exercici al final de la lliçó: per a cada forma, l'alumne escriu sota quina paraula la buscaria al diccionari i prem «Comprova» (o Retorn). Surt l'enunciat correcte (en vermell, com les solucions) i, darrere d'una ⓘ, el raonament.
+
+```js
+practica: [
+  { forma: "coniecit",           // tal com surt al text
+    text: "dedal",               // id del text d'on surt: se n'hi posa l'enllaç
+    lema: "conicio",             // resposta correcta (o una llista: ["vulnus", "uulnus"])
+    enunciat: "conicio, -is, -ere, -ieci, -iectum",  // el que es mostra (HTML)
+    per: `<p>És un compost…</p>` }  // raonament: quina terminació hem tret i per què
+]
+```
+
+- Es compara la primera paraula de la resposta (l'alumne pot escriure tot l'enunciat) amb `lema`, sense majúscules, accents, esperits ni iota subscrita. En llatí, a més, *u* = *v* i *i* = *j*.
+- Les formes han de sortir de debò als textos (`textos/*.js`) de la mateixa llengua.
+
 
 `llicons/metode.js` i `llicons/sobre.js` fan servir el mateix format amb `llengua: "general"`: no surten als grups del menú, sinó a les seves entrades fixes.
 
