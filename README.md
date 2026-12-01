@@ -39,6 +39,8 @@ PENDENT.md            feina pendent
    `<script src="textos/catul.js"></script>`
    La portada mostra els 4 últims textos de cada llengua; l'índex (`#textos`) els mostra tots.
 
+També es pot fer amb Claude Code: l'ordre `/afegeix-examen <PDF de l'examen> <A|B>` (a `.claude/commands/afegeix-examen.md`) crea el text a partir d'un examen, amb les preguntes que depenen del text, els enllaços a fitxes, Cultura i ètims, la línia a `index.html` i la font al README, i al final diu quines decisions de traducció cal revisar.
+
 ## Pàgines i menú
 
 Les pàgines generals tenen un menú lateral. Al mòbil, el menú s'obre amb el botó «Menú». «Gramàtica llatina» i «Gramàtica grega» són plegables, i dins de cadascuna també ho són els apartats (vegeu «Afegir o omplir una lliçó»). Per defecte surten plegades; si ets dins d'una lliçó o a les Taules, la seva llengua i el seu apartat surten desplegats. Un apartat sense lliçons no surt. Els textos tenen el seu propi menú de passos.
