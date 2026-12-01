@@ -359,3 +359,5 @@ ol.pl{list-style:none;padding:0;margin:0;counter-reset:pl}
 .pv{font-weight:600;color:var(--mut);margin-right:4px}.pi.ok .pv{color:var(--vp-tmp)}
 .pen{font:600 19px "EB Garamond",serif;color:var(--red)}
 @media(max-width:600px){.prow,.pres{padding-left:0}}
+.llico table.t tr.dep td{background:var(--pan)}.llico .tdl{display:block;margin-top:4px;font-size:14.5px}
+.llico .nw{white-space:nowrap}

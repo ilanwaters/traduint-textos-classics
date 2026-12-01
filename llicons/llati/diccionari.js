@@ -13,9 +13,10 @@ registraLlico({
 <h3>1. L'enunciat</h3>
 <table class="t">
   <tr><th>Paraula</th><th>Enunciat</th><th>Què et diu</th></tr>
-  <tr><td>Nom</td><td><i>rosa, -ae</i> f.</td><td>Nominatiu, genitiu i gènere</td></tr>
-  <tr><td>Adjectiu</td><td><i>bonus, -a, -um</i><br><i>omnis, -e</i></td><td>Masculí, femení i neutre</td></tr>
-  <tr><td>Verb</td><td><i>capio, -is, -ere, cepi, captum</i></td><td>Els temes: present, infinitiu, perfet i supí</td></tr>
+  <tr><td>Nom</td><td><i>rosa, <span class="nw">-ae</span></i> f.</td><td>Nominatiu, genitiu i gènere</td></tr>
+  <tr><td>Adjectiu</td><td><i>bonus, <span class="nw">-a</span>, <span class="nw">-um</span></i><br><i>omnis, <span class="nw">-e</span></i></td><td>Masculí, femení i neutre</td></tr>
+  <tr><td>Verb</td><td><i>capio, <span class="nw">-is</span>, <span class="nw">-ere</span>, cepi, captum</i></td><td>Els temes: present, infinitiu, perfet i supí</td></tr>
+  <tr class="dep"><td><b>Verb deponent</b></td><td><i>sequor, <span class="nw">-eris</span>, sequi, secutus sum</i><br><i>hortor, <span class="nw">-aris</span>, <span class="nw">-ari</span>, hortatus sum</i></td><td>Forma passiva, sentit actiu. L'enunciat és passiu: present en <i><span class="nw">-or</span></i>, infinitiu passiu (<i><span class="nw">-ari</span>, <span class="nw">-eri</span>, <span class="nw">-i</span>, <span class="nw">-iri</span></i>) i perfet amb participi + <i>sum</i>. No té supí a part.<span class="tdl"><a class="tl" href="#llati-passiva">La passiva i els deponents</a></span></td></tr>
 </table>
 <div class="mes" data-t="Més sobre l'enunciat">
 <p><b>El genitiu diu la declinació</b>: <i>-ae</i>, 1a; <i>-i</i>, 2a; <i>-is</i>, 3a; <i>-us</i>, 4a; <i>-ei</i>, 5a. A la 3a, a més, et dona l'arrel: <i>miles, -itis</i> → <i>milit-</i>.</p>
@@ -39,13 +40,13 @@ registraLlico({
 <ul class="notes">
   <li><b>Irregulars</b>: <i>sum, eo, fero, volo</i>. <i>fuit</i> → <i>sum</i>; <i>tulit</i> → <i>fero</i>.</li>
   <li><b>Compostos amb prefix</b>: <i>con-, ex-, in-, re-, trans-</i>… <i>transierant</i> → <i>transeo</i>.</li>
-  <li><b>Deponents</b>: forma passiva, sentit actiu. <i>secutae sunt</i> → <i>sequor</i>.</li>
+  <li><b>Deponents</b>: forma passiva, sentit actiu. <i>secutae sunt</i> → <i>sequor</i>. Vegeu <a class="tl" href="#llati-passiva">La passiva i els deponents</a>.</li>
   <li><b>Canvi de vocal</b> als compostos: <i>facio</i> → <i>efficio</i>; <i>iacio</i> → <i>conicio</i>.</li>
 </ul>
 <div class="mes" data-t="Més sobre els paranys">
 <p><b>Irregulars.</b> Canvien de tema i cal saber-ne l'enunciat: <i>sum, es, esse, fui</i>; <i>eo, is, ire, ii, itum</i> (anar); <i>fero, fers, ferre, tuli, latum</i> (portar); <i>volo, vis, velle, volui</i> (voler). Els seus compostos fan igual: <i>rettulit</i> → <i>refero</i>; <i>transierant</i> → <i>transeo</i>.</p>
 <p><b>Prefixos.</b> Sovint s'assimilen a la consonant següent: <i>con-</i> → <i>col-, com-</i> (<i>colligo</i>); <i>in-</i> → <i>im-</i> (<i>impono</i>); <i>ad-</i> → <i>ac-</i> (<i>accipio</i>); <i>ex-</i> → <i>ef-</i> (<i>efficio</i>). Busca el compost: té un significat propi, que no sempre és la suma de les parts.</p>
-<p><b>Deponents.</b> L'enunciat ja és passiu: <i>sequor, -eris, -i, secutus sum</i>; <i>hortor, -aris, -ari, hortatus sum</i>. Si busques «sequo», no el trobaràs.</p>
+<p><b>Deponents.</b> L'enunciat ja és passiu: <i>sequor, -eris, -i, secutus sum</i>; <i>hortor, -aris, -ari, hortatus sum</i>. Si busques «sequo», no el trobaràs. Més a <a class="tl" href="#llati-passiva">La passiva i els deponents</a>.</p>
 <p><b>Canvi de vocal.</b> Dins d'un compost, la <i>a</i> o la <i>e</i> del verb simple sovint passa a <i>i</i>: <i>facio</i> → <i>efficio</i>; <i>capio</i> → <i>accipio, recipio</i>; <i>iacio</i> → <i>conicio</i>. Per tant, <i>effecit</i> es busca a <i>efficio</i>, no a <i>facio</i>.</p>
 </div>
 
@@ -65,14 +66,21 @@ registraLlico({
 <h3>5. Les abreviatures</h3>
 <p>Cada diccionari en té la llista al principi. Aquestes són les més freqüents:</p>
 <table class="t">
-  <tr><th>Abreviatura</th><th>Vol dir</th><th>Abreviatura</th><th>Vol dir</th></tr>
-  <tr><td>m., f., n.</td><td>masculí, femení, neutre</td><td>tr., intr.</td><td>transitiu, intransitiu</td></tr>
-  <tr><td>sg., pl.</td><td>singular, plural</td><td>dep.</td><td>deponent</td></tr>
-  <tr><td>adj.</td><td>adjectiu</td><td>impers.</td><td>impersonal</td></tr>
-  <tr><td>adv.</td><td>adverbi</td><td>perf., sup.</td><td>perfet, supí</td></tr>
-  <tr><td>prep.</td><td>preposició</td><td>+ ac., + abl.</td><td>es construeix amb acusatiu, ablatiu…</td></tr>
-  <tr><td>conj.</td><td>conjunció</td><td>fig.</td><td>sentit figurat</td></tr>
-  <tr><td>pron.</td><td>pronom</td><td>v.</td><td>vegeu (remet a una altra entrada)</td></tr>
+  <tr><th>Abreviatura</th><th>Vol dir</th></tr>
+  <tr><td>m., f., n.</td><td>masculí, femení, neutre</td></tr>
+  <tr><td>sg., pl.</td><td>singular, plural</td></tr>
+  <tr><td>adj.</td><td>adjectiu</td></tr>
+  <tr><td>adv.</td><td>adverbi</td></tr>
+  <tr><td>prep.</td><td>preposició</td></tr>
+  <tr><td>conj.</td><td>conjunció</td></tr>
+  <tr><td>pron.</td><td>pronom</td></tr>
+  <tr><td>tr., intr.</td><td>transitiu, intransitiu</td></tr>
+  <tr><td>dep.</td><td>deponent</td></tr>
+  <tr><td>impers.</td><td>impersonal</td></tr>
+  <tr><td>perf., sup.</td><td>perfet, supí</td></tr>
+  <tr><td>+ ac., + abl.</td><td>es construeix amb acusatiu, ablatiu…</td></tr>
+  <tr><td>fig.</td><td>sentit figurat</td></tr>
+  <tr><td>v.</td><td>vegeu (remet a una altra entrada)</td></tr>
 </table>
 `,
   practica: [

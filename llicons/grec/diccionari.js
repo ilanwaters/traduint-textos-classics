@@ -72,13 +72,19 @@ registraLlico({
 <h3>6. Les abreviatures</h3>
 <p>Cada diccionari en té la llista al principi. Aquestes són les més freqüents:</p>
 <table class="t">
-  <tr><th>Abreviatura</th><th>Vol dir</th><th>Abreviatura</th><th>Vol dir</th></tr>
-  <tr><td>m., f., n.</td><td>masculí, femení, neutre</td><td>fut., aor., pf.</td><td>futur, aorist, perfet</td></tr>
-  <tr><td>adj.</td><td>adjectiu</td><td>med., pass.</td><td>veu mitjana, passiva</td></tr>
-  <tr><td>adv.</td><td>adverbi</td><td>dep.</td><td>deponent</td></tr>
-  <tr><td>prep.</td><td>preposició</td><td>tr., intr.</td><td>transitiu, intransitiu</td></tr>
-  <tr><td>conj.</td><td>conjunció</td><td>+ gen., + dat.</td><td>es construeix amb genitiu, datiu…</td></tr>
-  <tr><td>pron.</td><td>pronom</td><td>v.</td><td>vegeu (remet a una altra entrada)</td></tr>
+  <tr><th>Abreviatura</th><th>Vol dir</th></tr>
+  <tr><td>m., f., n.</td><td>masculí, femení, neutre</td></tr>
+  <tr><td>adj.</td><td>adjectiu</td></tr>
+  <tr><td>adv.</td><td>adverbi</td></tr>
+  <tr><td>prep.</td><td>preposició</td></tr>
+  <tr><td>conj.</td><td>conjunció</td></tr>
+  <tr><td>pron.</td><td>pronom</td></tr>
+  <tr><td>fut., aor., pf.</td><td>futur, aorist, perfet</td></tr>
+  <tr><td>med., pass.</td><td>veu mitjana, passiva</td></tr>
+  <tr><td>dep.</td><td>deponent</td></tr>
+  <tr><td>tr., intr.</td><td>transitiu, intransitiu</td></tr>
+  <tr><td>+ gen., + dat.</td><td>es construeix amb genitiu, datiu…</td></tr>
+  <tr><td>v.</td><td>vegeu (remet a una altra entrada)</td></tr>
 </table>
 `,
   practica: [
