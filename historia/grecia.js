@@ -13,7 +13,7 @@ registraHistoria({
              peu: `Minoics i micènics cap al 1450 aC. Mapa: Atlasabierto, <a href="https://creativecommons.org/licenses/by/4.0/deed.ca">CC BY 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Atlas_Abierto_-_Grecia_antigua_-_c._1450_a._C._-_Minoicos_y_mic%C3%A9nicos.svg">Wikimedia Commons</a>.`} },
     { id: "fosca", titol: "L'època fosca i Homer", dates: "c. 1200-750 aC",
       html: `<p>Després de la caiguda dels palaus, la població es va reduir, les ciutats es van buidar i es va perdre l'escriptura. Per això en sabem tan poc: d'aquí el nom d'«època fosca». Es van començar a fer servir eines de ferro, i molts grecs van emigrar a les illes i a la costa de l'Àsia Menor.</p>
-<p>Cap al segle VIII aC tot es reactiva: els grecs adapten l'alfabet dels fenicis, i es posen per escrit la <i>Ilíada</i> i l'<i>Odissea</i>, que la tradició atribueix a Homer i que recullen segles de poesia oral. Segons la tradició, els primers Jocs Olímpics es van celebrar el 776 aC.</p>`,
+<p>Cap al segle VIII aC tot es reactiva: els grecs adapten l'alfabet dels fenicis, i cap a finals de segle es componen la <i>Ilíada</i> i l'<i>Odissea</i>, que la tradició atribueix a Homer i que recullen segles de poesia oral. Quan es van fixar per escrit és discutit. Segons la tradició, els primers Jocs Olímpics es van celebrar el 776 aC.</p>`,
       entrades: [],
       textos: [] },
     { id: "arcaica", titol: "L'època arcaica: polis i colonització", dates: "c. 750-480 aC",

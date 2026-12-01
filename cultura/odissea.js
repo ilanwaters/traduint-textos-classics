@@ -17,7 +17,7 @@ registraEntrada({
 </ul>
 <p>El poema no comença pel principi, sinó al mig de la història (<i>in medias res</i>): el que havia passat abans s'explica més endavant.</p>
 <h3>Llegenda i història</h3>
-<p>No sabem si Homer va existir, ni si la <i>Ilíada</i> i l'<i>Odissea</i> són del mateix autor. El poema barreja records de l'edat del bronze, costums de l'època en què es va posar per escrit i elements fantàstics: és literatura, no un relat històric.</p>
+<p>No sabem si Homer va existir, ni si la <i>Ilíada</i> i l'<i>Odissea</i> són del mateix autor. El poema barreja records de l'edat del bronze, costums de l'època en què es va compondre i elements fantàstics: és literatura, no un relat històric.</p>
 <h3>A la PAU</h3>
 <p>És una de les <a href="#pau-grec">lectures obligatòries de grec</a> de la PAU 2027 i 2028: cal conèixer-ne el contingut, la trama, els personatges i el context.</p>
 <h3>I avui?</h3>
