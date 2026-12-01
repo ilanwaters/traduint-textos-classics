@@ -1,11 +1,11 @@
-/* Lliçó: La passiva i els deponents (Llatí, nivell 2)
+/* Lliçó: La passiva i els deponents (Llatí, Morfologia)
    Format: vegeu README.md. Cada <div class="mes"> és una explicació llarga: s'amaga darrere d'una ⓘ al títol anterior. */
 registraLlico({
   id: "llati-passiva",
   llengua: "Llatí",
-  nivell: 2,
+  apartat: "morfologia",
   titol: "La passiva i els deponents",
-  ordre: 3,
+  ordre: 2,
   html: `
 <p>En passiva, el subjecte <b>rep</b> l'acció. A Dèdal, el Minotaure és tancat al laberint: <i>in quo est conclusus</i>, «en el qual va ser tancat».</p>
 

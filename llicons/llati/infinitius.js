@@ -1,9 +1,9 @@
-/* Lliçó: Infinitius: acusatiu + infinitiu (Llatí, nivell 3)
+/* Lliçó: Infinitius: acusatiu + infinitiu (Llatí, Les construccions de la PAU)
    Format: vegeu README.md */
 registraLlico({
   id: "llati-infinitius",
   llengua: "Llatí",
-  nivell: 3,
+  apartat: "pau",
   titol: "Infinitius: acusatiu + infinitiu",
   ordre: 3,
   html: `<p>Properament.</p>`

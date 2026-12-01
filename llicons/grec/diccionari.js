@@ -1,10 +1,10 @@
-/* Lliçó: Com es busca una paraula al diccionari (Grec, nivell 1)
+/* Lliçó: Com es busca una paraula al diccionari (Grec, Introducció)
    Format: vegeu README.md. Cada <div class="mes"> és una explicació llarga: s'amaga darrere d'una ⓘ al títol anterior.
    practica: formes reals dels textos de la web (vegeu README.md, «Pràctica»). */
 registraLlico({
   id: "grec-diccionari",
   llengua: "Grec",
-  nivell: 1,
+  apartat: "intro",
   titol: "Com es busca una paraula al diccionari",
   ordre: 2,
   html: `

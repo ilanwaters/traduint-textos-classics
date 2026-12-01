@@ -1,10 +1,10 @@
-/* Lliçó: Com es busca una paraula al diccionari (Llatí, nivell 1)
+/* Lliçó: Com es busca una paraula al diccionari (Llatí, Introducció)
    Format: vegeu README.md. Cada <div class="mes"> és una explicació llarga: s'amaga darrere d'una ⓘ al títol anterior.
    practica: formes reals dels textos de la web (vegeu README.md, «Pràctica»). */
 registraLlico({
   id: "llati-diccionari",
   llengua: "Llatí",
-  nivell: 1,
+  apartat: "intro",
   titol: "Com es busca una paraula al diccionari",
   ordre: 4,
   html: `

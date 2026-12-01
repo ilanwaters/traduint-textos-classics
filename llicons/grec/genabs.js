@@ -1,9 +1,9 @@
-/* Lliçó: El genitiu absolut (Grec, nivell 3)
+/* Lliçó: El genitiu absolut (Grec, Les construccions de la PAU)
    Format: vegeu README.md */
 registraLlico({
   id: "grec-genabs",
   llengua: "Grec",
-  nivell: 3,
+  apartat: "pau",
   titol: "El genitiu absolut",
   ordre: 2,
   html: `<p>Properament.</p>`

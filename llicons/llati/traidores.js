@@ -1,9 +1,9 @@
-/* Lliçó: Les terminacions traïdores (Llatí, nivell 1)
+/* Lliçó: Les terminacions traïdores (Llatí, Introducció)
    Format: vegeu README.md */
 registraLlico({
   id: "llati-traidores",
   llengua: "Llatí",
-  nivell: 1,
+  apartat: "intro",
   titol: "Les terminacions traïdores",
   ordre: 5,
   html: `<p>Properament.</p>`

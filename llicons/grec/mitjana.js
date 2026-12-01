@@ -1,9 +1,9 @@
-/* Lliçó: Veu mitjana i passiva (Grec, nivell 2)
+/* Lliçó: Veu mitjana i passiva (Grec, Morfologia)
    Format: vegeu README.md */
 registraLlico({
   id: "grec-mitjana",
   llengua: "Grec",
-  nivell: 2,
+  apartat: "morfologia",
   titol: "Veu mitjana i passiva",
   ordre: 2,
   html: `

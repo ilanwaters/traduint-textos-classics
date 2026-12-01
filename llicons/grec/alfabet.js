@@ -1,9 +1,9 @@
-/* Lliçó: L'alfabet (Grec, nivell 1)
+/* Lliçó: L'alfabet (Grec, Introducció)
    Format: vegeu README.md */
 registraLlico({
   id: "grec-alfabet",
   llengua: "Grec",
-  nivell: 1,
+  apartat: "intro",
   titol: "L'alfabet",
   ordre: 1,
   html: `<p>Properament.</p>`

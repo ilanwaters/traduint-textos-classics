@@ -1,9 +1,9 @@
-/* Lliçó: Participis: concertat i ablatiu absolut (Llatí, nivell 3)
+/* Lliçó: Participis: concertat i ablatiu absolut (Llatí, Les construccions de la PAU)
    Format: vegeu README.md. Cada <div class="mes"> és una explicació llarga: s'amaga darrere d'una ⓘ al títol anterior. */
 registraLlico({
   id: "llati-participis",
   llengua: "Llatí",
-  nivell: 3,
+  apartat: "pau",
   titol: "Participis: concertat i ablatiu absolut",
   ordre: 2,
   html: `

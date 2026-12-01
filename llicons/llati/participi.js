@@ -1,11 +1,11 @@
-/* Lliçó: El participi (Llatí, nivell 2)
+/* Lliçó: El participi (Llatí, Formes nominals del verb)
    Format: vegeu README.md. Cada <div class="mes"> és una explicació llarga: s'amaga darrere d'una ⓘ al títol anterior. */
 registraLlico({
   id: "llati-participi",
   llengua: "Llatí",
-  nivell: 2,
+  apartat: "formes",
   titol: "El participi",
-  ordre: 2,
+  ordre: 1,
   html: `
 <p>El participi és un <b>adjectiu verbal</b>: es declina i concorda com un adjectiu, però té temps i veu, i porta complements, com un verb. A Dèdal, <i>altius volans</i>: <i>volans</i> concorda amb <i>Icarus</i> (com un adjectiu) i porta l'adverbi <i>altius</i> (com un verb): «volant més amunt».</p>
 

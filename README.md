@@ -20,8 +20,8 @@ historia/*.js         guies d'història (un fitxer per història: roma.js, greci
 img/cultura/          imatges de les entrades
 img/historia/         mapes històrics de la guia d'història
 textos/*.js           un fitxer per text
-llicons/llati/*.js    lliçons d'introducció al llatí
-llicons/grec/*.js     lliçons d'introducció al grec
+llicons/llati/*.js    lliçons de la Gramàtica llatina
+llicons/grec/*.js     lliçons de la Gramàtica grega
 llicons/metode.js     pàgina «El mètode»
 llicons/sobre.js      pàgina «Qui som i per què»
 PENDENT.md            feina pendent
@@ -39,14 +39,14 @@ PENDENT.md            feina pendent
 
 ## Pàgines i menú
 
-Les pàgines generals tenen un menú lateral. Al mòbil, el menú s'obre amb el botó «Menú». «Introducció al llatí» i «Introducció al grec» són plegables, i dins de cadascuna també ho són els tres nivells. Per defecte surten plegades; si ets dins d'una lliçó, la seva llengua i el seu nivell surten desplegats. Els textos tenen el seu propi menú de passos.
+Les pàgines generals tenen un menú lateral. Al mòbil, el menú s'obre amb el botó «Menú». «Gramàtica llatina» i «Gramàtica grega» són plegables, i dins de cadascuna també ho són els apartats (vegeu «Afegir o omplir una lliçó»). Per defecte surten plegades; si ets dins d'una lliçó o a les Taules, la seva llengua i el seu apartat surten desplegats. Un apartat sense lliçons no surt. Els textos tenen el seu propi menú de passos.
 
 | Adreça | Pàgina |
 |---|---|
 | `#` | Inici (portada) |
 | `#textos`, `#textos-llati`, `#textos-grec` | Índex de textos |
 | `#metode` | El mètode (contingut a `llicons/metode.js`) |
-| `#llati-…`, `#grec-…` | Lliçons d'introducció (vegeu a sota) |
+| `#llati-…`, `#grec-…` | Lliçons de la gramàtica (vegeu a sota) |
 | `#cultura` | Diccionari de cultura: totes les entrades (A–Z), amb cercador i filtre per categoria |
 | `#cultura-mapa` | Mapa dels textos: totes les entrades amb `lloc` en un mapa gran |
 | `#cultura-cat-<categoria>` | Una categoria: `#cultura-cat-mitologia`, `#cultura-cat-autors-i-obres`… |
@@ -59,9 +59,9 @@ Les pàgines generals tenen un menú lateral. Al mòbil, el menú s'obre amb el 
 
 ## Orientació per a qui arriba sol
 
-- **Portada: «Per on començo?».** Tres targetes abans de la llista de textos: «Preparo la PAU» (porta a `#metode`), «No he fet mai llatí ni grec» (porta a la primera lliçó del nivell 1 de cada llengua) i «M'interessa la història» (porta a `#historia-roma`).
+- **Portada: «Per on començo?».** Tres targetes abans de la llista de textos: «Preparo la PAU» (porta a `#metode`), «No he fet mai llatí ni grec» (porta a la primera lliçó de la Introducció de cada llengua) i «M'interessa la història» (porta a `#historia-roma`).
 - **«Següent», al final de cada pàgina** (es calcula sol, no cal escriure'l):
-  - lliçó: la lliçó següent, en l'ordre del menú (nivell i `ordre`); a l'última lliçó de cada nivell, a més, «Ara posa-ho en pràctica» amb el text `recomanat` de la llengua;
+  - lliçó: la lliçó següent, en l'ordre del menú (apartat i `ordre`); a l'última lliçó de cada apartat, a més, «Ara posa-ho en pràctica» amb el text `recomanat` de la llengua;
   - «El mètode»: «Tradueix el teu primer text», amb el text recomanat de llatí i el de grec;
   - text (a l'últim pas): «Un altre text», el següent de la mateixa llengua amb un `nivell` igual o una mica més alt.
 - **Visita guiada.** La primera vegada que algú obre un text surt una visita de 4 passos: una bombolla que assenyala l'element real i enfosqueix la resta (els passos del text, una paraula subratllada amb punts, una icona ⓘ i el botó «Accepta»). Es fa sobre la graella de la primera frase que té paraules clicables i, en acabar, torna al pas on era l'alumne. Té «Següent», «Salta», una creu i la tecla Esc. Es desa al `localStorage` (clau `ttc-visita-vista`) que ja s'ha vist; si el navegador no deixa desar, no torna a sortir fins que es recarrega la pàgina. L'enllaç «Com funciona?» (al final del menú de passos a l'ordinador i a la capçalera al mòbil) la torna a obrir. Està feta a mà, sense llibreries, a `js/motor.js` (`startTour`).
@@ -74,21 +74,30 @@ Cada lliçó és un fitxer a `llicons/llati/` o `llicons/grec/`:
 registraLlico({
   id: "llati-relatiu",            // adreça: .../#llati-relatiu
   llengua: "Llatí",               // "Llatí" o "Grec": grup del menú
-  nivell: 3,                      // 1, 2 o 3
+  apartat: "pau",                 // id d'un apartat (vegeu a sota)
   titol: "El relatiu",
-  ordre: 1,                       // posició dins del nivell
+  ordre: 1,                       // posició dins de l'apartat
   html: `<p>…</p>`,               // contingut (HTML)
   practica: [ … ]                 // (opcional) exercici al final; vegeu «Pràctica»
 });
 ```
 
-Els nivells són els mateixos per a les dues llengües (els noms són a `NIVELLS`, a `js/motor.js`):
+La gramàtica s'organitza per apartats temàtics, com una gramàtica de butxaca. Són els mateixos per a les dues llengües i es defineixen, en ordre, a `APARTATS` (`js/motor.js`), amb `id`, `nom` i una `intro` opcional:
 
-1. Els senyals bàsics
-2. Temps i veus
-3. Les construccions de la PAU
+| `apartat` | Nom | Què hi va |
+|---|---|---|
+| `intro` | Introducció | Per a qui no ha fet mai llatí o grec |
+| `morfologia` | Morfologia | Noms, adjectius, pronoms i verb. El primer element són les Taules de consulta de la llengua |
+| `formes` | Formes nominals del verb | Participi, infinitiu, gerundi i gerundiu, supí |
+| `casos` | Sintaxi dels casos | Usos dels casos i preposicions |
+| `oracio` | Sintaxi de l'oració | Concordança, relatives, subordinades, estil indirecte |
+| `pau` | Les construccions de la PAU | El que més surt a les preguntes de gramàtica i més costa de traduir |
 
-Per afegir una lliçó nova, crea el fitxer i afegeix-ne la línia a `index.html`, al bloc de lliçons. El menú es fa sol a partir de `llengua`, `nivell` i `ordre`. Ara mateix tenen contingut «Veu mitjana i passiva» (grec), les dues lliçons de diccionari i, en llatí, «El participi» (`#llati-participi`, nivell 2, ordre 2), «La passiva i els deponents» (`#llati-passiva`, nivell 2, ordre 3) i «Participis: concertat i ablatiu absolut» (`#llati-participis`, nivell 3); les altres diuen «Properament».
+- Al menú i a la capçalera de la lliçó surt el nom de l'apartat, sense números: «Gramàtica llatina · Morfologia».
+- Un apartat sense lliçons no surt al menú (Morfologia surt també si la llengua té Taules).
+- `intro`: un paràgraf breu, en un requadre, a dalt de la primera lliçó de l'apartat. `{llengua}` es canvia per «llatí» o «grec». Ara en tenen la Introducció i Les construccions de la PAU.
+
+Per afegir una lliçó nova, crea el fitxer i afegeix-ne la línia a `index.html`, al bloc de lliçons. El menú es fa sol a partir de `llengua`, `apartat` i `ordre`. Ara mateix tenen contingut «Veu mitjana i passiva» (grec), les dues lliçons de diccionari i, en llatí, «El participi» (`#llati-participi`, Formes nominals del verb), «La passiva i els deponents» (`#llati-passiva`, Morfologia) i «Participis: concertat i ablatiu absolut» (`#llati-participis`, Les construccions de la PAU); les altres diuen «Properament».
 
 **Enllaços entre lliçons i fitxes.** Les lliçons s'enllacen entre elles amb `<a href="#<id>">` i amb les Taules amb `data-taula` (vegeu «Taules de consulta»). Una fitxa de gramàtica pot acabar amb `<p class="tmore">Més a la lliçó: <a href="#llati-passiva" data-close="1">…</a></p>`: `data-close` tanca la finestra abans d'anar-hi. Ara el porten `g-perfpas` (El participi i La passiva), `g-deponent` (La passiva), `g-partconc` i `g-ablabs` (Participis: concertat i ablatiu absolut).
 
@@ -96,7 +105,7 @@ Per afegir una lliçó nova, crea el fitxer i afegeix-ne la línia a `index.html
 
 ### Lliçons de diccionari
 
-«Com es busca una paraula al diccionari» (bloc 1 del marc curricular, Traducció): `llicons/llati/diccionari.js` (`#llati-diccionari`, nivell 1, ordre 4, després de «Les terminacions que delaten el cas») i `llicons/grec/diccionari.js` (`#grec-diccionari`, nivell 1, ordre 2, després de «L'alfabet»). Expliquen l'enunciat, com passar de la forma del text a la del diccionari, els paranys, com triar el significat (lligat als «Criteris de traducció») i les abreviatures. Les enllacen, amb una icona ⓘ discreta («Com es busca al diccionari») que porta a la lliçó de la llengua del text:
+«Com es busca una paraula al diccionari» (bloc 1 del marc curricular, Traducció): `llicons/llati/diccionari.js` (`#llati-diccionari`, Introducció, ordre 4, després de «Les terminacions que delaten el cas») i `llicons/grec/diccionari.js` (`#grec-diccionari`, Introducció, ordre 2, després de «L'alfabet»). Expliquen l'enunciat, com passar de la forma del text a la del diccionari, els paranys, com triar el significat (lligat als «Criteris de traducció») i les abreviatures. Les enllacen, amb una icona ⓘ discreta («Com es busca al diccionari») que porta a la lliçó de la llengua del text:
 
 - el títol de la finestra del 📖 Lèxic;
 - el títol «Vocabulari de la frase» de cada graella.
@@ -140,7 +149,7 @@ registraTaules("Llatí", [              // "Llatí" o "Grec": la llengua dels te
 - **Negreta = traïdora**: la terminació pot ser més d'un cas, nombre o forma (`-ae`, `-i`, `-is`, `-a`, `-us`, `-e`…). La ⓘ de cada taula explica com desfer el dubte (concordança, verb, preposicions, context). La ⓘ de la barra de blocs explica com es llegeixen les taules.
 - **On surten:**
   - Als textos, el botó **📋 Taules**, als mateixos llocs que 📖 Lèxic (a la capçalera al mòbil i al menú de passos, just després de Lèxic). Obre una finestra emergent, com el Lèxic: no canvia de pas i, en tancar-la, l'alumne és on era. Mostra les taules de la llengua del text; si encara no n'hi ha (grec), el botó no surt.
-  - A la pàgina `#taules-<llengua>` (`#taules-llati`), al menú lateral com a «Taules de consulta». Si mai hi ha taules de més d'una llengua, l'entrada del menú es torna un grup plegable amb una línia per llengua.
+  - A la pàgina `#taules-<llengua>` (`#taules-llati`), que surt al menú com a primer element de l'apartat Morfologia de la gramàtica de la seva llengua («Gramàtica llatina › Morfologia › Taules de consulta»). Quan hi hagi `taules/grec.js`, sortirà sola a la Gramàtica grega.
   - Totes dues fan servir les mateixes dades i la mateixa funció (`taulesHTML`, a `js/motor.js`): a dalt, la tria de bloc (Noms · Adjectius · Pronoms · Verb); a sota, les taules del bloc. El bloc triat es recorda mentre no es recarrega la pàgina.
 - **Enllaç des de les fitxes.** Una fitxa de gramàtica pot portar al final `<p class="tmore"><a href="#taules-llati" data-taula="llati:decl4">Veure totes les taules</a></p>`: obre la finestra de Taules al bloc de la taula `decl4` i hi baixa. Si s'obre des d'una altra finestra, «← Enrere» hi torna. Ara el porten `g-adj3`, `g-decl4`, `g-decl5` i `g-relatiu`.
 - **Mòbil.** Les taules tenen com a molt quatre columnes curtes, perquè hi càpiguen a 360 px. Si mai n'hi ha una de més ampla, es desplaça de costat dins del seu requadre, sense moure la pàgina.

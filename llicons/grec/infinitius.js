@@ -1,9 +1,9 @@
-/* Lliçó: Infinitius (Grec, nivell 3)
+/* Lliçó: Infinitius (Grec, Les construccions de la PAU)
    Format: vegeu README.md */
 registraLlico({
   id: "grec-infinitius",
   llengua: "Grec",
-  nivell: 3,
+  apartat: "pau",
   titol: "Infinitius",
   ordre: 4,
   html: `<p>Properament.</p>`

@@ -9,7 +9,7 @@ registraLlico({
 <p>El mètode consisteix a <b>desmuntar el text en frases simples</b>, traduir-les una per una i, al final, <b>tornar-les a muntar</b>. Una frase simple té <b>un sol verb</b>, amb el seu subjecte i els seus complements.</p>
 
 <h3>Abans de començar: què cal saber</h3>
-<p>El mètode no substitueix la gramàtica: l'ordena. Per fer-lo servir, necessites uns coneixements mínims, que trobaràs al nivell 1 de les introduccions al llatí i al grec:</p>
+<p>El mètode no substitueix la gramàtica: l'ordena. Per fer-lo servir, necessites uns coneixements mínims, que trobaràs a la Introducció de la Gramàtica llatina i de la Gramàtica grega:</p>
 <ul class="notes">
   <li><b>Què és un cas</b> i quina funció sol fer cadascun: el nominatiu, de subjecte; l'acusatiu, de complement directe; el genitiu, de complement del nom; el datiu, de complement indirecte; i, en llatí, l'ablatiu, de complement circumstancial.</li>
   <li><b>Reconèixer un verb conjugat</b> i saber-ne la persona i el nombre per la terminació. Per exemple, en llatí <i>-t</i> és «ell, ella» i <i>-nt</i> és «ells, elles».</li>

@@ -205,33 +205,46 @@ function nextText(T){const L=["inici","mitja","pau"],ci=L.indexOf(T.nivell),O=TE
  C.sort((a,b)=>a.d-b.d||a.o-b.o);return C.length?C[0].t:null}
 const nextLink=(lbl,href,txt)=>`<p class="next">${lbl}: <a href="${href}">${esc(txt)}</a></p>`;
 const HOMEA=`<a href="#" data-home="1" style="color:inherit">Inici</a>`;
-const LLENG={"Llatí":"Introducció al llatí","Grec":"Introducció al grec"};
-const NIVELLS={1:"Els senyals bàsics",2:"Temps i veus",3:"Les construccions de la PAU"};
+const LLENG={"Llatí":"Gramàtica llatina","Grec":"Gramàtica grega"};
+/* Apartats de la gramàtica, en ordre (els mateixos per a les dues llengües). Una lliçó hi va amb el camp «apartat».
+   intro (opcional): paràgraf que surt a dalt de la primera lliçó de l'apartat; {llengua} es canvia per «llatí» o «grec». */
+const APARTATS=[
+ {id:"intro",nom:"Introducció",intro:"Per a qui no ha fet mai {llengua}: els senyals bàsics per començar a llegir un text, sense memoritzar declinacions senceres."},
+ {id:"morfologia",nom:"Morfologia"},
+ {id:"formes",nom:"Formes nominals del verb"},
+ {id:"casos",nom:"Sintaxi dels casos"},
+ {id:"oracio",nom:"Sintaxi de l'oració"},
+ {id:"pau",nom:"Les construccions de la PAU",intro:"Aquestes són les construccions que més surten a les preguntes de gramàtica de la PAU i les que més costen de traduir. No és una llista completa de la sintaxi (per això hi ha els altres apartats): és el que convé dominar abans de l'examen."}];
+const APX=id=>APARTATS.findIndex(a=>a.id==id);
+/* Lliçons d'una llengua en l'ordre del menú: apartat i, dins de l'apartat, «ordre». */
+const llicsDe=l=>LLICONS.filter(x=>x.llengua==l&&APX(x.apartat)>=0).sort((a,b)=>APX(a.apartat)-APX(b.apartat)||a.ordre-b.ordre);
 const MOPEN=new Set();
 function genMenu(cur){CURT=null;nav.hidden=false;nav.classList.add("gen");nav.classList.remove("open");document.getElementById("layout").classList.add("side");
  const it=(h,t)=>`<a href="#${h}"${h==""?' data-home="1"':""} class="${h==cur?"cur ":""}seen"${h==cur?' aria-current="page"':""}>${esc(t)}</a>`;
  const C=LLICONS.find(x=>x.id==cur);
  const grp=(key,cls,label,inner,has)=>`<details class="${cls}" data-mk="${key}"${has||MOPEN.has(key)?" open":""}><summary>${esc(label)}</summary>${inner}</details>`;
- const lang=l=>{const L=LLICONS.filter(x=>x.llengua==l);if(!L.length)return"";
-  const lv=[...new Set(L.map(x=>x.nivell))].sort().map(n=>grp(l+"-"+n,"mn",`Nivell ${n}. ${NIVELLS[n]||""}`,
-   L.filter(x=>x.nivell==n).sort((a,b)=>a.ordre-b.ordre).map(x=>it(x.id,x.titol)).join(""),C&&C.llengua==l&&C.nivell==n)).join("");
-  return grp(l,"mg",LLENG[l],lv,C&&C.llengua==l)};
+ /* Gramàtica de cada llengua: un grup per apartat. Les Taules de consulta són el primer element de Morfologia.
+    Un apartat sense lliçons (ni taules) no surt. */
+ const lang=l=>{const L=llicsDe(l),tau=hasTau(l)?"taules-"+slug(l):"";
+  const ap=APARTATS.map(a=>{const A=L.filter(x=>x.apartat==a.id),t=a.id=="morfologia"&&tau;if(!A.length&&!t)return "";
+   return grp(l+"-"+a.id,"mn",a.nom,(t?it(tau,"Taules de consulta"):"")+A.map(x=>it(x.id,x.titol)).join(""),(C&&C.llengua==l&&C.apartat==a.id)||(t&&cur==tau))}).join("");
+  return ap?grp(l,"mg",LLENG[l],ap,(C&&C.llengua==l)||(tau&&cur==tau)):""};
  const sb=LLICONS.find(x=>x.id=="sobre");
  /* Dins de Cultura, «Història» és un subgrup: les guies (historia/*.js) i la categoria del Diccionari. */
  const hist=grp("Cultura-historia","mn","Història",HISTORIES.map(h=>it("historia-"+h.id,h.titol)).join("")+it("cultura-cat-historia","Personatges i fets (A–Z)"),cur.startsWith("historia")||cur=="cultura-cat-historia");
  nav.innerHTML=`<button class="menubtn" aria-expanded="false" data-menu="1">Menú</button><div class="genlist">`+it("","Inici")+it("textos","Textos")+it("metode","El mètode")+
-  LANGS.map(lang).join("")+taulesMenu(it,grp,cur)+
+  LANGS.map(lang).join("")+
   grp("Cultura","mg","Cultura",it("cultura","Totes les entrades (A–Z)")+it("cultura-mapa","Mapa dels textos")+CATEGORIES.map(c=>c.id=="historia"?hist:it("cultura-cat-"+c.id,c.nom)).join(""),cur.startsWith("cultura")||cur.startsWith("historia"))+
   it("sobre",sb?sb.titol:"Qui som i per què")+`</div>`}
 function home(){genMenu("");
  setHead("Llatí i grec","Traduint textos clàssics","Traduir textos de llatí i grec de la PAU, pas a pas.");
  const group=l=>{const L=TEXTS.filter(t=>t.lang==l);if(!L.length)return"";const R=L.slice(-4).reverse();
   return `<section class="lang"><div class="lh"><h2>${l}</h2><a class="more" href="#textos-${slug(l)}">Tots els textos de ${l.toLowerCase()} (${L.length})</a></div><div class="cards">${R.map(t=>`<a class="tcard" href="#${t.id}"><span class="tt">${esc(t.title)}</span><span class="ts">${meta(t)}</span>${tags(t)}</a>`).join("")}</div></section>`};
- const first=l=>LLICONS.filter(x=>x.llengua==l&&x.nivell==1).sort((a,b)=>a.ordre-b.ordre)[0],fl=first("Llatí"),fg=first("Grec");
+ const first=l=>llicsDe(l).find(x=>x.apartat=="intro"),fl=first("Llatí"),fg=first("Grec");
  const card=(t,p,b)=>`<div class="scard"><h3>${t}</h3><p>${p}</p><div class="sbtn">${b}</div></div>`;
  panel.innerHTML=`<section class="start" aria-labelledby="sth"><h2 id="sth">Per on començo?</h2><div class="scards">
   ${card("Preparo la PAU","Aprèn el mètode en cinc minuts i posa'l en pràctica amb un examen real.",`<a class="btn pri" href="#metode">Comença</a>`)}
-  ${card("No he fet mai llatí ni grec","Comença pels senyals bàsics i tradueix el teu primer text.",(fl?`<a class="btn" href="#${fl.id}">Llatí</a>`:"")+(fg?`<a class="btn" href="#${fg.id}">Grec</a>`:""))}
+  ${card("No he fet mai llatí ni grec","Comença per la Introducció de la gramàtica i tradueix el teu primer text.",(fl?`<a class="btn" href="#${fl.id}">Llatí</a>`:"")+(fg?`<a class="btn" href="#${fg.id}">Grec</a>`:""))}
   ${card("M'interessa la història","Una guia per situar Roma i Grècia, i els personatges que surten als textos.",`<a class="btn" href="#${HISTORIES.some(h=>h.id=="roma")?"historia-roma":"cultura"}">Obre la guia</a>`)}
  </div></section>${LANGS.map(group).join("")}`}
 function metode(){genMenu("metode");const L=LLICONS.find(x=>x.id=="metode");setHead(HOMEA,L?L.titol:"El mètode","");
@@ -239,7 +252,8 @@ function metode(){genMenu("metode");const L=LLICONS.find(x=>x.id=="metode");setH
  panel.innerHTML=(L?`<div class="llico">${L.html}</div>`:`<p>Properament.</p>`)+(R.length?`<p class="next">Tradueix el teu primer text: ${R.map(t=>`<a href="#${t.id}">${esc(t.title)}</a> <span class="ts">(${t.lang.toLowerCase()})</span>`).join(" · ")}</p>`:"")}
 function sobre(){genMenu("sobre");const L=LLICONS.find(x=>x.id=="sobre");setHead(HOMEA,L?L.titol:"Qui som i per què","");
  panel.innerHTML=L?`<div class="llico">${L.html}</div>`:`<p>Properament.</p>`}
-/* Al final de cada lliçó: la següent (en l'ordre del menú) i, si és l'última del nivell, el text recomanat de la llengua. */
+/* Al final de cada lliçó: la següent (en l'ordre del menú) i, si és l'última de l'apartat, el text recomanat de la llengua.
+   A dalt de la primera lliçó d'un apartat, la seva intro (si en té). */
 /* Explicacions llargues de les lliçons: un <div class="mes"> s'amaga i la seva ⓘ va al títol (h3) anterior. */
 function mesInfo(){panel.querySelectorAll(".llico .mes").forEach((d,k)=>{let p=d.previousElementSibling;while(p&&p.tagName!="H3")p=p.previousElementSibling;
  p=p||d.previousElementSibling;if(!p)return;d.classList.add("tinfo");d.dataset.tio="m"+k;d.hidden=true;p.insertAdjacentHTML("beforeend",tiBtn("m"+k,d.dataset.t||"Més explicació"))})}
@@ -258,9 +272,9 @@ function checkPrac(li){const sec=li.closest(".prac"),L=LLICONS.find(x=>x.id==sec
  const ok=[].concat(p.lema).some(l=>n(l)==n(v.split(/[\s,;]+/)[0])),r=li.querySelector(".pres");
  li.classList.remove("ok","ko");li.classList.add(ok?"ok":"ko");
  r.innerHTML=`<p><span class="pv">${ok?"✓ Correcte.":"✗ No és aquesta."}</span> Al diccionari: <span class="pen" ${L.llengua=="Grec"?'lang="grc"':""}>${p.enunciat}</span>${tiBtn("p"+k,"Per què")}</p><div class="tinfo" data-tio="p${k}" hidden>${p.per}</div>`;r.hidden=false}
-function llico(L){genMenu(L.id);setHead(HOMEA,L.titol,`${LLENG[L.llengua]} · Nivell ${L.nivell}. ${NIVELLS[L.nivell]||""}`);
- const O=LLICONS.filter(x=>x.llengua==L.llengua).sort((a,b)=>a.nivell-b.nivell||a.ordre-b.ordre),N=O[O.indexOf(L)+1],R=recText(L.llengua);
- panel.innerHTML=`<div class="llico">${L.html}</div>`+pracHTML(L)+((!N||N.nivell!=L.nivell)&&R?nextLink("Ara posa-ho en pràctica","#"+R.id,R.title):"")+(N?nextLink("Següent","#"+N.id,N.titol):"");mesInfo()}
+function llico(L){genMenu(L.id);const A=APARTATS[APX(L.apartat)]||{nom:""};setHead(HOMEA,L.titol,`${LLENG[L.llengua]} · ${A.nom}`);
+ const O=llicsDe(L.llengua),i=O.indexOf(L),N=i<0?null:O[i+1],R=recText(L.llengua),first=i>=0&&(!i||O[i-1].apartat!=L.apartat);
+ panel.innerHTML=(first&&A.intro?`<p class="apint">${esc(A.intro.replace("{llengua}",L.llengua.toLowerCase()))}</p>`:"")+`<div class="llico">${L.html}</div>`+pracHTML(L)+((!N||N.apartat!=L.apartat)&&R?nextLink("Ara posa-ho en pràctica","#"+R.id,R.title):"")+(N?nextLink("Següent","#"+N.id,N.titol):"");mesInfo()}
 /* ---- Diccionari de cultura: pàgines ---- */
 const CATID=nom=>(CATEGORIES.find(c=>c.nom==nom)||{}).id;
 const ENTS=()=>Object.values(ENTRADES).sort((a,b)=>a.titol.localeCompare(b.titol,"ca"));
@@ -489,12 +503,8 @@ function openTaules(l,bloc,tid){if(!hasTau(l))return;const t=tid&&TAULES[l].find
  showModal("g lex tau",`<div class="kind">Taules de consulta · ${esc(l)}</div><div class="tbw" data-l="${esc(l)}">${taulesHTML(l,bloc||TBLOC[l])}</div>`,true,()=>openTaules(l,TBLOC[l]));
  if(t){const s=mbox.querySelector(`[data-tid="${tid}"]`),bar=mbox.querySelector(".tbar");
   mbox.scrollTop+=s.getBoundingClientRect().top-mbox.getBoundingClientRect().top-bar.offsetHeight-8}}
-function taulesPage(l){genMenu("taules-"+slug(l));setHead(HOMEA,"Taules de consulta",`${l} · noms, adjectius, pronoms i verb`);
+function taulesPage(l){genMenu("taules-"+slug(l));setHead(HOMEA,"Taules de consulta",`${LLENG[l]} · Morfologia`);
  panel.innerHTML=`<div class="tbw" data-l="${esc(l)}">${taulesHTML(l,TBLOC[l])}</div>`}
-/* Al menú lateral: un enllaç si només hi ha taules d'una llengua; un grup plegable si n'hi ha de més. */
-function taulesMenu(it,grp,cur){const L=LANGS.filter(hasTau);if(!L.length)return "";
- if(L.length==1)return it("taules-"+slug(L[0]),"Taules de consulta");
- return grp("Taules","mg","Taules de consulta",L.map(l=>it("taules-"+slug(l),l)).join(""),cur.startsWith("taules"))}
 /* Icona ⓘ: les explicacions dels passos no es veuen a la pàgina; s'obren en el popup. */
 const infoBtn=(k,sm)=>`<button class="info${sm?" sm":""}" data-info="${k}" aria-label="Explicació" title="Explicació"><span aria-hidden="true">i</span></button>`;
 const CLICKINFO="Les paraules <span class=\"vbt\">subratllades amb punts</span> es poden clicar: s'obre una finestra amb les peces del verb, la fitxa de gramàtica o l'entrada de cultura.";
