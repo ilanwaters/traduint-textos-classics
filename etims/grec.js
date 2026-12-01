@@ -140,5 +140,13 @@ registraEtims("Grec", [
   { id: "e-kentron", font: "afegit", mots: [["κέντρον, -ου τό", "centre"]], formes: [["centr-, -cèntric", "epicentre, concèntric"]] },
   { id: "e-agon", font: "afegit", mots: [["ἀγών, -ῶνος ὁ", "lluita, competició"], ["ἀγωνιστής, -οῦ ὁ", "competidor, actor"]], formes: [["agon-, -agonista", "agonia, protagonista, antagonista"]] },
   { id: "e-stoma", font: "afegit", mots: [["στόμα, -ατος τό", "boca"]], formes: [["estomat-, estomac-", "estomatologia, estomacal"]] },
+  { id: "e-phemi", font: "afegit", mots: [["φημί", "dir"]], formes: [["-fet-, -fem-, -fàs-", "profeta, eufemisme, afàsia"]] },
+  { id: "e-lykos", font: "afegit", mots: [["λύκος, -ου ὁ", "llop"]], formes: [["lic-", "licantrop, licantropia"]] },
+  { id: "e-syn", font: "afegit", mots: [["σύν", "amb"]], formes: [["sin-, sim-", "simpatia, síntesi, sincronia, simfonia, síndic, sindicat"]] },
+  { id: "e-dike", font: "afegit", mots: [["δίκη, -ης ἡ", "justícia, judici"]], formes: [["-dic-", "síndic, sindicat, teodicea"]] },
+  { id: "e-ornis", font: "afegit", mots: [["ὄρνις, -ιθος ὁ, ἡ", "ocell"]], formes: [["ornit-, ornito-", "ornitologia, ornitòleg"]] },
+  { id: "e-ous", font: "afegit", mots: [["οὖς, ὠτός τό", "orella"]], formes: [["ot-, oto-", "otitis, òtic, otorrinolaringòleg, otorrinolaringologia"]] },
+  { id: "e-akouo", font: "afegit", mots: [["ἀκούω", "sentir, escoltar"]], formes: [["acúst-", "acústic"]] },
+  { id: "e-apo", font: "afegit", mots: [["ἀπό", "des de, lluny de"]], formes: [["apo-, ap-", "apogeu, apòstol, apòcope, apòcrif, apoteosi"]] },
   { id: "e-psyche", mots: [["ψυχή, -ῆς ἡ", "ànima"]], formes: [["psico-, psiqu-", "psique, psicologia, psiquiatria, psiquiatre, psíquic, psicòpata, psicoteràpia"]] }
 ]);

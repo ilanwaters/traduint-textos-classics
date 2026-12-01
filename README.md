@@ -357,5 +357,7 @@ preguntes: [
 - Retrat del general Clearc: EvAU 2023-2024, Universidades Públicas de la Comunidad de Madrid, Griego II. Xenofont, *Anàbasi* 2.6.7-8.
 - Els filòsofs i els rics: EvAU 2022-2023, Universidades Públicas de la Comunidad de Madrid, Griego II, text A. Adaptat de Diògenes Laerci, *Vides dels filòsofs* 2.69.3.
 - La fugida del laberint: PAU 2025-2026 (ordinària), Universidad de Extremadura, Griego II, text B. Adaptat d'Apol·lodor, *Epítome*.
+- El llop i el lleó: PAU 2025-2026 (ordinària), Universidad de Castilla-La Mancha, Griego II, text d'Isop. Adaptat d'Isop, *Faules* (ed. Chambry).
+- Odisseu i les sirenes: PAU 2025-2026 (ordinària), Universidad de Castilla-La Mancha, Griego II, text d'Apol·lodor. Adaptat d'Apol·lodor, *Epítome* 7.18-19.
 - La cavalleria de Cèsar: PAU 2026 (ordinària, model 2), Universitat de les Illes Balears, Llatí II, text A. Cèsar, *De bello Gallico* 4.37.2-4.
 - Fabi Màxim reconquereix Tàrent: PAU 2026 (ordinària, model 2), Universitat de les Illes Balears, Llatí II, text B. Eutropi, *Breviarium Historiae Romanae* 3.16.
