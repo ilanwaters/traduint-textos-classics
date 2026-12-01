@@ -47,7 +47,7 @@ registraText({
     ["a, ab","prep. + abl. per (agent). També: des de"],
     ["sol, solis","m. sol"],
     ["cera, -ae","f. cera"],
-    ["calefacio, -is, -ere, -feci, -factum","escalfar"],
+    ["calefacio, -is, -ere, -feci, -factum","escalfar", ["e-facio"]],
     ["decido, -is, -ere, -cidi","caure"],
     ["mare, -is","n. mar"]
   ],

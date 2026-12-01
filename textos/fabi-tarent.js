@@ -29,7 +29,7 @@ registraText({
     ["consul, -is","m. cònsol"],
     ["Fabius Maximus, -i","m. Fabi Màxim"],
     ["Tarentum, -i","n. Tàrent"],
-    ["recipio, -is, -ere, -cepi, -ceptum","reconquerir. També: recuperar"],
+    ["recipio, -is, -ere, -cepi, -ceptum","reconquerir. També: recuperar", ["e-capio"]],
     ["ibi","adv. allà"],
     ["etiam","adv. també"],
     ["Carthalo, -onis","m. Cartaló"],

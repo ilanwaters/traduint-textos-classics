@@ -48,8 +48,8 @@ registraText({
     ["καί","conj. i; adv. també"],
     ["ὁ, ἡ, τό","article; ὁ δέ, ἡ δέ…: i ell, i ella…"],
     ["ἐπιστήμη, -ης ἡ","ciència. També: coneixement"],
-    ["πρόσφορος, -ον","apropiat (+ gen.). També: propi"],
-    ["ἐργαλεῖον, -ου τό","instrument. També: eina"],
+    ["πρόσφορος, -ον","apropiat (+ gen.). També: propi", ["e-phero"]],
+    ["ἐργαλεῖον, -ου τό","instrument. També: eina", ["e-ergon"]],
     ["ἀναλαμβάνω","agafar"],
     ["παραγίγνομαι","presentar-se. També: acudir"],
     ["πρό","prep. + gen. davant de"],
@@ -72,7 +72,7 @@ registraText({
     ["λανθάνω","passar desapercebut (a algú: + ac.)"],
     ["κἄν","encara que (+ subj.)"],
     ["χρηστότης, -ητος ἡ","bondat"],
-    ["ὑποκρίνομαι","fingir"]
+    ["ὑποκρίνομαι","fingir", ["e-hypo"]]
   ],
   units: [
     {

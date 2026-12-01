@@ -10,10 +10,12 @@ Web: https://ilanwaters.github.io/traduint-textos-classics/
 ```
 index.html            pàgina base: capçalera, menú i la llista de scripts
 css/estils.css        estils
-js/registre.js        crea TEXTS, FITXES, LLICONS, ENTRADES, CATEGORIES, HISTORIES i TAULES (es carrega primer)
+js/registre.js        crea TEXTS, FITXES, LLICONS, ENTRADES, CATEGORIES, HISTORIES, TAULES, ETIMS i EXPRESSIONS (es carrega primer)
 js/motor.js           dibuixa les pantalles; no cal tocar-lo per afegir textos
 fitxes/gramatica.js   fitxes de gramàtica (claus g-…)
 taules/*.js           taules de consulta de morfologia, una per llengua (llati.js; més endavant, grec.js)
+etims/*.js            ètims, un fitxer per llengua (llati.js, grec.js)
+expressions/*.js      expressions llatines (llati.js)
 cultura/*.js          entrades del Diccionari de cultura (un fitxer per entrada)
 cultura/categories.js categories del Diccionari, amb la seva introducció
 historia/*.js         guies d'història (un fitxer per història: roma.js, grecia.js)
@@ -54,6 +56,8 @@ Les pàgines generals tenen un menú lateral. Al mòbil, el menú s'obre amb el 
 | `#historia-roma`, `#historia-grecia` | Guia d'història: línia del temps per èpoques |
 | `#historia-<història>-<època>` | Una època dins de la guia: `#historia-roma-puniques` |
 | `#taules-llati` | Taules de consulta de llatí (contingut a `taules/llati.js`); `#taules-grec` quan hi hagi `taules/grec.js` |
+| `#etims-llati`, `#etims-grec` | Ètims (contingut a `etims/*.js`) |
+| `#expressions-llati` | Expressions llatines (contingut a `expressions/llati.js`) |
 | `#sobre` | Qui som i per què (contingut a `llicons/sobre.js`) |
 | `#<id del text>` | Un text |
 
@@ -88,16 +92,17 @@ La gramàtica s'organitza per apartats temàtics, com una gramàtica de butxaca.
 |---|---|---|
 | `intro` | Introducció | Per a qui no ha fet mai llatí o grec |
 | `morfologia` | Morfologia | Noms, adjectius, pronoms i verb. El primer element són les Taules de consulta de la llengua |
+| `lexic` | Lèxic | Ètims, expressions i transcripció (vegeu «Lèxic»). Els primers elements són les pàgines d'Ètims i d'Expressions |
 | `formes` | Formes nominals del verb | Participi, infinitiu, gerundi i gerundiu, supí |
 | `casos` | Sintaxi dels casos | Usos dels casos i preposicions |
 | `oracio` | Sintaxi de l'oració | Concordança, relatives, subordinades, estil indirecte |
 | `pau` | Les construccions de la PAU | El que més surt a les preguntes de gramàtica i més costa de traduir |
 
 - Al menú i a la capçalera de la lliçó surt el nom de l'apartat, sense números: «Gramàtica llatina · Morfologia».
-- Un apartat sense lliçons no surt al menú (Morfologia surt també si la llengua té Taules).
+- Un apartat sense lliçons no surt al menú. Morfologia i Lèxic surten també si tenen pàgines fixes (`APFIX`, a `js/motor.js`): les Taules, els Ètims i les Expressions de la llengua, que van abans de les lliçons.
 - `intro`: un paràgraf breu, en un requadre, a dalt de la primera lliçó de l'apartat. `{llengua}` es canvia per «llatí» o «grec». Ara en tenen la Introducció i Les construccions de la PAU.
 
-Per afegir una lliçó nova, crea el fitxer i afegeix-ne la línia a `index.html`, al bloc de lliçons. El menú es fa sol a partir de `llengua`, `apartat` i `ordre`. Ara mateix tenen contingut «Veu mitjana i passiva» (grec), les dues lliçons de diccionari i, en llatí, «El participi» (`#llati-participi`, Formes nominals del verb), «La passiva i els deponents» (`#llati-passiva`, Morfologia) i «Participis: concertat i ablatiu absolut» (`#llati-participis`, Les construccions de la PAU); les altres diuen «Properament».
+Per afegir una lliçó nova, crea el fitxer i afegeix-ne la línia a `index.html`, al bloc de lliçons. El menú es fa sol a partir de `llengua`, `apartat` i `ordre`. Ara mateix tenen contingut «Veu mitjana i passiva» i «Com passa el grec al català» (grec), les dues lliçons de diccionari i, en llatí, «El participi» (`#llati-participi`, Formes nominals del verb), «La passiva i els deponents» (`#llati-passiva`, Morfologia) i «Participis: concertat i ablatiu absolut» (`#llati-participis`, Les construccions de la PAU); les altres diuen «Properament».
 
 **Enllaços entre lliçons i fitxes.** Les lliçons s'enllacen entre elles amb `<a href="#<id>">` i amb les Taules amb `data-taula` (vegeu «Taules de consulta»). Una fitxa de gramàtica pot acabar amb `<p class="tmore">Més a la lliçó: <a href="#llati-passiva" data-close="1">…</a></p>`: `data-close` tanca la finestra abans d'anar-hi. Ara el porten `g-perfpas` (El participi i La passiva), `g-deponent` (La passiva), `g-partconc` i `g-ablabs` (Participis: concertat i ablatiu absolut).
 
@@ -153,6 +158,62 @@ registraTaules("Llatí", [              // "Llatí" o "Grec": la llengua dels te
   - Totes dues fan servir les mateixes dades i la mateixa funció (`taulesHTML`, a `js/motor.js`): a dalt, la tria de bloc (Noms · Adjectius · Pronoms · Verb); a sota, les taules del bloc. El bloc triat es recorda mentre no es recarrega la pàgina.
 - **Enllaç des de les fitxes.** Una fitxa de gramàtica pot portar al final `<p class="tmore"><a href="#taules-llati" data-taula="llati:decl4">Veure totes les taules</a></p>`: obre la finestra de Taules al bloc de la taula `decl4` i hi baixa. Si s'obre des d'una altra finestra, «← Enrere» hi torna. Ara el porten `g-adj3`, `g-decl4`, `g-decl5` i `g-relatiu`.
 - **Mòbil.** Les taules tenen com a molt quatre columnes curtes, perquè hi càpiguen a 360 px. Si mai n'hi ha una de més ampla, es desplaça de costat dins del seu requadre, sense moure la pàgina.
+
+## Lèxic
+
+Bloc 2 del marc curricular (Plurilingüisme). A cada gramàtica, l'apartat «Lèxic» del menú porta:
+
+- **Ètims** (`#etims-llati`, `#etims-grec`): tota la llista en fitxes petites, per ordre alfabètic, amb un cercador que troba per l'ètim o per una paraula catalana («agricultura» → *ager* i *colo*). Compara sense accents, esperits ni majúscules; en llatí, *u* = *v* i *i* = *j*; en grec, també troba per la clau transcrita («anthropos»). Una línia d'introducció a dalt; a la de grec, l'enllaç a «Com passa el grec al català».
+- **Expressions llatines** (`#expressions-llati`, només llatí): igual, amb cercador.
+- **Com passa el grec al català** (`llicons/grec/transcripcio.js`, només grec): una lliçó breu amb la transcripció (θ → t, φ → f, χ → c/qu, υ → i, αι → e, esperit aspre → h…), amb exemples de la llista.
+
+### Ètims
+
+Un fitxer per llengua a `etims/`, que s'afegeix a `index.html` després de les taules. Cada ètim té una clau única `e-…` (també entre llengües).
+
+```js
+registraEtims("Llatí", [
+  { id: "e-ager",
+    etim: "<i>ager</i>, <i>agri</i> (m.)",   // HTML: el llatí en cursiva
+    patrimonial: "",                         // pot ser buit
+    derivats: "agrari -ària, agrícola, agricultura, agroalimentari",
+    lemes: ["ager"] }                        // (opcional) paraules que l'enllacen des dels textos; si no n'hi ha, la primera de l'ètim
+]);
+registraEtims("Grec", [
+  { id: "e-anthropos",                       // e-<transcripció>
+    mots: [["ἄνθρωπος, -ου ὁ", "ésser humà"]],        // un o més mots de la mateixa arrel, amb l'enunciat
+    formes: [["antropo-", "antropologia, antropòfag"],  // [forma en composició, exemples]
+             ["-antrop, -antropia, -antròpic", "misantrop, filantropia"]],
+    noms: "Aristòtil, Aristòfanes",          // (opcional) noms propis: surten a part, com a «Noms propis»
+    font: "es" }                             // (opcional) "es": llista castellana; "compl": PDF complementaris;
+                                             //   "afegit": no surt a cap llista (afegit per a les preguntes dels textos)
+]);
+```
+
+- **Llatí** (`etims/llati.js`): l'Annex 1 de les orientacions de la PAU (`docs/orientacions-pau-llati.pdf`), copiat tal com és: no s'hi afegeix ni se'n treu cap ètim ni cap derivat. Té `lemes` quan l'ètim té més d'una paraula (*concilium / consilium*, *filius, filia*, *magister, magistra*).
+- **Grec** (`etims/grec.js`): no és oficial. Base: `docs/etims-grecs-ca.txt`; s'hi afegeixen els ètims i els exemples de `docs/etims-grecs.txt` (en castellà) que hi faltaven, passats al català, i, com a complement, els de `docs/grec-etimologia.pdf` i `docs/etimologia-i-lexic.pdf`. Aquestes quatre llistes són d'altres professors: es fan servir per treballar, però no es publiquen (són a `.gitignore`, com `docs/examens/`). Les orientacions oficials de la PAU sí que són al repositori. Els ètims amb `font: "afegit"` (κράτος, ἐπί, κέντρον, ἀγών, στόμα) no surten a cap llista: hi són perquè els demanen les preguntes d'etimologia dels textos. Els mots porten l'enunciat complet (genitiu i article; adjectius amb les terminacions), com al lèxic dels textos.
+- **Exemples al DIEC.** Tots els exemples catalans dels ètims grecs han de ser al DIEC o, si són termes científics o tècnics, al TERMCAT (Cercaterm). Es poden donar en femení o com a nom quan l'entrada és l'adjectiu: *fonètica*, *tècnica*. Els noms propis van al camp `noms`, només si són la forma catalana establerta i aclareixen l'ètim (*Aristòtil*, *Mesopotàmia*).
+
+**Enllaços des dels textos.** Al 📖 Lèxic i al «Vocabulari de la frase» de cada graella, al costat de l'enunciat, surt una etiqueta discreta («ètim») que obre la fitxa de l'ètim en una finestra emergent; si n'hi ha més d'un, cada etiqueta porta el nom de l'ètim. Des de la finestra, «Tots els ètims» porta a la pàgina de la llengua.
+
+- **Automàtic**: si el lema (la primera paraula de l'enunciat) coincideix amb un ètim, sense accents ni esperits. Si coincideix amb més d'un (*lego*), es queda el que comparteix una altra forma de l'enunciat (*legi*, *lectum*).
+- **Manual**: per als compostos i derivats, que no es troben sols, la tercera posició de l'entrada de `vocab` porta les claus: `["Ἀρίστιππος, -ου ὁ","Aristip",["e-aristos","e-hippos"]]`. Si hi és, substitueix la cerca automàtica.
+- **Preguntes d'etimologia**: el camp `etims` de la pregunta (vegeu «Preguntes d'examen»). Ara el porten Aristip A.4 i Ícar 2.1 i 2.2.
+
+### Expressions
+
+`expressions/llati.js`: l'Annex 2 de les orientacions de la PAU, amb la grafia de l'annex (*Veni, uidi, uici*). Surten per ordre alfabètic; el grup de l'annex (Àmbit jurídic, Tòpics literaris…) surt com una etiqueta a cada fitxa.
+
+```js
+registraExpressions("Llatí", [
+  { id: "x-alter-ego",
+    art: "un",                     // (opcional) article de l'annex: un, una, el, la, l'
+    expr: "alter ego",
+    grup: "Adaptades al català",   // grup de l'annex
+    trad: "«un altre jo»",         // traducció literal (admet <i>)
+    sentit: "Persona de tota confiança…" }  // sentit actual (admet <i>); si hi ha una llegenda, es diu
+]);
+```
 
 ## Diccionari de cultura
 
@@ -238,13 +299,13 @@ Valen per a tots els textos. L'alumne els veu a la pantalla «Instruccions».
 | `id`, `lang`, `title` | identificador, llengua (`Llatí` o `Grec`) i títol |
 | `autor`, `prova` | línia curta de la portada i de l'índex: «Eutropi · PAU 2021 · Comunitat Valenciana» |
 | `nivell` | (opcional) dificultat: `"inici"`, `"mitja"` o `"pau"`. Surt com una etiqueta petita a les targetes de la portada i a l'índex («Per començar», «Nivell mitjà», «Nivell PAU»). Es decideix per la llargada, el nombre de verbs i les construccions (participis, infinitius, genitius absoluts, subordinades) |
-| `recomanat` | (opcional) `true` en un sol text de cada llengua: el primer que es recomana. Surt l'etiqueta «Primer text recomanat», i és el text on porten «Tradueix el teu primer text» (al final d'«El mètode») i «Ara posa-ho en pràctica» (al final de l'última lliçó de cada nivell) |
+| `recomanat` | (opcional) `true` en un sol text de cada llengua: el primer que es recomana. Surt l'etiqueta «Primer text recomanat», i és el text on porten «Tradueix el teu primer text» (al final d'«El mètode») i «Ara posa-ho en pràctica» (al final de l'última lliçó de cada apartat) |
 | `source`, `sourceLink` | font i, si n'hi ha, entrada de cultura (`c-<id>`) que s'obre en clicar-la |
 | `context` | paràgraf de context de la primera pantalla |
 | `notes` | (opcional) notes de l'examen |
 | `text` | una llista per oració; cada paraula és `["forma"]` o `["forma","marca"]`. Marca `"v"`: verb conjugat; `"s"`: element de separació; `"p"`: partícula connectiva (μέν, δέ, τε, autem, enim, itaque…), que es veu com a separador; al pas «Frases independents» i a les graelles surt en gris, la seva funció hi apareix com a «Connector: no forma part de l'oració» i el botó «Amaga les partícules» (un sol estat per a tot el text) la fa desaparèixer; `"pe"`: paraula amb partícula enclítica (-que, -ve, -ne), on només es ratlla la terminació |
 | `sepnotes` | notes de la pantalla «Separadors» (admet `<b>` i `<i>`) |
-| `vocab` | `["enunciat","significat"]` |
+| `vocab` | `["enunciat","significat"]` i, opcionalment, una tercera posició amb claus d'ètim: `["φιλόσοφος, -ου ὁ","filòsof",["e-philos"]]` (vegeu «Lèxic») |
 | `units` | les frases simples, en l'ordre en què apareixen al text |
 | `units[].type` | `["princ","Principal"]`, `["sub","Subordinada de relatiu"]`, `["part","Ablatiu absolut"]`… |
 | `units[].rows` | graella: `[paraula, casos possibles, cas que és aquí, funció, significat, fitxa?]` (fitxa de gramàtica `g-…` o entrada de cultura `c-<id>`; si no n'hi ha, la paraula s'enllaça sola si és una forma del Diccionari). Una funció buida (`""`) s'uneix a la cel·la anterior; si la funció acaba amb ` →`, la fletxa no es mostra |
@@ -272,6 +333,7 @@ Valen per a tots els textos. L'alumne els veu a la pantalla «Instruccions».
 | `solucio` | solució (admet `<i>`, `<b>` i llistes `<ul><li>`) |
 | `frase` | (opcional) etiqueta de la frase simple relacionada, com `"2b"`: sota la solució surt un enllaç a la seva graella |
 | `adaptat` | (opcional) nota curta sobre l'enunciat, per exemple si s'ha traduït o adaptat: surt sota l'enunciat, en gris i petit |
+| `etims` | (opcional) claus dels ètims que surten a la pregunta i a la solució: `["e-philos", "e-anthropos"]`. Sota la solució surt «Ètims:» amb un botó per a cadascun, que obre la seva fitxa |
 | `original` | (opcional) enunciat original de l'examen (per exemple, en castellà; admet `<i>` i `<b>`): surt un enllaç «Veure l'original» que el desplega |
 
 ```js

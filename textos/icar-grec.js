@@ -32,9 +32,9 @@ registraText({
   ],
   vocab: [
     ["Μίνως, -ωος ὁ","Minos"],["Δαίδαλος, -ου ὁ","Dèdal"],["ἐν","prep. + dat. en"],["ὁ, ἡ, τό","article"],["λαβύρινθος, -ου ὁ","laberint"],["μετά","prep. + gen. amb"],["παῖς, παιδός ὁ","fill"],["Ἴκαρος, -ου ὁ","Ícar"],["καθείργω","tancar"],["δέ","i. També: però, aleshores"],
-    ["πτερόν, -οῦ τό","ploma; en plural, ales"],["ἑαυτοῦ, -ῆς, -οῦ","pron. reflexiu: de si mateix"],["καί","i"],["κατασκευάζω","fabricar"],["ἐντέλλομαι","ordenar (veu mitjana)"],["αὐτός, -ή, -ό","ell, ella; mateix"],["ἀναπέτομαι","alçar el vol"],["μήτε … μήτε","ni … ni"],["εἰς","prep. + ac. a. També: cap a"],["ὕψος, -ους τό","l'altura. També: el que és alt"],["πέτομαι","volar"],["ἐγγύς","adv. a prop de (+ gen.)"],["θάλασσα, -ης ἡ","mar"],
-    ["ἀμελέω","no fer cas de (+ gen.)"],["πατήρ, πατρός ὁ","pare"],["ἐντολή, -ῆς ἡ","ordre"],["ψυχαγωγέω","en veu mitjana: deixar-se endur per l'entusiasme"],["ἀεί","adv. sempre"],["ὑψηλός, -ή, -όν","alt; ὑψηλότερον: més amunt"],
-    ["τήκω","fondre; en passiva: ser fos, fondre's"],["κόλλα, -ης ἡ","cola"],["ὑπό","prep. + gen. per (agent)"],["ἥλιος, -ου ὁ","sol"],["πίπτω","caure"],["ἀποθνῄσκω","morir"]
+    ["πτερόν, -οῦ τό","ploma; en plural, ales"],["ἑαυτοῦ, -ῆς, -οῦ","pron. reflexiu: de si mateix"],["καί","i"],["κατασκευάζω","fabricar", ["e-kata"]],["ἐντέλλομαι","ordenar (veu mitjana)"],["αὐτός, -ή, -ό","ell, ella; mateix"],["ἀναπέτομαι","alçar el vol"],["μήτε … μήτε","ni … ni"],["εἰς","prep. + ac. a. També: cap a"],["ὕψος, -ους τό","l'altura. També: el que és alt"],["πέτομαι","volar"],["ἐγγύς","adv. a prop de (+ gen.)"],["θάλασσα, -ης ἡ","mar"],
+    ["ἀμελέω","no fer cas de (+ gen.)"],["πατήρ, πατρός ὁ","pare"],["ἐντολή, -ῆς ἡ","ordre"],["ψυχαγωγέω","en veu mitjana: deixar-se endur per l'entusiasme", ["e-psyche"]],["ἀεί","adv. sempre"],["ὑψηλός, -ή, -όν","alt; ὑψηλότερον: més amunt"],
+    ["τήκω","fondre; en passiva: ser fos, fondre's"],["κόλλα, -ης ἡ","cola"],["ὑπό","prep. + gen. per (agent)"],["ἥλιος, -ου ὁ","sol"],["πίπτω","caure"],["ἀποθνῄσκω","morir", ["e-thanatos"]]
   ],
   units: [
     {
@@ -223,6 +223,7 @@ registraText({
       enunciat: "Assenyala dos hel·lenismes de la frase següent, indica clarament cadascun dels dos ètims grecs que els formen i defineix-ne el significat. Els ètims s'han d'escriure en grec. Exemple: <i>cinemòmetre</i>, de κίνημα (moviment) + μέτρον (mesura).<br>«Segimon, el protagonista de <i>La vida és somni</i>, recita un monòleg celebèrrim al principi del drama.»",
       original: "Señale dos helenismos en la frase indicada, indique claramente cada uno de los dos étimos griegos que los forman y defina el significado de dichos étimos. Los étimos identificados deben escribirse en griego. Ejemplo: cinemómetro, de κίνημα (movimiento) + μέτρον (medida) (1 punto).<br>«Segismundo, el protagonista de <i>La vida es sueño</i>, recita un monólogo celebérrimo al principio del drama.»",
       adaptat: "Enunciat traduït i adaptat: a l'original, la frase és en castellà.",
+      etims: ["e-protos", "e-monos", "e-logos", "e-agon"],
       solucio: "<ul><li><b>protagonista</b>: <i>πρῶτος</i>, «primer», i <i>ἀγωνιστής</i>, «competidor, actor». El primer actor, el personatge principal.</li><li><b>monòleg</b>: <i>μόνος</i>, «sol, únic», i <i>λόγος</i>, «paraula, discurs». Discurs d'un sol personatge.</li></ul><p><i>Drama</i> també és un hel·lenisme (<i>δρᾶμα</i>, «acció»), però té un sol ètim, i l'enunciat en demana dos.</p>"
     },
     {
@@ -230,6 +231,7 @@ registraText({
       enunciat: "Amb cadascun dels ètims següents, construeix una frase en què aparegui un hel·lenisme format amb aquest ètim. La frase ha de tenir un sentit coherent i ha de demostrar que coneixes el significat de l'ètim.<br>Exemple: πῦρ. Correcte: «La majoria de piròmans no pateixen cap malaltia mental, sinó que volen fer mal o tenen interessos econòmics.» Incorrecte: «El piròman es va enfilar a un arbre.»<br>1) νόμος 2) κρατέω",
       original: "Con cada uno de los siguientes étimos, construya una frase en la que aparezca un helenismo compuesto por el étimo proporcionado. El sentido de la frase debe ser congruente y debe demostrar que se conoce el significado del étimo (1 punto).<br>Ejemplo: πῦρ. Correcto: «En su mayoría, los pirómanos no están afectados por una enfermedad mental, sino que desean hacer daño o tienen intereses económicos.» Incorrecto: «El pirómano se subió a un árbol. Me gustan los pirómanos.»<br>1) νόμος 2) κρατέω",
       adaptat: "Enunciat traduït de l'original en castellà; les frases s'han de fer en català.",
+      etims: ["e-nomos", "e-autos", "e-demos", "e-kratos"],
       solucio: "<ul><li><b>νόμος</b>, «llei»: «Gràcies a l'<b>autonomia</b>, Catalunya pot fer les seves pròpies lleis en moltes matèries.» (<i>αὐτός</i>, «un mateix», + <i>νόμος</i>, «llei».)</li><li><b>κρατέω</b>, «tenir el poder, dominar»: «En una <b>democràcia</b>, el poder és del poble, que l'exerceix votant.» (<i>δῆμος</i>, «poble», + <i>κράτος</i>, «poder».)</li></ul><p>Fixa't que la frase ha de mostrar el significat de l'ètim: parlar de lleis amb <i>autonomia</i> i de poder amb <i>democràcia</i>.</p>"
     }
   ]

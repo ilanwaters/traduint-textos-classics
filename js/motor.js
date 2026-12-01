@@ -165,7 +165,7 @@ function rUnit(i){const u=UNITS[i],s=st.stage[i]||0;
  const voc=UVOC[i].map(k=>VOCAB.find(v=>v[0].split(/[ ,]/)[0]==k)).filter(Boolean);
  return `<p class="hint" style="margin:14px 0 0"><a href="#" data-go="5" style="color:var(--mut)">Totes les frases</a></p><h2>Frase ${LAB[i]} ${typeF(u.type[1])?`<button class="tag tagb ${u.type[0]}" style="vertical-align:middle" data-f="${typeF(u.type[1])}" aria-haspopup="dialog" title="Què és ${esc(/^(sub|completiva)/.test(u.type[1].toLowerCase())?"una "+u.type[1].toLowerCase().replace(/^sub\. /,"subordinada "):"un "+u.type[1].toLowerCase())}?">${u.type[1]}</button>`:`<span class="tag ${u.type[0]}" style="vertical-align:middle">${u.type[1]}</span>`}</h2>
  <p class="la${st.noptc?" noptc":""}" style="margin:6px 0">${ptcHTML(i)}</p>
- ${voc.length?`<details class="card"><summary><h3 style="display:inline">Vocabulari de la frase</h3>${dicLink(CURT.lang)}</summary><dl class="voc" style="margin-top:10px">${voc.map(v=>`<dt>${esc(v[0])}</dt><dd>${esc(v[1])}</dd>`).join("")}</dl></details>`:""}
+ ${voc.length?`<details class="card"><summary><h3 style="display:inline">Vocabulari de la frase</h3>${dicLink(CURT.lang)}</summary><dl class="voc" style="margin-top:10px">${voc.map(v=>`<dt>${esc(v[0])}${etBtns(vocEtims(v,CURT.lang))}</dt><dd>${esc(v[1])}</dd>`).join("")}</dl></details>`:""}
  ${anyP?ptcBar():""}<div class="scroll${st.noptc?" noptc":""}"><table class="gr">${head}${body}</table></div>
  ${s>=3?`<div class="card"><h3>Observacions</h3><ul class="notes">${(()=>{const used=new Set();return u.notes.map(n=>`<li>${autoLink(esc(n),{mode:"popup",once:true,used})}</li>`).join("")})()}</ul></div>`:""}
  ${done?"":`<div class="btns"><button class="btn pri" data-act="stage" data-i="${i}">Accepta</button></div>`}`}
@@ -184,7 +184,7 @@ ${btn?`<div class="btns"><button class="btn pri" data-act="fs">${btn}</button></
 function rPreg(){const P=CURT.preguntes,sh=st.preg||(st.preg=new Set());
  return `<h2>Preguntes de l'examen</h2>${P.map((q,k)=>{const fi=q.frase?LAB.indexOf(q.frase):-1;
   return `<div class="card preg"><p class="pq">${esc(q.num)}. ${esc(q.tipus)}</p><div class="pe">${q.enunciat}</div>${q.original?`<details class="porig" data-po="${k}"${st.po&&st.po.has(k)?" open":""}><summary>${q.adaptat?`<span>${esc(q.adaptat)}</span>`:""}<span class="vo">Veure l'original</span></summary><div class="po">${q.original}</div></details>`:q.adaptat?`<p class="porig">${esc(q.adaptat)}</p>`:""}
-  ${sh.has(k)?`<div class="psol r fade">${q.solucio}</div>${fi>=0?`<p class="hint" style="margin:8px 0 0"><a href="#" data-go="${fi+7}">Mira la graella de la frase ${esc(q.frase)}</a></p>`:""}`:`<div class="btns" style="margin-bottom:0"><button class="btn pri" data-act="preg" data-i="${k}">Mostra la solució</button></div>`}</div>`}).join("")}`}
+  ${sh.has(k)?`<div class="psol r fade">${q.solucio}</div>${q.etims&&q.etims.length?`<p class="etq">Ètims: ${etBtns(q.etims.map(x=>ETID[x]).filter(Boolean),true)}</p>`:""}${fi>=0?`<p class="hint" style="margin:8px 0 0"><a href="#" data-go="${fi+7}">Mira la graella de la frase ${esc(q.frase)}</a></p>`:""}`:`<div class="btns" style="margin-bottom:0"><button class="btn pri" data-act="preg" data-i="${k}">Mostra la solució</button></div>`}</div>`}).join("")}`}
 
 const nav=document.getElementById("steps"),panel=document.getElementById("panel");
 const LANGS=["Llatí","Grec"],slug=l=>l=="Llatí"?"llati":"grec";
@@ -211,6 +211,7 @@ const LLENG={"Llatí":"Gramàtica llatina","Grec":"Gramàtica grega"};
 const APARTATS=[
  {id:"intro",nom:"Introducció",intro:"Per a qui no ha fet mai {llengua}: els senyals bàsics per començar a llegir un text, sense memoritzar declinacions senceres."},
  {id:"morfologia",nom:"Morfologia"},
+ {id:"lexic",nom:"Lèxic"},
  {id:"formes",nom:"Formes nominals del verb"},
  {id:"casos",nom:"Sintaxi dels casos"},
  {id:"oracio",nom:"Sintaxi de l'oració"},
@@ -223,12 +224,13 @@ function genMenu(cur){CURT=null;nav.hidden=false;nav.classList.add("gen");nav.cl
  const it=(h,t)=>`<a href="#${h}"${h==""?' data-home="1"':""} class="${h==cur?"cur ":""}seen"${h==cur?' aria-current="page"':""}>${esc(t)}</a>`;
  const C=LLICONS.find(x=>x.id==cur);
  const grp=(key,cls,label,inner,has)=>`<details class="${cls}" data-mk="${key}"${has||MOPEN.has(key)?" open":""}><summary>${esc(label)}</summary>${inner}</details>`;
- /* Gramàtica de cada llengua: un grup per apartat. Les Taules de consulta són el primer element de Morfologia.
-    Un apartat sense lliçons (ni taules) no surt. */
- const lang=l=>{const L=llicsDe(l),tau=hasTau(l)?"taules-"+slug(l):"";
-  const ap=APARTATS.map(a=>{const A=L.filter(x=>x.apartat==a.id),t=a.id=="morfologia"&&tau;if(!A.length&&!t)return "";
-   return grp(l+"-"+a.id,"mn",a.nom,(t?it(tau,"Taules de consulta"):"")+A.map(x=>it(x.id,x.titol)).join(""),(C&&C.llengua==l&&C.apartat==a.id)||(t&&cur==tau))}).join("");
-  return ap?grp(l,"mg",LLENG[l],ap,(C&&C.llengua==l)||(tau&&cur==tau)):""};
+ /* Gramàtica de cada llengua: un grup per apartat. Les pàgines fixes (APFIX: Taules, Ètims, Expressions) van primer.
+    Un apartat sense lliçons ni pàgines fixes no surt. */
+ const lang=l=>{const L=llicsDe(l);let on=false;
+  const ap=APARTATS.map(a=>{const A=L.filter(x=>x.apartat==a.id),X=APFIX(l,a.id);if(!A.length&&!X.length)return "";
+   const has=(C&&C.llengua==l&&C.apartat==a.id)||X.some(([h])=>h==cur);if(has)on=true;
+   return grp(l+"-"+a.id,"mn",a.nom,X.map(([h,t])=>it(h,t)).join("")+A.map(x=>it(x.id,x.titol)).join(""),has)}).join("");
+  return ap?grp(l,"mg",LLENG[l],ap,on):""};
  const sb=LLICONS.find(x=>x.id=="sobre");
  /* Dins de Cultura, «Història» és un subgrup: les guies (historia/*.js) i la categoria del Diccionari. */
  const hist=grp("Cultura-historia","mn","Història",HISTORIES.map(h=>it("historia-"+h.id,h.titol)).join("")+it("cultura-cat-historia","Personatges i fets (A–Z)"),cur.startsWith("historia")||cur=="cultura-cat-historia");
@@ -363,6 +365,8 @@ function route(){endTour();const id=(location.hash||"").slice(1),T=TEXTS.find(t=
  if(id=="metode"){metode();return}
  if(id=="sobre"){sobre();return}
  if(id.startsWith("taules-")){const l=LANGS.find(x=>"taules-"+slug(x)==id);if(l&&hasTau(l)){taulesPage(l);return}}
+ if(id.startsWith("etims-")){const l=LANGS.find(x=>"etims-"+slug(x)==id);if(hasEt(l)){etimsPage(l);return}}
+ if(id.startsWith("expressions-")){const l=LANGS.find(x=>"expressions-"+slug(x)==id);if(hasExp(l)){exprPage(l);return}}
  if(id=="cultura"){cultIndex();return}
  if(id=="cultura-mapa"){cultMapa();return}
  if(id.startsWith("cultura-cat-")){const c=CATEGORIES.find(x=>"cultura-cat-"+x.id==id);if(c){cultCat(c);return}}
@@ -445,6 +449,7 @@ document.addEventListener("click",e=>{
  const pc=e.target.closest("[data-pc]");if(pc){checkPrac(pc.closest(".pi"));return}
  const ti=e.target.closest("[data-ti]");if(ti){const x=ti.closest(".prac,.tbw,.llico").querySelector(`[data-tio="${ti.dataset.ti}"]`);x.hidden=!x.hidden;ti.setAttribute("aria-expanded",!x.hidden);return}
  const bk=e.target.closest("[data-back]");if(bk){const back=MSTACK.pop();if(back)back();return}
+ const et=e.target.closest("[data-etim]");if(et){if(MCUR&&modal.classList.contains("open")&&et.closest("#mbox"))MSTACK.push(MCUR);openEtim(et.dataset.etim);return}
  const vb=e.target.closest("[data-w]");if(vb){const [vi,vj]=vb.dataset.w.split(":").map(Number);openWord(vi,vj);return}
  const f=e.target.closest("[data-f]");if(f){if(MCUR&&modal.classList.contains("open")&&f.closest("#mbox"))MSTACK.push(MCUR);openF(f.dataset.f);return}
  const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
@@ -473,7 +478,7 @@ function openLex(){if(!hasLex())return;
  const L=VOCAB.map(v=>({v,k:norm(v[0]).replace(/[^\p{L}\s]/gu,"").trim(),s:norm(v[0]+" "+v[1])})).sort((a,b)=>a.k<b.k?-1:a.k>b.k?1:0);
  showModal("g lex",`<div class="kind">Lèxic · ${esc(CURT.lang)}</div><h2>${esc(CURT.title)}${dicLink(CURT.lang)}</h2>
  <div class="lexs"><input type="search" id="lexq" placeholder="Cerca una paraula (sense accents ni esperits)" aria-label="Cerca al lèxic" autocomplete="off" spellcheck="false"><span class="hint" id="lexn">${L.length} paraules</span></div>
- <dl class="voc lexl">${L.map(x=>`<div data-s="${esc(x.s)}"><dt>${esc(x.v[0])}</dt><dd>${esc(x.v[1])}</dd></div>`).join("")}</dl>
+ <dl class="voc lexl">${L.map(x=>`<div data-s="${esc(x.s)}"><dt>${esc(x.v[0])}${etBtns(vocEtims(x.v,CURT.lang))}</dt><dd>${esc(x.v[1])}</dd></div>`).join("")}</dl>
  <p class="hint" id="lex0" hidden>Cap paraula del lèxic no coincideix amb la cerca.</p>`,true,openLex);
  if(matchMedia("(hover:hover)").matches)document.getElementById("lexq").focus()}
 panel.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.closest(".prac input")){e.preventDefault();checkPrac(e.target.closest(".pi"))}});
@@ -505,6 +510,53 @@ function openTaules(l,bloc,tid){if(!hasTau(l))return;const t=tid&&TAULES[l].find
   mbox.scrollTop+=s.getBoundingClientRect().top-mbox.getBoundingClientRect().top-bar.offsetHeight-8}}
 function taulesPage(l){genMenu("taules-"+slug(l));setHead(HOMEA,"Taules de consulta",`${LLENG[l]} · Morfologia`);
  panel.innerHTML=`<div class="tbw" data-l="${esc(l)}">${taulesHTML(l,TBLOC[l])}</div>`}
+/* ---- Lèxic: ètims (etims/*.js) i expressions (expressions/*.js) ----
+   Pàgines #etims-<llengua> i #expressions-<llengua> (fitxes petites amb cercador) i finestra d'un ètim (openEtim),
+   que s'obre des del lèxic dels textos i des de les preguntes d'etimologia. */
+const hasEt=l=>!!(l&&ETIMS[l]&&ETIMS[l].length),hasExp=l=>!!(l&&EXPRESSIONS[l]&&EXPRESSIONS[l].length);
+const ADJ={"Llatí":["llatí","llatins","llatines"],"Grec":["grec","grecs","gregues"]};
+/* Pàgines fixes de cada apartat del menú, abans de les lliçons */
+const APFIX=(l,ap)=>ap=="morfologia"?(hasTau(l)?[["taules-"+slug(l),"Taules de consulta"]]:[]):
+ ap=="lexic"?[...(hasEt(l)?[["etims-"+slug(l),"Ètims"]]:[]),...(hasExp(l)?[["expressions-"+slug(l),"Expressions "+ADJ[l][2]]]:[])]:[];
+const plain=h=>String(h).replace(/<[^>]+>/g,"");
+/* Normalització per comparar: sense accents, esperits ni majúscules; en llatí, a més, v = u i j = i */
+const lnorm=(w,l)=>{w=norm(w);return l=="Llatí"?w.replace(/v/g,"u").replace(/j/g,"i"):w};
+const ETID={},ETMAP={};
+for(const l in ETIMS){const M=ETMAP[l]=new Map();for(const e of ETIMS[l]){e.llengua=l;ETID[e.id]=e;
+ const ws=e.lemes||(e.mots?e.mots.map(m=>m[0].split(/[ ,]/)[0]):[plain(e.etim).split(/[ ,]/)[0]]);
+ for(const w of ws){const k=lnorm(w,l);if(!M.has(k))M.set(k,[]);M.get(k).push(e)}}}
+const etLabel=e=>e.mots?e.mots[0][0].split(",")[0]:plain(e.etim).split(",")[0];
+/* Ètims d'una paraula del vocabulari ["enunciat","significat",[claus]?]: les claus escrites a mà o, si no n'hi ha, el lema.
+   Si el lema és de més d'un ètim (lego), es queden els que comparteixen una altra forma de l'enunciat (legi, lectum…). */
+function vocEtims(v,l){if(v[2])return v[2].map(k=>ETID[k]).filter(Boolean);const M=ETMAP[l];if(!M)return [];
+ let E=M.get(lnorm(v[0].split(/[ ,]/)[0],l))||[];
+ if(E.length>1){const W=new Set(v[0].split(/[ ,]+/).map(w=>lnorm(w,l)));
+  const F=E.filter(e=>plain(e.etim||"").split(/[ ,()]+/).slice(1).some(w=>w.length>2&&W.has(lnorm(w,l))));if(F.length)E=F}
+ return E}
+/* Icona discreta: «ètim» si n'hi ha un; el nom de cada ètim si n'hi ha més (o si «nom» és cert, com a les preguntes) */
+const etBtns=(E,nom)=>E.map(e=>`<button class="etb" data-etim="${e.id}" aria-haspopup="dialog" title="Ètim: ${esc(etLabel(e))}"${e.mots?' lang="grc"':""}>${nom||E.length>1?esc(etLabel(e)):"ètim"}</button>`).join("");
+function etimHTML(e,H){
+ if(e.mots)return `<${H} class="eth">${e.mots.map(m=>`<span class="etm"><span lang="grc">${esc(m[0])}</span> <span class="ets">${esc(m[1])}</span></span>`).join("")}</${H}>
+  <dl class="etf">${e.formes.map(f=>`<dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd>`).join("")}${e.noms?`<dt class="etn">Noms propis</dt><dd>${esc(e.noms)}</dd>`:""}</dl>`;
+ return `<${H} class="eth">${e.etim}</${H}><dl class="etf">${e.patrimonial?`<dt>Patrimonial</dt><dd>${e.patrimonial}</dd>`:""}<dt>Derivats i compostos</dt><dd>${esc(e.derivats)}</dd></dl>`}
+function openEtim(id){const e=ETID[id];if(!e)return;const l=e.llengua,A=ADJ[l];
+ showModal("g et",`<div class="kind">Ètim ${A[0]}</div>${etimHTML(e,"h2")}<p class="tmore"><a href="#etims-${slug(l)}" data-close="1">Tots els ètims ${A[1]}</a></p>`,false,()=>openEtim(id))}
+/* Cercador de les pàgines de lèxic: compara amb tot el text de la fitxa (i, en grec, amb la clau transcrita: anthropos) */
+const lexSearch=(n,w,l)=>`<div class="lexs pgs"><input type="search" id="etq" placeholder="Cerca (${ADJ[l][0]} o català)" aria-label="Cerca" autocomplete="off" spellcheck="false"><span class="hint" id="etn" data-w="${w}">${n} ${w[n==1?0:1]}</span></div>`;
+const lexList=(cls,items,html)=>`<div class="etl ${cls}">${items.map(x=>`<section class="etc" data-s="${esc(x.s)}">${html(x)}</section>`).join("")}</div><p class="hint" id="et0" hidden>Cap resultat.</p>`;
+function etimsPage(l){genMenu("etims-"+slug(l));const A=ADJ[l];setHead(HOMEA,"Ètims "+A[1],`${LLENG[l]} · Lèxic`);
+ const E=ETIMS[l].map(e=>({e,k:lnorm(etLabel(e),l).replace(/[^\p{L}]/gu,""),s:lnorm(plain(etimHTML(e,"b"))+" "+e.id.slice(2),l)})).sort((a,b)=>a.k<b.k?-1:a.k>b.k?1:0);
+ const tr=l=="Grec"&&LLICONS.some(x=>x.id=="grec-transcripcio")?` <a href="#grec-transcripcio">Com passa el grec al català</a>`:"";
+ panel.innerHTML=`<p class="lead lxi">${l=="Llatí"?"La llista oficial de les orientacions de la PAU.":"Els ètims grecs més habituals en el vocabulari culte i científic."}${tr}</p>`+
+  lexSearch(E.length,["ètim","ètims"],l)+lexList("",E,x=>etimHTML(x.e,"h3"))}
+function exprPage(l){genMenu("expressions-"+slug(l));setHead(HOMEA,"Expressions "+ADJ[l][2],`${LLENG[l]} · Lèxic`);
+ const X=EXPRESSIONS[l].map(x=>({x,k:lnorm(plain(x.expr),l).replace(/[^\p{L}]/gu,""),s:lnorm([x.expr,x.trad,x.sentit,x.grup].map(plain).join(" "),l)})).sort((a,b)=>a.k<b.k?-1:a.k>b.k?1:0);
+ panel.innerHTML=`<p class="lead lxi">Les locucions i citacions llatines de la llista oficial de les orientacions de la PAU, amb la traducció i el sentit que tenen avui.</p>`+
+  lexSearch(X.length,["expressió","expressions"],l)+lexList("exl",X,({x})=>`<h3 class="eth">${x.art?`<span class="exa">${esc(x.art)}${x.art.endsWith("'")?"":" "}</span>`:""}<i>${esc(x.expr)}</i></h3><p class="ext">${x.trad}</p><p class="exs">${x.sentit}</p><p class="exg">${esc(x.grup)}</p>`)}
+panel.addEventListener("input",e=>{if(e.target.id!="etq")return;const l=CURL(),q=lnorm(e.target.value,l).trim();let n=0;
+ panel.querySelectorAll(".etl>section").forEach(d=>{const ok=!q||d.dataset.s.includes(q);d.hidden=!ok;if(ok)n++});
+ const c=document.getElementById("etn"),w=c.dataset.w.split(",");c.textContent=`${n} ${w[n==1?0:1]}`;document.getElementById("et0").hidden=n>0});
+const CURL=()=>{const h=location.hash;return h.endsWith("-llati")?"Llatí":"Grec"};
 /* Icona ⓘ: les explicacions dels passos no es veuen a la pàgina; s'obren en el popup. */
 const infoBtn=(k,sm)=>`<button class="info${sm?" sm":""}" data-info="${k}" aria-label="Explicació" title="Explicació"><span aria-hidden="true">i</span></button>`;
 const CLICKINFO="Les paraules <span class=\"vbt\">subratllades amb punts</span> es poden clicar: s'obre una finestra amb les peces del verb, la fitxa de gramàtica o l'entrada de cultura.";

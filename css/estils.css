@@ -364,3 +364,21 @@ ol.pl{list-style:none;padding:0;margin:0;counter-reset:pl}
 .llico a:not(.btn):not(.info){color:inherit;text-decoration-color:var(--terra);text-underline-offset:3px}
 /* Intro d'un apartat de la gramàtica, a dalt de la seva primera lliçó */
 p.apint{margin:0 0 18px;padding:10px 14px;border-left:3px solid var(--terra);background:var(--pan);border-radius:0 8px 8px 0;color:var(--mut);font-size:15.5px}
+/* ---- Lèxic: ètims i expressions ---- */
+/* Icona d'ètim al lèxic dels textos i a les preguntes: discreta, com una etiqueta petita */
+button.etb{display:inline-block;margin:0 0 0 6px;padding:0 6px;border:1px solid var(--terra);border-radius:9px;background:none;color:var(--terra);font:600 11px/16px "Source Sans 3";font-style:normal;letter-spacing:.02em;vertical-align:2px;cursor:pointer;opacity:.8}
+button.etb[lang="grc"]{font:500 13px/16px "EB Garamond",serif}
+button.etb:hover,button.etb:focus-visible{opacity:1;background:var(--terra);color:var(--bg)}
+p.etq{margin:10px 0 0;font-size:15px;color:var(--mut)}p.etq button.etb{margin:2px 6px 2px 0;font-size:14px;padding:1px 8px}
+/* Pàgines */
+p.lead.lxi{margin:0 0 6px}p.lead.lxi a{color:var(--blu);font-weight:600;font-size:16px;margin-left:4px;text-underline-offset:3px;white-space:nowrap}p.lead.lxi a::after{content:" →"}
+.lexs.pgs{position:sticky;top:0;margin:0 0 14px;padding:10px 0}
+.etl{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.etl>.etc{border:1px solid var(--line);border-radius:10px;padding:12px 14px}.etl>.etc[hidden]{display:none}
+.eth{margin:0 0 8px;font:600 21px/1.25 "EB Garamond",serif}.etm{display:block}.ets{font:400 15px "Source Sans 3";color:var(--mut)}
+dl.etf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0;font-size:15.5px}
+dl.etf dt{font-weight:600;color:var(--mut)}dl.etf dd{margin:0}
+.exl .eth{font-size:22px}.exa{font:400 15px "Source Sans 3";color:var(--mut)}
+.exl p{margin:0 0 6px;font-size:15.5px}.exl p.ext{color:var(--mut)}.exl p.exg{margin:8px 0 0;font-size:13px;font-weight:600;color:var(--terra);text-transform:uppercase;letter-spacing:.04em}
+#modal .et h2.eth{font-size:26px;margin:4px 0 12px}#modal .et dl.etf{font-size:16.5px}
+@media(max-width:600px){dl.etf{grid-template-columns:1fr;gap:0}dl.etf dd{margin-bottom:6px}}

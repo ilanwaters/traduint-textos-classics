@@ -1,5 +1,5 @@
-/* Registre de textos, fitxes, lliçons, entrades del Diccionari de cultura, guies d'història i taules de consulta. Es carrega abans que tota la resta. */
-const TEXTS=[],FITXES={},LLICONS=[],ENTRADES={},CATEGORIES=[],HISTORIES=[],TAULES={};
+/* Registre de textos, fitxes, lliçons, entrades del Diccionari de cultura, guies d'història, taules de consulta, ètims i expressions. Es carrega abans que tota la resta. */
+const TEXTS=[],FITXES={},LLICONS=[],ENTRADES={},CATEGORIES=[],HISTORIES=[],TAULES={},ETIMS={},EXPRESSIONS={};
 function registraText(t){TEXTS.push(t)}
 /* Les fitxes de cultura antigues (clau c-…, k:"c") es converteixen en entrades del Diccionari
    si no n'hi ha cap amb el mateix id. Les de gramàtica (g-…) continuen sent fitxes. */
@@ -12,3 +12,6 @@ function registraCategories(c){CATEGORIES.push(...c)}
 function registraHistoria(h){HISTORIES.push(h)}
 /* Taules de consulta (taules/*.js): una llista per llengua, en l'ordre en què s'han de mostrar. */
 function registraTaules(llengua,t){(TAULES[llengua]=TAULES[llengua]||[]).push(...t)}
+/* Lèxic (etims/*.js i expressions/*.js): una llista per llengua. */
+function registraEtims(llengua,e){(ETIMS[llengua]=ETIMS[llengua]||[]).push(...e)}
+function registraExpressions(llengua,e){(EXPRESSIONS[llengua]=EXPRESSIONS[llengua]||[]).push(...e)}

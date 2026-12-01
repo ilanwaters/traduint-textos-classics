@@ -55,7 +55,7 @@ registraText({
     ["nuntius, -ii","m. missatger"],
     ["omnis, -e","tot"],
     ["pars, partis","f. part"],
-    ["dimitto, -is, -ere, -misi, -missum","enviar (en diverses direccions)"],
+    ["dimitto, -is, -ere, -misi, -missum","enviar (en diverses direccions)", ["e-mitto"]],
     ["paucitas, -atis","f. petit nombre"],
     ["-que","conj. enclítica i"],
     ["miles, -itis","m. soldat"],

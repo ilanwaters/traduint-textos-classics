@@ -40,7 +40,7 @@ registraText({
     ["et","conj. i"],
     ["paucus, -a, -um","poc"],
     ["uulnus, -eris","n. ferida"],
-    ["accipio, -is, -ere, -cepi, -ceptum","rebre"],
+    ["accipio, -is, -ere, -cepi, -ceptum","rebre", ["e-capio"]],
     ["complures, -a","molts"],
     ["ex, e","prep. + abl. de; amb valor partitiu: d'entre"],
     ["is, ea, id","ell, ella"],

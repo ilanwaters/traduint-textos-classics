@@ -28,9 +28,9 @@ registraText({
     "<b>ὧν</b>: pronom relatiu. Obre una subordinada de relatiu."
   ],
   vocab: [
-    ["Ἀρίστιππος, -ου ὁ","Aristip"],
+    ["Ἀρίστιππος, -ου ὁ","Aristip", ["e-aristos", "e-hippos"]],
     ["ὁ, ἡ, τό","article; οἱ μέν… οἱ δέ: els uns… els altres"],
-    ["φιλόσοφος, -ου ὁ","filòsof"],
+    ["φιλόσοφος, -ου ὁ","filòsof", ["e-philos"]],
     ["φημί","dir"],
     ["ἐρωτάω","preguntar"],
     ["ὑπό","prep. + gen. per (agent)"],
@@ -181,6 +181,7 @@ registraText({
       enunciat: "Busca al text paraules relacionades etimològicament amb les paraules catalanes següents i explica'n el significat a partir de l'etimologia: <i>filantrop, hipotèrmia, epicentre, eufemisme</i>.",
       original: "Busque en el texto palabras relacionadas etimológicamente con las siguientes palabras españolas, y explique el significado de las españolas en relación con su etimología (1 punto): <i>filántropo, hipotermia, epicentro, eufemismo</i>.",
       adaptat: "Enunciat traduït i adaptat: a l'original, les paraules són castellanes (filántropo, hipotermia, epicentro, eufemismo).",
+      etims: ["e-philos", "e-anthropos", "e-hypo", "e-thermos", "e-eu", "e-epi", "e-kentron"],
       solucio: "<ul><li><b>filantrop</b>: <i>φιλόσοφος</i> (<i>φιλ-</i>, de <i>φίλος</i>, «que estima»). Amb <i>ἄνθρωπος</i>, «ésser humà»: persona que estima els altres i els ajuda.</li><li><b>hipotèrmia</b>: <i>ὑπό</i>, «sota». Amb <i>θερμός</i>, «calent»: temperatura del cos per sota de la normal.</li><li><b>epicentre</b>: <i>ἐπί</i>, «sobre». Amb <i>κέντρον</i>, «centre»: punt de la superfície situat just a sobre del focus d'un terratrèmol.</li><li><b>eufemisme</b>: <i>ἔφη</i>, de <i>φημί</i>, «dir». Amb <i>εὖ</i>, «bé»: manera suau, «ben dita», d'expressar una cosa desagradable.</li></ul>"
     }
   ]
