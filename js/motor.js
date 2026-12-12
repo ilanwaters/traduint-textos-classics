@@ -157,6 +157,7 @@ function rUnit(i){const u=UNITS[i],s=st.stage[i]||0;
  const n=R.length;
  const ITEMS=UNIT_ITEMS;
  const done=s>=ITEMS.length;
+ if(done&&!(st.grid&&st.grid.has(i)))return rTanca(i);
  const td=(v,on,cs,al,pc)=>`<td${cs>1?` colspan="${cs}"`:""}${al?` style="text-align:left"`:""} class="${on?"r":"e"}${on&&!done?" fade":""}${pc?" pc":""}">${on?esc(v):""}</td>`;
  const line=(it,idx)=>{const on=s>idx,k=it[1];if(typeof k=="string")return `<tr><th scope="row">${it[0]} ${infoBtn("row:"+idx,1)}</th>${td(u.tr[+k[1]],on,n,1)}</tr>`;
   let c="";for(let j=0;j<n;j++){let cs=1;if(k==3){while(j+cs<n&&F[j+cs]==="")cs++}c+=td(k==3?F[j].replace(/ →$/,""):R[j][k],on,cs,0,isP(M[j]));j+=cs-1}return `<tr><th scope="row">${it[0]} ${infoBtn("row:"+idx,1)}</th>${c}</tr>`};
@@ -171,6 +172,13 @@ function rUnit(i){const u=UNITS[i],s=st.stage[i]||0;
  ${s>=3?`<div class="card"><h3>Observacions</h3><ul class="notes">${(()=>{const used=new Set();return u.notes.map(n=>`<li>${autoLink(esc(n),{mode:"popup",once:true,used})}</li>`).join("")})()}</ul></div>`:""}
  ${done?"":`<div class="btns"><button class="btn pri" data-act="stage" data-i="${i}">Accepta</button></div>`}`}
 
+/* Tancament de la frase: en acabar la graella, una pantalla amb la frase, la traducció i el «Fixa-t'hi». */
+function rTanca(i){const u=UNITS[i],last=i==UNITS.length-1;
+ return `<p class="hint" style="margin:14px 0 0"><a href="#" data-go="5" style="color:var(--mut)">Totes les frases</a></p><h2>Frase ${LAB[i]} <span class="tag ${u.type[0]}" style="vertical-align:middle">${u.type[1]}</span></h2>
+ <p class="la${st.noptc?" noptc":""}" style="margin:6px 0">${ptcHTML(i)}</p>
+ <div class="card fade"><h3>Traducció</h3><p class="tanca-tr">${esc(u.tr[1])}</p></div>
+ ${u.fixat?`<div class="card fixat fade"><h3>Fixa-t'hi</h3><p>${u.fixat}</p></div>`:""}
+ <div class="btns"><button class="btn" data-act="grid" data-i="${i}">Torna a la graella</button><button class="btn pri" data-go="${i+8}">${last?"Següent: la traducció del text":"Següent frase: "+LAB[i+1]}</button></div>`}
 /* «Fixa-t'hi»: el truc o la trampa de cada frase (camp units[].fixat). Al final del text, tots junts. */
 function fixatsHTML(){const F=UNITS.map((u,i)=>[LAB[i],u.fixat]).filter(f=>f[1]);
  return F.length?`<div class="card fixat fade"><h3>Fixa-t'hi: el que t'has d'endur d'aquest text</h3><ul class="notes">${F.map(([l,t])=>`<li><b>${l}</b>. ${t}</li>`).join("")}</ul></div>`:""}
@@ -489,7 +497,8 @@ document.addEventListener("click",e=>{
  const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
  if(a=="orac")st.orac=true;else if(a=="sep")st.sep=true;else if(a=="indep")st.indep=true;else if(a=="list")st.list=true;else if(a=="hint")st.hint=true;else if(a=="units")st.units=true;else if(a=="full")st.full=true;else if(a=="fs")st.fs=(st.fs||0)+1;else if(a=="ptc")st.noptc=!st.noptc;
  else if(a=="preg")(st.preg||(st.preg=new Set())).add(+b.dataset.i);
- else if(a=="stage"){const i=b.dataset.i;st.stage[i]=(st.stage[i]||0)+1}
+ else if(a=="stage"){const i=b.dataset.i;st.stage[i]=(st.stage[i]||0)+1;if(st.stage[i]>=UNIT_ITEMS.length){go(st.step);return}}
+ else if(a=="grid"){(st.grid||(st.grid=new Set())).add(+b.dataset.i)}
  const y=window.scrollY;render();try{window.scrollTo(0,y)}catch(e){}
 });
 panel.addEventListener("toggle",e=>{const d=e.target;if(!d.dataset||d.dataset.po===undefined)return;const S=st.po||(st.po=new Set());d.open?S.add(+d.dataset.po):S.delete(+d.dataset.po)},true);
