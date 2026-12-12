@@ -1,15 +1,37 @@
-/* Lliçó: Reconèixer el temps (Llatí, Morfologia)
+/* Lliçó: El verb llatí (Llatí, Morfologia)
    Format: vegeu README.md. Cada <div class="mes"> és una explicació llarga: s'amaga darrere d'una ⓘ al títol anterior. */
 registraLlico({
   id: "llati-temps",
   llengua: "Llatí",
   apartat: "morfologia",
-  titol: "Reconèixer el temps",
+  titol: "El verb llatí",
   ordre: 1,
   html: `
-<p>A <a href="#llati-verb">Primer, el verb</a> hem vist que la terminació del verb diu <b>qui</b> fa l'acció. Ara veurem una altra peça, la que diu <b>quan</b>. Va entre l'arrel i la terminació de persona: <i>para-<b>ba</b>-t</i>, «es disposava a». No cal saber de memòria tots els temps: n'hi ha prou de reconèixer aquestes marques.</p>
+<p>El verb és la paraula més important de la frase, i la que porta més informació. Com els noms, està fet de peces, i cada peça diu una cosa. Si les saps separar, un verb que no havies vist mai deixa de ser un misteri.</p>
 
-<h3>1. Dues arrels: la del present i la del perfet</h3>
+<h3>1. Les peces del verb</h3>
+<p>Llegeix el verb <b>des del final</b>:</p>
+<table class="t">
+  <tr><th>Peça</th><th>Diu</th><th>Exemple: <i>para-ba-t</i></th></tr>
+  <tr><td>Terminació de persona</td><td><b>qui</b> fa l'acció</td><td><i>-t</i>: ell, ella</td></tr>
+  <tr><td>Marca de temps i mode</td><td><b>quan</b> i <b>com</b></td><td><i>-ba-</i>: imperfet</td></tr>
+  <tr><td>Arrel</td><td><b>què</b> vol dir</td><td><i>para-</i>: disposar-se</td></tr>
+</table>
+<p>«Es disposava». La terminació de persona ja la vam veure a <a href="#llati-verb">Primer, el verb</a>. Aquí veurem les altres dues peces.</p>
+
+<h3>2. L'enunciat i les quatre conjugacions</h3>
+<p>Al diccionari, els verbs surten amb cinc formes, l'<b>enunciat</b>. Cadascuna serveix per a una cosa:</p>
+<table class="t">
+  <tr><th>Forma</th><th>Què és</th><th>Per a què et serveix</th></tr>
+  <tr><td><i>vinco</i></td><td>present, «jo venço»</td><td>és la forma que busques</td></tr>
+  <tr><td><i>vincis</i></td><td>present, «tu vences»</td><td>t'ajuda a saber la conjugació</td></tr>
+  <tr><td><i>vincere</i></td><td>infinitiu, «vèncer»</td><td>et diu la <b>conjugació</b></td></tr>
+  <tr><td><i>vici</i></td><td>perfet, «vaig vèncer»</td><td>et dona l'<b>arrel de perfet</b></td></tr>
+  <tr><td><i>victum</i></td><td>supí</td><td>et dona el <b>participi</b> (<i>victus</i>, «vençut»)</td></tr>
+</table>
+<p>L'infinitiu diu a quin dels quatre grups, les <b>conjugacions</b>, pertany el verb: <i>-are</i> (1a: <i>amare</i>), <i>-ere</i> amb <i>e</i> llarga (2a: <i>monēre</i>), <i>-ere</i> amb <i>e</i> breu (3a: <i>vincĕre</i>) i <i>-ire</i> (4a: <i>audire</i>). Com en català, on hi ha verbs en <i>-ar</i>, <i>-er</i> i <i>-ir</i>. La conjugació importa perquè algunes marques canvien d'un grup a l'altre.</p>
+
+<h3>3. Dues arrels: la del present i la del perfet</h3>
 <p>Molts verbs llatins tenen dues arrels. Una serveix per als temps del present (present, imperfet, futur) i l'altra per als del passat acabat (perfet i plusquamperfet). Sovint són força diferents:</p>
 <table class="t">
   <tr><th>Verb</th><th>Arrel de present</th><th>Arrel de perfet</th></tr>
@@ -17,9 +39,9 @@ registraLlico({
   <tr><td>«prendre»</td><td><i>capi-</i> (<i>capit</i>, «pren»)</td><td><i>cep-</i> (<i>cepit</i>, «va prendre»)</td></tr>
   <tr><td>«enviar»</td><td><i>mitt-</i> (<i>mittit</i>, «envia»)</td><td><i>mis-</i> (<i>misit</i>, «va enviar»)</td></tr>
 </table>
-<p>No cal endevinar-ho: el diccionari t'ho diu. A l'enunciat <i>vinco, -is, -ere, <b>vici</b>, victum</i>, la quarta forma és el perfet. Si la paraula del text comença com aquesta forma, el verb està en passat.</p>
+<p>No cal endevinar-ho: és la quarta forma de l'enunciat, <i>vinco, -is, -ere, <b>vici</b>, victum</i>. Si la paraula del text comença com aquesta forma, el verb està en passat.</p>
 
-<h3>2. Les marques que més surten</h3>
+<h3>4. Les marques que més surten</h3>
 <p>Els textos de la PAU solen narrar fets del passat. Per això gairebé tots els verbs que hi trobaràs estan en un d'aquests quatre temps:</p>
 <table class="t">
   <tr><th>Com el reconeixes</th><th>Temps</th><th>En català</th><th>Exemple</th></tr>
@@ -35,7 +57,7 @@ registraLlico({
 <p><b>El futur</b> surt poc als textos de la PAU, perquè narren el passat. Les seves marques són <i>-bi-</i> (<i>parabit</i>, «es disposarà») o <i>-e-</i> (<i>mittet</i>, «enviarà»).</p>
 </div>
 
-<h3>3. El subjuntiu també té marques</h3>
+<h3>5. El subjuntiu també té marques</h3>
 <p>Després de conjuncions com <i>cum</i>, <i>ut</i> o <i>ne</i>, el verb sol anar en <b>subjuntiu</b>. També es reconeix per una peça:</p>
 <table class="t">
   <tr><th>Marca</th><th>Temps</th><th>Exemple</th></tr>

@@ -39,7 +39,7 @@ registraLlico({
 <p>Totes les formes de l'infinitiu són a les <a href="#taules-llati" data-taula="llati:infinitius">Taules de consulta</a>.</p>
 <div class="mes" data-t="Compte amb -re">
 <p>La terminació <i>-re</i> no sempre és un infinitiu. Pot ser l'ablatiu d'un nom de la 3a (<i>mare</i>, «mar»; <i>patre</i>, «pare») o la 2a persona passiva (<i>amare</i> = <i>amaris</i>, «ets estimat»). Si depèn d'un verb de dir, pensar, voler o poder, és infinitiu.</p>
-<p>I compte amb <i>-re-</i> enmig de la paraula: <i>amaret</i> no és un infinitiu, sinó un imperfet de subjuntiu (<a href="#llati-temps">Reconèixer el temps</a>).</p>
+<p>I compte amb <i>-re-</i> enmig de la paraula: <i>amaret</i> no és un infinitiu, sinó un imperfet de subjuntiu (<a href="#llati-temps">El verb llatí</a>).</p>
 </div>
 `
 });

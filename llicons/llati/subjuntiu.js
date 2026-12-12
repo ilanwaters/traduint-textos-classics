@@ -45,6 +45,6 @@ registraLlico({
 
 <h3>4. Quod causal: «perquè»</h3>
 <p>Les orientacions de la PAU també inclouen <i>quod</i> causal, normalment amb <b>indicatiu</b>: <i>laetus erat <b>quod</b> vicerat</i>, «estava content <b>perquè</b> havia vençut». No el confonguis amb el relatiu neutre <i>quod</i>: ho expliquem a <a href="#llati-relatiu">El relatiu</a>.</p>
-<p>Les marques del subjuntiu (<i>-a-</i>, <i>-e-</i>, <i>-re-</i>, <i>-isse-</i>) són a <a href="#llati-temps">Reconèixer el temps</a> i a les <a href="#taules-llati" data-taula="llati:marques-present">Taules de consulta</a>.</p>
+<p>Les marques del subjuntiu (<i>-a-</i>, <i>-e-</i>, <i>-re-</i>, <i>-isse-</i>) són a <a href="#llati-temps">El verb llatí</a> i a les <a href="#taules-llati" data-taula="llati:marques-present">Taules de consulta</a>.</p>
 `
 });
