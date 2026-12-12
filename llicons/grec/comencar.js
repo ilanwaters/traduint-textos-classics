@@ -33,6 +33,6 @@ registraLlico({
 </div>
 
 <h3>4. Com és aquesta gramàtica</h3>
-<p>L'objectiu és aprendre a <b>reconèixer</b>, no a memoritzar. A mesura que avancis, sempre tindràs a l'abast el que necessitis: les lliçons, el lèxic de cada text i les taules de consulta.</p>
+<p>L'objectiu és aprendre a <b>reconèixer</b>, no a memoritzar. A mesura que avancis, sempre tindràs a l'abast totes les taules que necessitis: a les <a href="#taules-grec">Taules de consulta</a> i, mentre tradueixes un text, al botó 📋 Taules, sense sortir de la frase.</p>
 `
 });
