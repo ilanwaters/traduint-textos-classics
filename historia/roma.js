@@ -23,7 +23,7 @@ registraHistoria({
       html: `<p>Roma va anar sotmetent els seus veïns: els llatins, la ciutat etrusca de Veïs (396 aC) i, després de llargues guerres, els samnites de les muntanyes del centre. Va patir derrotes greus, com el saqueig de la ciutat pels gals cap al 390 aC, però sempre es refeia. L'any 272 aC va prendre Tàrent, la gran ciutat grega del sud, després de la guerra contra el rei Pirros.</p>
 <p>La clau de l'èxit va ser com tractava els vençuts: no els destruïa, sinó que en feia aliats (<i>socii</i>) que havien d'aportar soldats, i hi fundava colònies. Cap al 264 aC, tota la península al sud del riu Po era sota el seu control.</p>`,
       entrades: [],
-      textos: [],
+      textos: ["eutropi-coriola"],
       mapa: {fitxer: "roma-italia.png",
              peu: `Roma, senyora d'Itàlia, el 264 aC: territori romà i aliats. Mapa: Atlasabierto, <a href="https://creativecommons.org/licenses/by/4.0/deed.ca">CC BY 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Atlas_Abierto_-_Roma_de_los_or%C3%ADgenes_a_la_Rep%C3%BAblica_-_264_a._C._-_Roma,_due%C3%B1a_de_Italia.svg">Wikimedia Commons</a>.`} },
     { id: "puniques", titol: "Les guerres púniques", dates: "264-146 aC",

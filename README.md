@@ -390,4 +390,5 @@ preguntes: [
 - Odisseu i les sirenes: PAU 2025-2026 (ordinària), Universidad de Castilla-La Mancha, Griego II, text d'Apol·lodor. Adaptat d'Apol·lodor, *Epítome* 7.18-19.
 - La cavalleria de Cèsar: PAU 2026 (ordinària, model 2), Universitat de les Illes Balears, Llatí II, text A. Cèsar, *De bello Gallico* 4.37.2-4.
 - Fabi Màxim reconquereix Tàrent: PAU 2026 (ordinària, model 2), Universitat de les Illes Balears, Llatí II, text B. Eutropi, *Breviarium Historiae Romanae* 3.16.
+- Coriolà contra Roma: PAU 2025-2026 (extraordinària), Universidad Pública de Navarra, Latín II, text A. Adaptat d'Eutropi, *Breviari* 1.15.
 - El campament de Curió: PAU 2025-2026 (ordinària), Universidad de Oviedo (Principat d'Astúries), Latín II. Adaptat de Cèsar, *De bello civili* 2.24.
