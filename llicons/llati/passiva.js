@@ -7,7 +7,17 @@ registraLlico({
   titol: "La passiva i els deponents",
   ordre: 2,
   html: `
-<p>En passiva, el subjecte <b>rep</b> l'acció. A Dèdal, el Minotaure és tancat al laberint: <i>in quo est conclusus</i>, «en el qual va ser tancat».</p>
+<p>En llatí, com en català i en moltes altres llengües, una mateixa idea es pot dir de dues maneres:</p>
+<ul class="notes">
+  <li>«<b>En Manel</b> construeix una casa.»</li>
+  <li>«<b>Una casa</b> és construïda per en Manel.»</li>
+</ul>
+<p>Les dues frases expliquen el mateix fet, però el miren des d'un punt diferent. Aquestes dues maneres de construir la frase es diuen <b>veus</b>:</p>
+<ul class="notes">
+  <li>A la <b>veu activa</b>, el subjecte <b>fa</b> l'acció: en Manel construeix.</li>
+  <li>A la <b>veu passiva</b>, el subjecte <b>rep</b> l'acció: la casa és construïda. Qui la fa, si es diu, és el <b>complement agent</b>: «per en Manel».</li>
+</ul>
+<p>El llatí fa servir la passiva molt més que el català. A <a class="tl" href="#dedal">Dèdal i Ícar</a>, <i>in quo est conclusus</i>, «en el qual <b>va ser tancat</b>»: el subjecte, el Minotaure, no tanca ningú, sinó que el tanquen a ell. I no es diu qui ho fa.</p>
 
 <h3>1. Com la reconeixes</h3>
 <p>Les marques de temps són les mateixes que a l'activa (<i>-ba-, -bi-, -re-</i>…); només canvia la <b>desinència</b>:</p>
