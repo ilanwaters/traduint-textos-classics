@@ -52,7 +52,7 @@ registraLlico({
 
 <h3>3. Tres detalls que trobaràs als textos</h3>
 <ul class="notes">
-  <li><b>Esperits.</b> Damunt de la vocal inicial hi ha un signe petit. Si està girat cap a l'esquerra (<span lang="grc">ἁ</span>, <b>esperit aspre</b>), se li posa una <b>h</b> al davant: <span lang="grc">ὁ</span> és «ho», <span lang="grc">Ὅμηρος</span> és Homer. Si està girat cap a la dreta (<span lang="grc">ἀ</span>, <b>esperit suau</b>), no sona.</li>
+  <li><b>Esperits.</b> Damunt de la vocal inicial hi ha un signe petit. Si sembla una <i>c</i> petita (<span lang="grc">ἁ</span>, <b>esperit aspre</b>), se li posa una <b>h</b> al davant: <span lang="grc">ὁ</span> és «ho», <span lang="grc">Ὅμηρος</span> és Homer. Si sembla un apòstrof (<span lang="grc">ἀ</span>, <b>esperit suau</b>), no sona.</li>
   <li><b>γγ, γκ, γχ.</b> La <span lang="grc">γ</span> davant d'una altra gutural sona <b>n</b>: <span lang="grc">ἄγγελος</span> és «ànguelos», d'on ve <i>àngel</i>.</li>
   <li><b>ου.</b> Junts sonen <b>u</b>: <span lang="grc">οὐ</span>, «no», és «u».</li>
 </ul>
