@@ -7,7 +7,7 @@ registraLlico({
   titol: "L'augment i l'aorist",
   ordre: 1,
   html: `
-<p>Els textos de la PAU expliquen fets passats, i el temps que més hi surt és l'<b>aorist</b>. Per reconèixer-lo, i per trobar el verb al diccionari, has de saber reconèixer una peça petita que va al davant: l'<b>augment</b>.</p>
+<p>Els textos de la PAU solen narrar fets del passat, i el temps que més hi surt és l'<b>aorist</b>. Per reconèixer-lo, i per trobar el verb al diccionari, has de saber reconèixer una peça petita que va al davant: l'<b>augment</b>.</p>
 
 <h3>1. L'augment: una ἐ- al davant</h3>
 <p>Els temps del passat de l'indicatiu (imperfet, aorist i plusquamperfet) porten una <b>ἐ-</b> al principi: <span lang="grc">λύω</span>, «deslligo» → <span lang="grc"><b>ἔ</b>λυον</span>, «deslligava». És la pista més clara que el verb està en passat.</p>

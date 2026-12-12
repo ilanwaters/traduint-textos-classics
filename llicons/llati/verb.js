@@ -14,7 +14,7 @@ registraLlico({
 <p>A <a class="tl" href="#eutropi-coriola">Coriolà contra Roma</a>: <i>Romanos saepe vicit</i>, «va vèncer sovint els romans». No hi ha cap paraula que digui «ell», però la <b>-t</b> de <i>vicit</i> ja ho diu: «ell» o «ella», una sola persona. Qui és, ho sabem pel text: Coriolà.</p>
 
 <h3>2. Com el reconeixes</h3>
-<p>Fixa't en com acaba. Als textos de la PAU, que expliquen fets, gairebé tots els verbs estan en tercera persona, i n'hi ha prou amb dues terminacions:</p>
+<p>Fixa't en com acaba. Els textos de la PAU solen narrar el que fa algú, i per això gairebé tots els verbs estan en tercera persona («ell», «ells»). N'hi ha prou amb dues terminacions:</p>
 <table class="t">
   <tr><th>Acaba en…</th><th>Vol dir</th><th>Exemple</th></tr>
   <tr><td><b>-t</b></td><td>ell o ella (una persona)</td><td><i>vicit</i>, «va vèncer»</td></tr>

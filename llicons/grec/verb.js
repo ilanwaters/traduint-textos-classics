@@ -10,7 +10,7 @@ registraLlico({
 <p>Com en llatí, el verb és el centre de la frase, i el primer que cal buscar. La seva terminació diu <b>qui</b> fa l'acció, encara que no hi hagi cap paraula que ho digui. En català fem el mateix: «cantem» ja vol dir «nosaltres».</p>
 
 <h3>1. Les terminacions que més surten</h3>
-<p>Els textos de la PAU expliquen fets, i gairebé tots els verbs estan en tercera persona. N'hi ha prou de reconèixer aquestes terminacions:</p>
+<p>Els textos de la PAU solen narrar el que fa algú, i per això gairebé tots els verbs estan en tercera persona («ell», «ells»). N'hi ha prou de reconèixer aquestes terminacions:</p>
 <table class="t">
   <tr><th></th><th>Ell, ella</th><th>Ells, elles</th></tr>
   <tr><td>Present</td><td><span lang="grc">-ει</span>, <span lang="grc">-σι</span></td><td><span lang="grc">-ουσι(ν)</span>, <span lang="grc">-ασι(ν)</span></td></tr>

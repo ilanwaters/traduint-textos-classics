@@ -20,7 +20,7 @@ registraLlico({
 <p>No cal endevinar-ho: el diccionari t'ho diu. A l'enunciat <i>vinco, -is, -ere, <b>vici</b>, victum</i>, la quarta forma és el perfet. Si la paraula del text comença com aquesta forma, el verb està en passat.</p>
 
 <h3>2. Les marques que més surten</h3>
-<p>Els textos de la PAU expliquen fets passats, i quatre temps ho fan gairebé tot:</p>
+<p>Els textos de la PAU solen narrar fets del passat. Per això gairebé tots els verbs que hi trobaràs estan en un d'aquests quatre temps:</p>
 <table class="t">
   <tr><th>Com el reconeixes</th><th>Temps</th><th>En català</th><th>Exemple</th></tr>
   <tr><td>sense marca</td><td>present</td><td>«demanen»</td><td><i>petunt</i></td></tr>
@@ -32,7 +32,7 @@ registraLlico({
 <div class="mes" data-t="Compte amb erat i amb el present">
 <p><b>Erat, erant.</b> Semblen plusquamperfets, perquè porten <i>-era-</i>. Però són l'imperfet del verb «ser»: «era», «eren». El plusquamperfet porta <i>-era-</i> <b>darrere de l'arrel de perfet</b> (<i>cep-era-t</i>), i <i>er-</i> no ho és.</p>
 <p><b>El present històric.</b> Alguns autors, com Cèsar, expliquen fets passats en present, perquè el lector els visqui com si passessin ara: <i>bellum augetur</i>, «la guerra s'intensifica». En aquest web el mantenim en present, com fa el text.</p>
-<p><b>El futur</b> surt poc als textos que expliquen fets. Les seves marques són <i>-bi-</i> (<i>parabit</i>, «es disposarà») o <i>-e-</i> (<i>mittet</i>, «enviarà»).</p>
+<p><b>El futur</b> surt poc als textos de la PAU, perquè narren el passat. Les seves marques són <i>-bi-</i> (<i>parabit</i>, «es disposarà») o <i>-e-</i> (<i>mittet</i>, «enviarà»).</p>
 </div>
 
 <h3>3. El subjuntiu també té marques</h3>
