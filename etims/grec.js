@@ -135,6 +135,7 @@ registraEtims("Grec", [
   { id: "e-chronos", mots: [["χρόνος, -ου ὁ", "temps"]], formes: [["crono-", "cronologia, cronòmetre, cronògraf, crònic, crònica"], ["-cron, -cronia", "isòcron, sincronia, sincronisme"]] },
   { id: "e-chroma", mots: [["χρῶμα, -ατος τό", "color"]], formes: [["crom-, cromo-", "cromosoma, cromàtic"], ["-crom, -cromàtic", "policrom, monocrom, monocromàtic, policromia, apocromàtic"]] },
   { id: "e-pseudos", mots: [["ψεῦδος, -ους τό", "engany, mentida"], ["ψευδής, -ές", "fals"]], formes: [["pseudo-", "pseudònim"]] },
+  { id: "e-nesos", font: "afegit", mots: [["νῆσος, -ου ἡ", "illa"]], formes: [["-nesi, -nèsia", "polinesi, indonesi"]], noms: "Polinèsia, Indonèsia, Micronèsia, Peloponnès" },
   { id: "e-kratos", font: "afegit", mots: [["κράτος, -ους τό", "força, poder"]], formes: [["-cràcia, -cràtic", "democràcia, aristocràcia, burocràcia, teocràcia"]] },
   { id: "e-epi", font: "afegit", mots: [["ἐπί", "sobre"]], formes: [["epi-, ep-", "epicentre, epidèmia, epíleg"]] },
   { id: "e-kentron", font: "afegit", mots: [["κέντρον, -ου τό", "centre"]], formes: [["centr-, -cèntric", "epicentre, concèntric"]] },
