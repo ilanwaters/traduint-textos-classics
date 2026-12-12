@@ -395,3 +395,26 @@ preguntes: [
 - Vercingetòrix, cap de tota la Gàl·lia: PAU 2025-2026 (extraordinària), Universidad Pública de Navarra, Latín II, text B. Adaptat de Cèsar, *De bello Gallico* 7.63.
 - Coriolà contra Roma: PAU 2025-2026 (extraordinària), Universidad Pública de Navarra, Latín II, text A. Adaptat d'Eutropi, *Breviari* 1.15.
 - El campament de Curió: PAU 2025-2026 (ordinària), Universidad de Oviedo (Principat d'Astúries), Latín II. Adaptat de Cèsar, *De bello civili* 2.24.
+
+## Versió en castellà
+
+La interfície (botons, menús, instruccions) és a `js/idiomes.js`: la clau de cada text és el text català i, al costat, la traducció castellana. El motor la crida amb `tx("…")`. Si una traducció falta, surt en català. L'idioma es tria amb el selector CA / ES de la capçalera.
+
+Cada text traduït té un fitxer `textos/es/<id>.js`, carregat a `index.html` just després de l'original. Només conté els camps que canvien; la resta (el text llatí o grec, l'ordre, les marques, les fitxes) es pren de l'original:
+
+```js
+registraTraduccio("es", "fabi-tarent", {
+  title, autor, source, context, notes, sepnotes, indepTask, otr, fulltr,  // es reemplacen sencers
+  vocab: ["adv. mientras tanto", …],           // només els significats, en el mateix ordre
+  indep: ["Ya es una frase independiente.", …], // només les instruccions
+  units: [{ fixat, notes, tr,                   // en l'ordre del fitxer original (no el de «order»)
+    rows: [[casos possibles, cas aquí, funció, significat, peces?], …] }],
+  preguntes: [{ tipus, enunciat, solucio, adaptat }]
+});
+```
+
+- A `rows`, `null` vol dir «igual que l'original» (les abreviatures dels casos solen ser iguals). La funció manté els mateixos `""` i ` →` que l'original.
+- `peces`: `[[detall, nota], …]`, una per peça del verb; `null` deixa la peça igual.
+- Les traduccions es refan en castellà, no es tradueixen del català, amb el mateix criteri: la més literal que funcioni.
+- Si un text no té fitxer en castellà, es mostra en català amb un avís.
+- Les fitxes, lliçons i entrades de Cultura encara són només en català.

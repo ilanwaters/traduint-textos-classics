@@ -28,6 +28,24 @@ function autoLink(html,o={}){if(!FMAP.size)return html;const tpl=document.create
   fr.append(nd.data.slice(pos));nd.replaceWith(fr)}
  return tpl.innerHTML}
 const lk=(html,once)=>autoLink(html,{mode:"popup",once});
+/* ---- Traduccions dels textos (textos/<idioma>/<id>.js) ----
+   Es copien damunt del text original. units i rows van en l'ordre del fitxer original (no el de «order»).
+   units[k].rows[j]: [casos possibles, cas aquí, funció, significat, peces?]; peces: [[detall, nota], …] per a cada peça del verb.
+   vocab: només els significats, en el mateix ordre. indep: només l'instrucció de cada frase. preguntes: {enunciat, solucio}. */
+function aplicaTrad(T,X){
+ for(const k of ["title","autor","source","context","notes","sepnotes","indepTask","otr","fulltr"])if(X[k]!=null)T[k]=X[k];
+ if(X.vocab)T.vocab=T.vocab.map((v,i)=>X.vocab[i]!=null?[v[0],X.vocab[i],...v.slice(2)]:v);
+ if(X.indep)T.indep=T.indep.map((v,i)=>X.indep[i]!=null?[v[0],X.indep[i]]:v);
+ if(X.units)T.units=T.units.map((u,k)=>{const Y=X.units[k];if(!Y)return u;const n=Object.assign({},u);
+  for(const f of ["fixat","notes","tr"])if(Y[f]!=null)n[f]=Y[f];
+  if(Y.rows)n.rows=u.rows.map((r,j)=>{const Z=Y.rows[j];if(!Z)return r;const q=r.slice();for(let c=0;c<4;c++)if(Z[c]!=null)q[c+1]=Z[c];
+   if(Z[4]){const i=q.findIndex(x=>x&&typeof x=="object"&&!Array.isArray(x));if(i>=0&&q[i].parts)q[i]=Object.assign({},q[i],{parts:q[i].parts.map((p,m)=>Z[4][m]?[p[0],p[1],Z[4][m][0]??p[2],Z[4][m][1]??p[3]]:p)})}
+   return q});
+  return n});
+ if(X.preguntes&&T.preguntes)T.preguntes=T.preguntes.map((q,k)=>{const Y=X.preguntes[k];return Y?Object.assign({},q,{adaptat:"",original:""},Y):q});
+ T.traduit=true}
+for(const T of TEXTS)if(TRAD[T.id])aplicaTrad(T,TRAD[T.id]);
+const pendentTrad=()=>IDIOMA!="ca"&&CURT&&!CURT.traduit;
 let TEXT,SEPNOTES,VOCAB,UNITS,UMAP,UVOC,FULLTR,LINKS,INDEP,LAB,STEPS,CURT=null,st={};const SAVED={};
 function load(T){CURT=T;const O=T.order||T.units.map((u,i)=>i);
  TEXT=T.text;SEPNOTES=T.sepnotes;VOCAB=T.vocab;FULLTR=T.fulltr;LINKS=T.links;LAB=T.lab;
@@ -41,7 +59,7 @@ function textHTML(mode){return TEXT.map((p,pi)=>`<p class="num"><span class="pn"
  if(mode=="sep"&&m){if(m.includes("v"))s=`<span class="vb">${s}</span>`;if(m.includes("s")||m.includes("p"))s=`<span class="sep">${s}</span>`}
  return s}).join(" ")}</span></p>`).join("")}
 
-function rText(){return `<h2>${tx("El text")}</h2>
+function rText(){return `${pendentTrad()?`<p class="avis">${tx("Aquest text encara no està traduït al castellà: el veus en català.")}</p>`:""}<h2>${tx("El text")}</h2>
 <div class="la"><p>${lk(TEXT.map(p=>p.map(([w])=>esc(w)).join(" ")).join(" "))}</p></div>
 ${CURT.notes?`<ol class="notes exn">${CURT.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ol>`:""}
 <div class="card"><h3>${tx("Context")}</h3><p style="margin:0">${lk(esc(CURT.context),true)}</p><p class="hint" style="margin:8px 0 0">${CURT.sourceLink?fl(CURT.sourceLink,esc(CURT.source)):lk(esc(CURT.source),true)}</p></div>`}
@@ -69,7 +87,7 @@ function rUnits(){return `<h2>${tx("Marca les frases simples al text")}</h2>
 ${st.units?`<div class="la fade">${splitHTML()}</div><div class="legend"><span>${tx("[ ] subordinades i construccions de participi")}</span><span>${tx("número = oració; lletra = frase simple")}</span></div>`:`<div class="la">${textHTML("sep")}</div><div class="btns"><button class="btn pri" data-act="units">${tx("Mostra la solució")}</button></div>`}`}
 function rList(){return `<h2>${tx("Escriu les {n} frases simples",{n:UNITS.length})}</h2>
 <details class="task"><summary>${tx("Al paper")}</summary><div class="tb">${tx("Escriu cada frase simple en una línia. Si una frase ha quedat partida per una altra, ajunta'n els trossos.")}</div></details>
-${st.list?`<div class="card fade">${UNITS.map((u,i)=>`<button class="unit" data-go="${i+7}" aria-label="${tx("Analitza la frase")} ${LAB[i]}"><span class="n">${LAB[i]}</span><span class="t">${esc(u.txt)}</span><span class="k"><span class="tag ${u.type[0]}">${u.type[1]}</span> <span class="go">${tx("Analitza")}</span></span></button>`).join("")}</div>
+${st.list?`<div class="card fade">${UNITS.map((u,i)=>`<button class="unit" data-go="${i+7}" aria-label="${tx("Analitza la frase")} ${LAB[i]}"><span class="n">${LAB[i]}</span><span class="t">${esc(u.txt)}</span><span class="k"><span class="tag ${u.type[0]}">${tx(u.type[1])}</span> <span class="go">${tx("Analitza")}</span></span></button>`).join("")}</div>
 <p class="hint">${tx("Toca una frase per obrir-ne la graella.")}</p>`:`<div class="la">${splitHTML()}</div><div class="btns"><button class="btn pri" data-act="list">${tx("Mostra la solució")}</button></div>`}`}
 
 /* Partícules connectives (marca "p" o "pe" a text): es mostren ratllades a la frase original del pas «Frases independents».
@@ -125,7 +143,7 @@ function openWord(i,j){const r=UNITS[i]&&UNITS[i].rows[j];if(!r)return;const P=p
  showModal((!P&&F.every(id=>id.startsWith("c-"))?"c":"g")+(P?" wpop":""),h,!!P,()=>openWord(i,j))}
 const ptcBar=()=>`<div class="ptcbar"><button class="btn" data-act="ptc" aria-pressed="${!!st.noptc}">${st.noptc?tx("Mostra les partícules"):tx("Amaga les partícules")}</button> ${infoBtn("ptc",1)}</div>`;
 /* Funció d'una partícula a la graella: sempre «connector», i al darrere l'explicació que ja tingués (sense «Nexe»). */
-function connLabel(f){let x=(f||"").replace(/ →$/,"").replace(/^(nexe|connector)\b[:.]?\s*/i,"").replace(/^\((.*)\)$/,"$1").trim();
+function connLabel(f){let x=(f||"").replace(/ →$/,"").replace(/^(nexe|connector|nexo|conector)\b[:.]?\s*/i,"").replace(/^\((.*)\)$/,"$1").trim();
  return tx("Connector: no forma part de l'oració")+(x?` — ${x.charAt(0).toLowerCase()+x.slice(1)}`:"")}
 function rIndep(){return `<h2>${tx("Converteix-les en frases independents")}</h2>
 <details class="task"><summary>${tx("Al paper")}</summary><div class="tb">${esc(CURT.indepTask)}</div></details>
@@ -160,7 +178,7 @@ function rUnit(i){const u=UNITS[i],s=st.stage[i]||0;
  const td=(v,on,cs,al,pc)=>`<td${cs>1?` colspan="${cs}"`:""}${al?` style="text-align:left"`:""} class="${on?"r":"e"}${on&&!done?" fade":""}${pc?" pc":""}">${on?esc(v):""}</td>`;
  const line=(it,idx)=>{const on=s>idx,k=it[1];if(typeof k=="string")return `<tr><th scope="row">${it[0]} ${infoBtn("row:"+idx,1)}</th>${td(u.tr[+k[1]],on,n,1)}</tr>`;
   let c="";for(let j=0;j<n;j++){let cs=1;if(k==3){while(j+cs<n&&F[j+cs]==="")cs++}c+=td(k==3?F[j].replace(/ →$/,""):R[j][k],on,cs,0,isP(M[j]));j+=cs-1}return `<tr><th scope="row">${it[0]} ${infoBtn("row:"+idx,1)}</th>${c}</tr>`};
- const head=`<tr><th scope="row">Paraules ${infoBtn("row:w",1)}</th>${R.map((r,j)=>`<td class="w${isP(M[j])?" pc":""}">${wcell(r,j)}</td>`).join("")}</tr>`;
+ const head=`<tr><th scope="row">${tx("Paraules")} ${infoBtn("row:w",1)}</th>${R.map((r,j)=>`<td class="w${isP(M[j])?" pc":""}">${wcell(r,j)}</td>`).join("")}</tr>`;
  const body=ITEMS.filter((it,idx)=>idx<=s).map((it,idx)=>line(it,idx)).join("");
  const voc=UVOC[i].map(k=>VOCAB.find(v=>v[0].split(/[ ,]/)[0]==k)).filter(Boolean);
  return `<p class="hint" style="margin:14px 0 0"><a href="#" data-go="5" style="color:var(--mut)">${tx("Totes les frases")}</a></p><h2>Frase ${LAB[i]}</h2>
@@ -172,7 +190,7 @@ function rUnit(i){const u=UNITS[i],s=st.stage[i]||0;
  ${done?"":`<div class="btns"><button class="btn pri" data-act="stage" data-i="${i}">${tx("Accepta")}</button></div>`}`}
 
 /* Etiqueta del tipus de frase (Principal, Ablatiu absolut…). No surt a la graella perquè l'alumne ho ha de pensar: surt al tancament. */
-function typeTag(u){return `${typeF(u.type[1])?`<button class="tag tagb ${u.type[0]}" style="vertical-align:middle" data-f="${typeF(u.type[1])}" aria-haspopup="dialog" title="${IDIOMA=="es"?esc("¿Qué es «"+u.type[1]+"»?"):`Què és ${esc(/^(sub|completiva)/.test(u.type[1].toLowerCase())?"una "+u.type[1].toLowerCase().replace(/^sub\. /,"subordinada "):"un "+u.type[1].toLowerCase())}?`}">${u.type[1]}</button>`:`<span class="tag ${u.type[0]}" style="vertical-align:middle">${u.type[1]}</span>`}`}
+function typeTag(u){return `${typeF(u.type[1])?`<button class="tag tagb ${u.type[0]}" style="vertical-align:middle" data-f="${typeF(u.type[1])}" aria-haspopup="dialog" title="${IDIOMA=="es"?esc("¿Qué es «"+tx(u.type[1])+"»?"):`Què és ${esc(/^(sub|completiva)/.test(u.type[1].toLowerCase())?"una "+u.type[1].toLowerCase().replace(/^sub\. /,"subordinada "):"un "+u.type[1].toLowerCase())}?`}">${tx(u.type[1])}</button>`:`<span class="tag ${u.type[0]}" style="vertical-align:middle">${tx(u.type[1])}</span>`}`}
 /* Tancament de la frase: en acabar la graella, una pantalla amb la frase, la traducció i el «Fixa-t'hi». */
 function rTanca(i){const u=UNITS[i],last=i==UNITS.length-1;
  return `<p class="hint" style="margin:14px 0 0"><a href="#" data-go="5" style="color:var(--mut)">${tx("Totes les frases")}</a></p><h2>Frase ${LAB[i]}</h2>
@@ -182,7 +200,7 @@ function rTanca(i){const u=UNITS[i],last=i==UNITS.length-1;
  <div class="btns"><button class="btn" data-act="grid" data-i="${i}">${tx("Torna a la graella")}</button><button class="btn pri" data-go="${i+8}">${last?tx("Següent: la traducció del text"):tx("Següent frase: ")+LAB[i+1]}</button></div>`}
 /* «Fixa-t'hi»: el truc o la trampa de cada frase (camp units[].fixat). Al final del text, tots junts. */
 function fixatsHTML(){const F=UNITS.map((u,i)=>[LAB[i],u.fixat,u.type[1]]).filter(f=>f[1]);
- return F.length?`<div class="card fixat fade"><h3>${tx("Fixa-t'hi: el que t'has d'endur d'aquest text")}</h3><ul class="notes">${F.map(([l,t,ty])=>`<li><b>${l}</b> (${esc(ty.toLowerCase())}). ${t}</li>`).join("")}</ul></div>`:""}
+ return F.length?`<div class="card fixat fade"><h3>${tx("Fixa-t'hi: el que t'has d'endur d'aquest text")}</h3><ul class="notes">${F.map(([l,t,ty])=>`<li><b>${l}</b> (${esc(tx(ty).toLowerCase())}). ${t}</li>`).join("")}</ul></div>`:""}
 function rFull(){const s=st.fs||0,O=CURT.otr;
  const task=[tx("Tradueix cada frase simple al català."),"",tx("Ara ajunta les frases simples de cada oració i tradueix l'oració sencera."),"",tx("Torna a muntar el text i escriu-ne la traducció completa."),""][s];
  const btn=[tx("Mostra la solució"),tx("Següent: les oracions"),tx("Mostra la solució"),tx("Següent: el text sencer"),tx("Mostra la traducció"),""][s];
@@ -197,7 +215,7 @@ ${btn?`<div class="btns"><button class="btn pri" data-act="fs">${btn}</button></
 function rPreg(){const P=CURT.preguntes,sh=st.preg||(st.preg=new Set());
  return `<h2>${tx("Preguntes de l'examen")}</h2>${P.map((q,k)=>{const fi=q.frase?LAB.indexOf(q.frase):-1;
   return `<div class="card preg"><p class="pq">${esc(q.num)}. ${esc(q.tipus)}</p><div class="pe">${q.enunciat}</div>${q.original?`<details class="porig" data-po="${k}"${st.po&&st.po.has(k)?" open":""}><summary>${q.adaptat?`<span>${esc(q.adaptat)}</span>`:""}<span class="vo">${tx("Veure l'original")}</span></summary><div class="po">${q.original}</div></details>`:q.adaptat?`<p class="porig">${esc(q.adaptat)}</p>`:""}
-  ${sh.has(k)?`<div class="psol r fade">${q.solucio}</div>${q.etims&&q.etims.length?`<p class="etq">Ètims: ${etBtns(q.etims.map(x=>ETID[x]).filter(Boolean),true)}</p>`:""}${fi>=0?`<p class="hint" style="margin:8px 0 0"><a href="#" data-go="${fi+7}">Mira la graella de la frase ${esc(q.frase)}</a></p>`:""}`:`<div class="btns" style="margin-bottom:0"><button class="btn pri" data-act="preg" data-i="${k}">${tx("Mostra la solució")}</button></div>`}</div>`}).join("")}`}
+  ${sh.has(k)?`<div class="psol r fade">${q.solucio}</div>${q.etims&&q.etims.length?`<p class="etq">Ètims: ${etBtns(q.etims.map(x=>ETID[x]).filter(Boolean),true)}</p>`:""}${fi>=0?`<p class="hint" style="margin:8px 0 0"><a href="#" data-go="${fi+7}">${tx("Mira la graella de la frase")} ${esc(q.frase)}</a></p>`:""}`:`<div class="btns" style="margin-bottom:0"><button class="btn pri" data-act="preg" data-i="${k}">${tx("Mostra la solució")}</button></div>`}</div>`}).join("")}`}
 
 const nav=document.getElementById("steps"),panel=document.getElementById("panel");
 const LANGS=["Llatí","Grec"],slug=l=>l=="Llatí"?"llati":"grec";
@@ -469,7 +487,7 @@ function endTour(restore){const T=TOUR;if(!T)return;TOUR=null;removeEventListene
 function render(){
  document.getElementById("layout").classList.add("side");
  let g=false;nav.innerHTML=STEPS.map((s,i)=>{const fr=i>=7&&i<7+UNITS.length;let pre="";if(fr&&!g){g=true;pre=`<span class="grp">${tx("6. Graelles")}</span>`}if(i==1)pre=(hasLex()?LEXBTN("lex"):"")+(hasTauT()?TAUBTN("lex"):"");
-  return pre+`<button class="${i==st.step?"cur":""} ${st.seen.has(i)?"seen":""} ${fr?"sub":""}" data-go="${i}">${fr?`<span class="fw">${tx("Frase")} </span>`+LAB[i-7]:s[0]}${fr&&(st.stage[i-7]||0)>=UNIT_ITEMS.length?`<small>${esc(UNITS[i-7].type[1])}</small>`:""}</button>`}).join("")+`<button class="howbtn" data-tour="1">${tx("Com funciona?")}</button>`;
+  return pre+`<button class="${i==st.step?"cur":""} ${st.seen.has(i)?"seen":""} ${fr?"sub":""}" data-go="${i}">${fr?`<span class="fw">${tx("Frase")} </span>`+LAB[i-7]:s[0]}${fr&&(st.stage[i-7]||0)>=UNIT_ITEMS.length?`<small>${esc(tx(UNITS[i-7].type[1]))}</small>`:""}</button>`}).join("")+`<button class="howbtn" data-tour="1">${tx("Com funciona?")}</button>`;
  const NX=nextText(CURT);
  const last=st.step==STEPS.length-1;
  panel.innerHTML=STEPS[st.step][1]()+(STEPS[st.step][1]==rInstr?"":`<div class="btns" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:14px;margin-top:22px">${st.step?`<button class="btn" data-go="${st.step-1}">${tx("Enrere")}</button>`:"<span></span>"}${last?(NX?`<p class="next nextt">${tx("Un altre text:")} <a href="#${NX.id}">${esc(NX.title)}</a></p>`:""):`<button class="btn" data-go="${st.step+1}">${tx("Següent")}</button>`}</div>`);

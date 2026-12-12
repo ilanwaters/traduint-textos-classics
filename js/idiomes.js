@@ -6,6 +6,20 @@ const IDIOMES={ca:"Català",es:"Castellano"};
 const IDIOMA=(()=>{let l=null;try{l=localStorage.getItem("ttc-idioma")}catch(e){}
  if(!IDIOMES[l])l=/^es\b/i.test(navigator.language||"")?"es":"ca";return l})();
 const ES={
+ "Mira la graella de la frase": "Mira la tabla de la frase",
+ "Ablatiu absolut": "Ablativo absoluto",
+ "Genitiu absolut": "Genitivo absoluto",
+ "Participi concertat": "Participio concertado",
+ "Principal (estil directe)": "Principal (estilo directo)",
+ "Principal (estil directe, interrogativa)": "Principal (estilo directo, interrogativa)",
+ "Principal (verb sobreentès)": "Principal (verbo sobrentendido)",
+ "Completiva d'infinitiu": "Completiva de infinitivo",
+ "Infinitiu (finalitat)": "Infinitivo (finalidad)",
+ "Sub. concessiva": "Sub. concesiva",
+ "Sub. de relatiu (consecutiva)": "Sub. de relativo (consecutiva)",
+ "Sub. de relatiu (coordinada)": "Sub. de relativo (coordinada)",
+ "Subordinada de relatiu": "Subordinada de relativo",
+ "Aquest text encara no està traduït al castellà: el veus en català.": "Este texto todavía no está traducido al castellano: lo ves en catalán.",
  "Passos": "Pasos",
  " (continua)": " (continúa)",
  " Aquí pots ometre μέν.": " Aquí puedes omitir μέν.",

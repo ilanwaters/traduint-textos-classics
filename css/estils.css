@@ -417,3 +417,5 @@ header{position:relative}
 .idioma button{font:600 12px "Source Sans 3";letter-spacing:.04em;padding:4px 10px;border:0;background:none;color:var(--mut);cursor:pointer}
 .idioma button[aria-pressed="true"]{background:var(--terra);color:#fff}
 .idioma button:focus-visible{outline:2px solid var(--blu);outline-offset:-2px}
+/* Avís: text encara no traduït a l'idioma triat */
+.avis{margin:14px 0 0;padding:8px 12px;border-left:3px solid var(--gold);background:light-dark(#fbf5e8,#2a2418);font-size:15px;color:var(--mut)}

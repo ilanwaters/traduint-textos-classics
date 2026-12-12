@@ -23,6 +23,10 @@ Objectiu: que la web es pugui fer servir en català o en castellà, amb un selec
 - A la versió castellana, els enunciats de l'examen es mostren tal com són (`original`), sense la nota d'adaptació.
 - A les preguntes d'etimologia, es fan servir les paraules castellanes de l'original.
 
+### Fet
+- Pas 1: interfície i selector (`js/idiomes.js`).
+- Pas 2: text de prova, `textos/es/fabi-tarent.js` (format al README, «Versió en castellà»).
+
 ### Ordre recomanat
 1. Interfície (`js/idiomes.js`) i selector.
 2. Un text de prova en castellà.

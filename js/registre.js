@@ -1,6 +1,8 @@
 /* Registre de textos, fitxes, lliçons, entrades del Diccionari de cultura, guies d'història, taules de consulta, ètims i expressions. Es carrega abans que tota la resta. */
 const TEXTS=[],FITXES={},LLICONS=[],ENTRADES={},CATEGORIES=[],HISTORIES=[],TAULES={},ETIMS={},EXPRESSIONS={},PAU={};
 function registraText(t){TEXTS.push(t)}
+/* Traducció d'un text a un altre idioma (textos/es/<id>.js): només els camps que canvien. Vegeu README («Versió en castellà»). */
+const TRAD={};function registraTraduccio(l,id,x){if(typeof IDIOMA!="undefined"&&l==IDIOMA)TRAD[id]=x}
 /* Les fitxes de cultura antigues (clau c-…, k:"c") es converteixen en entrades del Diccionari
    si no n'hi ha cap amb el mateix id. Les de gramàtica (g-…) continuen sent fitxes. */
 function registraFitxes(f){for(const k in f){const x=f[k];
