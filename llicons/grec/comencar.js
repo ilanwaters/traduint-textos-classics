@@ -36,6 +36,5 @@ registraLlico({
 
 <h3>4. Com és aquesta gramàtica</h3>
 <p>No et demanarem que aprenguis de memòria taules senceres. T'ensenyarem a <b>reconèixer</b>: quines terminacions et diuen alguna cosa segura, quines et poden enganyar i com desfer el dubte.</p>
-<p>Comença per <a href="#grec-alfabet">L'alfabet</a>.</p>
 `
 });

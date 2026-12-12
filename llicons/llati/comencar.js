@@ -37,6 +37,5 @@ registraLlico({
 
 <h3>4. Com és aquesta gramàtica</h3>
 <p>No et demanarem que aprenguis de memòria taules senceres. T'ensenyarem a <b>reconèixer</b>: quines terminacions et diuen alguna cosa segura, quines et poden enganyar i com desfer el dubte. Les taules completes hi són, a les <a href="#taules-llati">Taules de consulta</a>, perquè les miris quan les necessitis, com un diccionari.</p>
-<p>Comença per <a href="#llati-ordre">L'ordre no importa, les terminacions sí</a>.</p>
 `
 });
