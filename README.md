@@ -315,7 +315,7 @@ Valen per a tots els textos. L'alumne els veu a la pantalla «Instruccions».
 
 1. **Una sola traducció per paraula a la graella**: la més literal que funcioni en català i respecti la funció gramatical.
 2. **Les alternatives, només en nota**, amb el format «També: …».
-3. **El mateix vocabulari a tot arreu**: al lèxic (`vocab`), a la graella (columna de significat) i a les traduccions literal i ordenada (`tr[0]` i `tr[1]`, que a la web es diuen «literal» i «ajustada»). La traducció de les oracions i del text sencer (`otr` i `fulltr`) segueix l'ajustada: un català entenedor, sense adaptacions ni paraules elevades, perquè l'alumne hi reconegui el text. No hi ha traducció «natural»: els alumnes no entenen les adaptacions.
+3. **El mateix vocabulari a tot arreu**: al lèxic (`vocab`), a la graella (columna de significat) i a les traduccions literal i ordenada (`tr[0]` i `tr[1]`, que a la web es diuen «literal» i «ajustada»). La traducció de les oracions i del text sencer (`otr` i `fulltr`) segueix l'ajustada: ha de sonar natural en català, però prou fidel a l'original perquè l'alumne no s'hi perdi. Res d'adaptacions literàries ni de paraules elevades. No hi ha traducció «natural»: els alumnes no entenen les adaptacions.
    - La **ajustada pot adaptar la gramàtica**, però **no el vocabulari**: pronoms febles («a ell» → «li»), relatius («els quals» → «que»), participis resolts («havent caigut» → «després de caure»), concordança de temps i ordre de les paraules.
    - **Partícules**: la graella i la literal tradueixen sempre μέν i δέ; l'ajustada pot ometre μέν.
 4. **Si hi ha ambigüitat real**, una nota que expliqui per què s'ha triat aquesta opció. Si l'ajustada fa una adaptació que pot sorprendre, també una nota breu.
