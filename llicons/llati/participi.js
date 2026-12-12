@@ -7,7 +7,10 @@ registraLlico({
   titol: "El participi",
   ordre: 1,
   html: `
-<p>El participi és un <b>adjectiu verbal</b>: es declina i concorda com un adjectiu, però té temps i veu, i porta complements, com un verb. A Dèdal, <i>altius volans</i>: <i>volans</i> concorda amb <i>Icarus</i> (com un adjectiu) i porta l'adverbi <i>altius</i> (com un verb): «volant més amunt».</p>
+<p>El participi és un <b>adjectiu verbal</b>: un verb convertit en adjectiu. Quan un verb es presenta en participi, ja no explica una acció, sinó una <b>característica</b> de la paraula que acompanya.</p>
+<p>Pensa en «trencar». És un verb: «trenco un plat». Però si el posem en participi, «el plat <b>trencat</b>», ja no parlem de l'acció de trencar, sinó de com és el plat: està trencat. Hem convertit el verb en un adjectiu.</p>
+<p>I com que és un adjectiu, concorda en gènere i nombre amb la paraula que acompanya, com qualsevol adjectiu: «el plat trencat», «la cadira trencada», «els plats trencats». En llatí, a més, concorda en cas.</p>
+<p>Però continua sent una mica verb: té temps i veu, i pot portar complements. A <a class="tl" href="#dedal">Dèdal i Ícar</a>, <i>altius volans</i>: <i>volans</i> concorda amb <i>Icarus</i> (com un adjectiu) i porta l'adverbi <i>altius</i> (com un verb), «volant més amunt».</p>
 
 <h3>1. Els tres participis</h3>
 <table class="t">

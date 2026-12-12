@@ -7,7 +7,9 @@ registraLlico({
   titol: "El participi",
   ordre: 1,
   html: `
-<p>Si el llatí té el relatiu a cada text, el grec té el <b>participi</b>. N'hi ha a tot arreu, sovint dos o tres a la mateixa oració. El participi és un <b>adjectiu verbal</b>: concorda amb un nom, com un adjectiu, però té temps i veu i porta complements, com un verb.</p>
+<p>Si el llatí té el relatiu a cada text, el grec té el <b>participi</b>. N'hi ha a tot arreu, sovint dos o tres a la mateixa oració.</p>
+<p>El participi és un <b>adjectiu verbal</b>: un verb convertit en adjectiu. «Trencar» és un verb: «trenco un plat». En participi, «el plat <b>trencat</b>», ja no explica l'acció, sinó com és el plat. I com que és un adjectiu, concorda amb la paraula que acompanya: «el plat trencat», «la cadira trencada». En grec, a més, concorda en cas.</p>
+<p>Però continua sent una mica verb: té temps i veu, i pot portar complements.</p>
 
 <h3>1. Com el reconeixes</h3>
 <table class="t">
