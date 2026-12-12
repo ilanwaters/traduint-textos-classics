@@ -13,14 +13,10 @@ registraLlico({
 <p>Estudiar una llengua moderna, com l'anglès o el francès, exigeix llegir, escoltar, parlar i escriure. Amb el grec antic només en fem una: <b>llegir</b>. Tens el text davant, pots anar a poc a poc, tornar enrere i consultar el diccionari tantes vegades com calgui.</p>
 <p>A la PAU de Catalunya, a més, el diccionari és permès. L'examen no mesura quantes paraules saps de memòria, sinó si saps fer-lo servir i entendre com està feta una frase.</p>
 
-<h3>2. El grec és mecànic</h3>
-<p>Les paraules gregues estan fetes de <b>peces</b>: una part que diu què vol dir la paraula (l'arrel) i una part que diu quina feina fa a la frase (la terminació). Les terminacions es repeteixen a tots els textos. Quan les reconeixes, pots desmuntar paraules que no havies vist mai.</p>
-<ul class="notes">
-  <li><i>ἀνθρώπ-ου</i>: «ésser humà» + «de». De l'ésser humà.</li>
-  <li><i>ἔ-λυ-σε</i>: «passat» + «deslligar» + «ell». Va deslligar.</li>
-</ul>
-<p>I el grec té una ajuda que el llatí no té: l'<b>article</b> (<i>ὁ, ἡ, τό</i>), que canvia com el nom i et diu el cas d'un cop d'ull. Ho veuràs a <a href="#grec-article">L'article et diu el cas</a>.</p>
-<p>Amb aquestes peces i un diccionari, es pot traduir la major part dels textos. És el que fem a cada text de la web, pas a pas.</p>
+<h3>2. Una llengua de peces</h3>
+<p>El grec és una llengua <b>flexiva</b>: les paraules es munten amb peces. El català també ho fa, encara que menys. Pensa en <i>gat</i>, <i>gata</i>, <i>gats</i>, <i>gates</i>: hi ha una peça que diu què és (<i>gat-</i>) i una altra que hi afegeix informació (<i>-a</i>, femení; <i>-s</i>, plural). El grec fa el mateix, però amb més peces: <i>ἄνθρωπος</i>, <i>ἀνθρώπου</i>, <i>ἀνθρώπῳ</i>, <i>ἄνθρωπον</i>… sempre és «ésser humà», i la terminació diu quina feina fa a la frase.</p>
+<p>Amb aquestes peces es munten les frases. Quan coneixes la forma de les peces, és relativament fàcil desmuntar una frase grega i tornar-la a muntar en català. Per això la traducció del grec és, en bona part, <b>mecànica</b>. I el grec té una ajuda més: l'<b>article</b> (<i>ὁ, ἡ, τό</i>), que canvia com el nom i et diu el cas d'un cop d'ull (<a href="#grec-article">L'article et diu el cas</a>).</p>
+<p>En aquest web treballem així: a cada text sistematitzem aquest procés mecànic, pas a pas. Ho expliquem a <a href="#metode">El mètode</a>.</p>
 
 <h3>3. Paraules que canvien i paraules que no</h3>
 <table class="t">

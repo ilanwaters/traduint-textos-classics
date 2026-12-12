@@ -13,14 +13,10 @@ registraLlico({
 <p>Estudiar una llengua moderna, com l'anglès o el francès, exigeix llegir, escoltar, parlar i escriure. Has d'entendre algú que parla de pressa i respondre-li sense pensar-hi gaire. Amb el llatí només en fem una: <b>llegir</b>. Tens el text davant, pots anar a poc a poc, tornar enrere i consultar el diccionari tantes vegades com calgui. Ningú no t'espera.</p>
 <p>A la PAU de Catalunya, a més, el diccionari és permès. L'examen no mesura quantes paraules saps de memòria, sinó si saps fer-lo servir i entendre com està feta una frase.</p>
 
-<h3>2. El llatí és mecànic</h3>
-<p>Les paraules llatines estan fetes de <b>peces</b>: una part que diu què vol dir la paraula (l'arrel) i una part que diu quina feina fa a la frase (la terminació). Les terminacions són sempre les mateixes i es repeteixen a tots els textos. Quan les reconeixes, pots desmuntar paraules que no havies vist mai.</p>
-<ul class="notes">
-  <li><i>milit-es</i>: «soldat» + «més d'un». Els soldats.</li>
-  <li><i>vic-it</i>: «vèncer» + «ell, en passat». Va vèncer.</li>
-  <li><i>Roman-orum</i>: «romà» + «dels». Dels romans.</li>
-</ul>
-<p>Amb aquestes peces i un diccionari, es pot traduir la major part dels textos. No és màgia, és mètode: és el que fem a cada text de la web, pas a pas.</p>
+<h3>2. Una llengua de peces</h3>
+<p>El llatí és una llengua <b>flexiva</b>: les paraules es munten amb peces. El català també ho fa, encara que menys. Pensa en <i>gat</i>, <i>gata</i>, <i>gats</i>, <i>gates</i>: hi ha una peça que diu què és (<i>gat-</i>) i una altra que hi afegeix informació (<i>-a</i>, femení; <i>-s</i>, plural). El llatí fa el mateix, però amb més peces: <i>miles</i>, <i>militem</i>, <i>milites</i>, <i>militum</i>… sempre és «soldat», i la terminació diu quina feina fa a la frase.</p>
+<p>Amb aquestes peces es munten les frases. Quan coneixes la forma de les peces, és relativament fàcil desmuntar una frase llatina i tornar-la a muntar en català. Per això la traducció del llatí és, en bona part, <b>mecànica</b>.</p>
+<p>En aquest web treballem així: a cada text sistematitzem aquest procés mecànic, pas a pas. Ho expliquem a <a href="#metode">El mètode</a>.</p>
 
 <h3>3. Paraules que canvien i paraules que no</h3>
 <p>No totes les paraules tenen peces. N'hi ha de dos tipus:</p>
