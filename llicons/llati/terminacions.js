@@ -12,9 +12,9 @@ registraLlico({
 <h3>1. Les terminacions segures</h3>
 <table class="t">
   <tr><th>Acaba en…</th><th>Cas</th><th>En català</th><th>Exemple</th></tr>
-  <tr><td><b>-orum</b>, <b>-arum</b></td><td>genitiu plural</td><td>«dels», «de les»</td><td><i>Aeduorum</i>, «dels eduus»</td></tr>
+  <tr><td style="white-space:nowrap"><b>-orum</b>,<br><b>-arum</b></td><td>genitiu plural</td><td>«dels», «de les»</td><td><i>Aeduorum</i>, «dels eduus»</td></tr>
   <tr><td><b>-ibus</b></td><td>datiu o ablatiu plural</td><td>«a», «per a», «amb», «per»…</td><td><i>uulneribus</i>, «(amb) ferides»</td></tr>
-  <tr><td><b>-am</b>, <b>-em</b></td><td>acusatiu singular</td><td>complement directe, o darrere d'<i>ad</i>, <i>in</i>…</td><td><i>ad urbem</i>, «a la ciutat»</td></tr>
+  <tr><td style="white-space:nowrap"><b>-am</b>, <b>-em</b></td><td>acusatiu singular</td><td>complement directe, o darrere d'<i>ad</i>, <i>in</i>…</td><td><i>ad urbem</i>, «a la ciutat»</td></tr>
   <tr><td><b>-os</b></td><td>acusatiu plural</td><td>complement directe</td><td><i>Romanos</i>, «els romans»</td></tr>
 </table>
 <p>Els exemples surten de textos de la web: <a class="tl" href="#cesar-vercingetorix">Vercingetòrix</a>, <a class="tl" href="#cesar-cavalleria">La cavalleria de Cèsar</a> i <a class="tl" href="#eutropi-coriola">Coriolà contra Roma</a>.</p>
@@ -32,7 +32,7 @@ registraLlico({
   <li>Amb <b>ablatiu</b>: <i>a</i>, <i>ab</i> («des de», «per»), <i>e</i>, <i>ex</i> («de», «des de»), <i>cum</i> («amb»), <i>de</i> («de», «sobre»), <i>sine</i> («sense»), <i>pro</i> («davant de», «per»).</li>
   <li><i>In</i> va amb tots dos: amb acusatiu vol dir «cap a», «a» (moviment); amb ablatiu, «en», «a» (lloc on).</li>
 </ul>
-<p>A Coriolà en tens dos exemples a la mateixa oració: <i>usque <b>ad</b> urbem</i>, «fins <b>a</b> la ciutat» (acusatiu), i <i><b>ex</b> urbe</i>, «<b>de</b> la ciutat» (ablatiu). La mateixa paraula, <i>urbs</i>, acaba diferent segons la preposició.</p>
+<p>A Coriolà en tens dos exemples: <i>usque <b>ad</b> urbem</i>, «fins <b>a</b> la ciutat» (acusatiu), i <i><b>ex</b> urbe</i>, «<b>de</b> la ciutat» (ablatiu). La mateixa paraula, <i>urbs</i>, acaba diferent segons la preposició.</p>
 
 <h3>4. I les altres terminacions?</h3>
 <p>La resta (<i>-a</i>, <i>-ae</i>, <i>-i</i>, <i>-is</i>, <i>-us</i>, <i>-um</i>, <i>-e</i>…) poden ser més d'un cas. No et diuen la resposta tota sola: necessites el context. Són les <a href="#llati-traidores">terminacions traïdores</a>, i tenen una lliçó pròpia.</p>
