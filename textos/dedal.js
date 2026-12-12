@@ -22,7 +22,7 @@ registraText({
     ["Daedalus, -i","m. Dèdal"],
     ["Minotaurus, -i","m. el Minotaure"],
     ["labyrinthus, -i","m. laberint"],
-    ["inextricabilis, -e","inextricable"],
+    ["inextricabilis, -e","impossible (de desfer, de trobar). També: inextricable"],
     ["exitus, -us","m. sortida"],
     ["facio, -is, -ere, feci, factum","fer"],
     ["in","prep. + ac. a; + abl. en. També: cap a (+ ac.)"],
@@ -60,12 +60,12 @@ registraText({
         ["Daedalus","Nom. sg.","Nom. sg.","Subjecte","Dèdal","c-dedal"],
         ["Minotauro","Dat. / Abl. sg.","Dat. sg.","CI (datiu d'interès)","per al Minotaure","c-minotaure"],
         ["labyrinthum","Ac. sg.","Ac. sg.","CD","un laberint","c-laberint"],
-        ["inextricabili","Dat. / Abl. sg.","Abl. sg.","Compl. del nom de labyrinthum (abl. de qualitat) →","inextricable","g-adj3"],
+        ["inextricabili","Dat. / Abl. sg.","Abl. sg.","Compl. del nom de labyrinthum (abl. de qualitat) →","impossible","g-adj3"],
         ["exitu","Abl. sg.","Abl. sg.","","de sortida","g-decl4"],
         ["fecit","3a sg. perfet ind. actiu (facio)","","Verb","va fer","",{parts:[["fec","arrel","arrel de perfet"],["it","desinència","3a sg. perfet"]]}]
       ],
-      notes: ["Minotauro és datiu, no ablatiu: indica per a qui es fa el laberint.","Inextricabili només pot ser ablatiu aquí perquè concorda amb exitu, que només pot ser ablatiu.","Inextricabili exitu descriu el laberint: és un ablatiu de qualitat."],
-      tr: ["Aleshores Dèdal per al Minotaure un laberint de sortida inextricable va fer","Aleshores Dèdal va fer per al Minotaure un laberint de sortida inextricable","Aleshores Dèdal va construir per al Minotaure un laberint del qual era impossible sortir"]
+      notes: ["Minotauro és datiu, no ablatiu: indica per a qui es fa el laberint.","Inextricabili només pot ser ablatiu aquí perquè concorda amb exitu, que només pot ser ablatiu.","Inextricabili exitu descriu el laberint: és un ablatiu de qualitat. «De sortida impossible»: no se'n podia sortir. També: de sortida inextricable."],
+      tr: ["Aleshores Dèdal per al Minotaure un laberint de sortida impossible va fer","Aleshores Dèdal va fer per al Minotaure un laberint de sortida impossible","Aleshores Dèdal va construir per al Minotaure un laberint del qual era impossible sortir"]
     },
     {
       txt: "in quo est conclusus",
@@ -187,8 +187,8 @@ registraText({
     ["Icarus in mare decidit.","Ja és una frase independent: només cal ajuntar els dos trossos."]
   ],
   indepTask: "Reescriu cada frase com una oració simple: canvia el relatiu pel seu antecedent, posa els ablatius absoluts en nominatiu amb est, conjuga els participis i fes explícits els subjectes el·líptics.",
-  otr: ["Aleshores Dèdal va construir per al Minotaure un laberint del qual era impossible sortir, i allà el van tancar.","Minos, quan se'n va assabentar, va fer tancar Dèdal a la presó.","Així doncs, Dèdal es va fer unes ales de plomes per a ell i per al seu fill Ícar, i se'n van anar volant d'allà.","Ícar, com que volava massa amunt, va caure al mar quan el sol li va fondre la cera."],
-  fulltr: "Aleshores Dèdal va construir per al Minotaure un laberint del qual era impossible sortir, i allà el van tancar. Minos, quan se'n va assabentar, va fer tancar Dèdal a la presó. Així doncs, Dèdal es va fer unes ales de plomes per a ell i per al seu fill Ícar, i se'n van anar volant d'allà. Ícar, com que volava massa amunt, va caure al mar quan el sol li va fondre la cera.",
+  otr: ["Aleshores Dèdal va fer per al Minotaure un laberint de sortida impossible, en el qual va ser tancat.", "Minos, un cop conegut el fet, va llançar Dèdal a la presó.", "Per tant, Dèdal va fer plomes per a ell i per al seu fill Ícar, i d'allà van fugir volant.", "Ícar, com que volava més amunt, va caure al mar, perquè el sol va escalfar la cera."],
+  fulltr: "Aleshores Dèdal va fer per al Minotaure un laberint de sortida impossible, en el qual va ser tancat. Minos, un cop conegut el fet, va llançar Dèdal a la presó. Per tant, Dèdal va fer plomes per a ell i per al seu fill Ícar, i d'allà van fugir volant. Ícar, com que volava més amunt, va caure al mar, perquè el sol va escalfar la cera.",
   links: {
     Daedalus: "c-dedal",
     Minotauro: "c-minotaure",

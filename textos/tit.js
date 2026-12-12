@@ -159,8 +159,8 @@ registraText({
     ["Titus poemata et tragoedias Graece composuit.","Fes explícit el subjecte el·líptic."]
   ],
   indepTask: "Reescriu cada frase com una oració simple: canvia el relatiu pel seu antecedent, treu les conjuncions subordinants, posa els verbs en indicatiu i afegeix el subjecte i el verb que se sobreentenen.",
-  otr: ["El va succeir el seu fill Tit, que també es deia Vespasià:","un home tan admirable per tota mena de virtuts que l'anomenaven «l'amor i la delícia del gènere humà».","Va ser eloqüentíssim, molt valent a la guerra i d'una gran moderació.","Va pledejar en llatí i va escriure poemes i tragèdies en grec."],
-  fulltr: "El va succeir el seu fill Tit, que també es deia Vespasià: un home tan admirable per tota mena de virtuts que l'anomenaven «l'amor i la delícia del gènere humà». Va ser eloqüentíssim, molt valent a la guerra i d'una gran moderació. Va pledejar en llatí i va escriure poemes i tragèdies en grec.",
+  otr: ["El va succeir el seu fill Tit, que també es deia Vespasià:", "un home tan admirable per tota mena de virtuts que l'anomenaven «amor i delícia del gènere humà».", "Va ser molt eloqüent, molt bel·licós i molt moderat.", "Va portar causes en llatí i va compondre poemes i tragèdies en grec."],
+  fulltr: "El va succeir el seu fill Tit, que també es deia Vespasià: un home tan admirable per tota mena de virtuts que l'anomenaven «amor i delícia del gènere humà». Va ser molt eloqüent, molt bel·licós i molt moderat. Va portar causes en llatí i va compondre poemes i tragèdies en grec.",
   links: {
 
   }

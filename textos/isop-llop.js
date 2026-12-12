@@ -190,8 +190,8 @@ registraText({
     ["Σοὶ δικαίως ὑπὸ φίλου ἐδόθη τὸ πρόβατον;","Treu γάρ i fes explícit el subjecte: τὸ πρόβατον."]
   ],
   indepTask: "Reescriu cada frase com una oració simple: conjuga els participis, treu les partícules i canvia els pronoms pel nom a què es refereixen.",
-  otr: ["Una vegada, un llop, després d'agafar una ovella d'un ramat, se l'enduia cap al seu cau.","Però un lleó que li va sortir al pas li va prendre l'ovella.","I el llop, aturant-se a una distància prudent, va dir: «M'has pres el que és meu, i això no és just.»","I el lleó, rient, va contestar: «Que potser a tu te la va donar honradament un amic?»"],
-  fulltr: "Una vegada, un llop, després d'agafar una ovella d'un ramat, se l'enduia cap al seu cau. Però un lleó que li va sortir al pas li va prendre l'ovella. I el llop, aturant-se a una distància prudent, va dir: «M'has pres el que és meu, i això no és just.» I el lleó, rient, va contestar: «Que potser a tu te la va donar honradament un amic?»",
+  otr: ["Una vegada, un llop, després d'agafar una ovella d'un ramat, la portava cap al cau.", "I un lleó, que es va trobar amb ell, li va prendre l'ovella.", "I el llop, després d'aturar-se lluny, va dir: «Injustament m'has pres el que és meu.»", "I el lleó, rient, va dir: «I a tu, potser te la va donar justament un amic?»"],
+  fulltr: "Una vegada, un llop, després d'agafar una ovella d'un ramat, la portava cap al cau. I un lleó, que es va trobar amb ell, li va prendre l'ovella. I el llop, després d'aturar-se lluny, va dir: «Injustament m'has pres el que és meu.» I el lleó, rient, va dir: «I a tu, potser te la va donar justament un amic?»",
   links: {},
   preguntes: [
     {

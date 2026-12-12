@@ -158,8 +158,8 @@ registraText({
     ["Οἱ πλούσιοι οὐκ ἴσασι ταῦτα.","Treu δ᾽. Sense δ᾽, l'article οἱ sol ja no s'entén: aquí feia de pronom, «els altres». Posa-hi el nom a què es refereix (οἱ πλούσιοι, «els rics») i el complement que se sobreentén."]
   ],
   indepTask: "Reescriu cada frase com una oració simple: conjuga el participi, treu les conjuncions i els interrogatius, canvia el relatiu pel seu antecedent i fes explícit tot el que se sobreentén.",
-  otr: ["El filòsof Aristip, quan Dionís li va preguntar per què els filòsofs van a trucar a la porta dels rics i, en canvi, els rics no van a casa dels filòsofs, va respondre:","«Perquè els filòsofs saben què necessiten, i els rics, no.»"],
-  fulltr: "El filòsof Aristip, quan Dionís li va preguntar per què els filòsofs van a trucar a la porta dels rics i, en canvi, els rics no van a casa dels filòsofs, va respondre: «Perquè els filòsofs saben què necessiten, i els rics, no.»",
+  otr: ["El filòsof Aristip, quan Dionís li va preguntar per què els filòsofs van a les portes dels rics i, en canvi, els rics no van a les dels filòsofs, va respondre:", "«Perquè els filòsofs saben de què tenen necessitat, i els rics, no.»"],
+  fulltr: "El filòsof Aristip, quan Dionís li va preguntar per què els filòsofs van a les portes dels rics i, en canvi, els rics no van a les dels filòsofs, va respondre: «Perquè els filòsofs saben de què tenen necessitat, i els rics, no.»",
   links: {},
   preguntes: [
     {

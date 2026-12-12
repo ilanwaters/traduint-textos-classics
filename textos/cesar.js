@@ -149,8 +149,8 @@ registraText({
     ["Barbari paucitatem nostrorum militum suis praedicaverunt.","Treu el -que i fes explícit el subjecte: els bàrbars."]
   ],
   indepTask: "Reescriu cada frase com una oració simple: canvia el relatiu pel seu antecedent, posa els verbs de les subordinades en indicatiu i fes explícits els subjectes el·líptics.",
-  otr: ["Durant molts dies seguits hi va haver temporals que retenien els nostres al campament i impedien a l'enemic de combatre.","Mentrestant, els bàrbars van enviar missatgers arreu i van fer saber als seus que els nostres soldats eren pocs."],
-  fulltr: "Durant molts dies seguits hi va haver temporals que retenien els nostres al campament i impedien a l'enemic de combatre. Mentrestant, els bàrbars van enviar missatgers arreu i van fer saber als seus que els nostres soldats eren pocs.",
+  otr: ["Durant molts dies seguits van venir uns temporals que retenien els nostres al campament i apartaven l'enemic del combat.", "Mentrestant, els bàrbars van enviar missatgers a totes parts i van fer saber als seus que els nostres soldats eren pocs."],
+  fulltr: "Durant molts dies seguits van venir uns temporals que retenien els nostres al campament i apartaven l'enemic del combat. Mentrestant, els bàrbars van enviar missatgers a totes parts i van fer saber als seus que els nostres soldats eren pocs.",
   links: {
 
   }

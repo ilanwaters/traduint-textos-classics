@@ -172,8 +172,8 @@ registraText({
     ["Κλέαρχος ἐφρόντιζε πάντων τῶν ἐπιτηδείων τῇ ἑαυτοῦ στρατιᾷ.","Participi concertat → imperfet: φροντίζων → ἐφρόντιζε, «es preocupava»."]
   ],
   indepTask: "Reescriu cada frase com una oració simple: conjuga els participis amb el mateix subjecte i fes explícits els subjectes el·líptics.",
-  otr: ["Clearc era extremadament bel·licós;","però també sabia ser assenyat enmig dels perills, perquè li agradava el risc i duia els soldats contra l'enemic dia i nit.","I tothom el tenia per un bon cap, perquè vetllava que al seu exèrcit no li faltés res."],
-  fulltr: "Clearc era extremadament bel·licós; però també sabia ser assenyat enmig dels perills, perquè li agradava el risc i duia els soldats contra l'enemic dia i nit. I tothom el tenia per un bon cap, perquè vetllava que al seu exèrcit no li faltés res.",
+  otr: ["Clearc era molt amant de la guerra;", "però es feia prudent fins i tot en els perills, perquè era amant del perill i conduïa els soldats contra els enemics de dia i de nit.", "I era considerat apte per manar, perquè es preocupava que el seu exèrcit tingués tot el necessari."],
+  fulltr: "Clearc era molt amant de la guerra; però es feia prudent fins i tot en els perills, perquè era amant del perill i conduïa els soldats contra els enemics de dia i de nit. I era considerat apte per manar, perquè es preocupava que el seu exèrcit tingués tot el necessari.",
   links: {
     "Κλέαρχος": "c-clearc",
     "μὲν": "g-mende",

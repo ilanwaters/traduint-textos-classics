@@ -230,8 +230,8 @@ registraText({
     ["Οἱ πονηροὶ χρηστότητα ὑποκρίνονται.","Treu κἄν, fes explícit el subjecte i posa el verb en indicatiu: ὑποκρίνωνται passa a ser ὑποκρίνονται."]
   ],
   indepTask: "Reescriu cada frase com una oració simple: conjuga els participis, treu les conjuncions, canvia els pronoms pel nom a què es refereixen i posa els subjuntius en indicatiu.",
-  otr: ["Un gat, quan va sentir que en un corral hi havia unes gallines malaltes, es va disfressar de metge i, amb els instruments propis de l'ofici, es va plantar davant del corral i els va preguntar com es trobaven.","Però elles li van respondre: «Estarem perfectament si tu te'n vas d'aquí.»","De la mateixa manera, la gent dolenta no enganya les persones assenyades, per molt que facin veure que són bones."],
-  fulltr: "Un gat, quan va sentir que en un corral hi havia unes gallines malaltes, es va disfressar de metge i, amb els instruments propis de l'ofici, es va plantar davant del corral i els va preguntar com es trobaven. Però elles li van respondre: «Estarem perfectament si tu te'n vas d'aquí.» De la mateixa manera, la gent dolenta no enganya les persones assenyades, per molt que facin veure que són bones.",
+  otr: ["Un gat, quan va sentir que en un corral les gallines estaven malaltes, es va disfressar de metge, va agafar els instruments apropiats de la ciència, es va presentar davant del corral i els va preguntar per la seva salut.", "I elles van respondre: «Estarem bé de salut si tu te'n vas d'aquí.»", "Així també els malvats no passen desapercebuts als assenyats, encara que fingeixin bondat."],
+  fulltr: "Un gat, quan va sentir que en un corral les gallines estaven malaltes, es va disfressar de metge, va agafar els instruments apropiats de la ciència, es va presentar davant del corral i els va preguntar per la seva salut. I elles van respondre: «Estarem bé de salut si tu te'n vas d'aquí.» Així també els malvats no passen desapercebuts als assenyats, encara que fingeixin bondat.",
   links: {},
   preguntes: [
     {
