@@ -6,6 +6,7 @@ const IDIOMES={ca:"Català",es:"Castellano"};
 const IDIOMA=(()=>{let l=null;try{l=localStorage.getItem("ttc-idioma")}catch(e){}
  if(!IDIOMES[l])l=/^es\b/i.test(navigator.language||"")?"es":"ca";return l})();
 const ES={
+ "NOTA_CAT": "Esta web se ha hecho en Cataluña: las orientaciones y los criterios de la PAU que sigue (qué entra en el examen, tipos de preguntas, lecturas, léxico) son los de Cataluña. Los textos proceden de exámenes de varias comunidades. Si te examinas fuera de Cataluña, consulta también las orientaciones de tu universidad.",
  "Mira la graella de la frase": "Mira la tabla de la frase",
  "Ablatiu absolut": "Ablativo absoluto",
  "Genitiu absolut": "Genitivo absoluto",

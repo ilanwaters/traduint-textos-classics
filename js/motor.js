@@ -283,7 +283,7 @@ function home(){genMenu("");
  const LG=f=>LANGS.map(l=>[f(l),tx(l).toLowerCase()]);
  const rt=LANGS.map(recText);
  const card=(k,t,p,L,b)=>`<details class="scard" data-sk="${k}"${SOPEN.has(k)?" open":""}><summary><span class="sh">${t}</span></summary><p class="sp">${p}</p><ul class="sll">${L.join("")}</ul><div class="sbtn">${b}</div></details>`;
- panel.innerHTML=`<section class="start" aria-labelledby="sth"><h2 id="sth">${tx("Per on començo?")}</h2><div class="scards">
+ panel.innerHTML=`${IDIOMA!="ca"?`<p class="avis avis-home">${tx("NOTA_CAT")}</p>`:""}<section class="start" aria-labelledby="sth"><h2 id="sth">${tx("Per on començo?")}</h2><div class="scards">
   ${card("pau",tx("Preparo la PAU"),tx("Aprèn el mètode en cinc minuts i posa'l en pràctica amb un examen real."),[
    li(LG(l=>PAU[l]?"pau-"+slug(l):null),tx("el resum de les orientacions oficials."),tx("Què entra a la PAU")),
    li([["metode",tx("El mètode")]],tx("com traduir pas a pas, en cinc minuts.")),
@@ -625,7 +625,7 @@ function pauNom(h){const L=LLICONS.find(x=>x.id==h);if(L)return L.titol;const T=
 function pauPage(l){genMenu("pau-"+slug(l));const P=PAU[l];setHead(HOMEA,tx("Què entra a la PAU"),`${LLENG[l]} · ${APARTATS[APX("pau")].nom}`);
  const on=a=>{const A=(a||[]).map(h=>[h,pauNom(h)]).filter(x=>x[1]);return A.length?A.map(([h,n])=>`<a href="#${h}">${esc(n)}</a>`).join(""):`<span class="prop">${tx("Properament")}</span>`};
  const ul=(L,c)=>`<ul class="pau${c?" "+c:""}">${L.map(p=>`<li><div class="pt">${p.t}</div>${p.sub?"":`<div class="pon">${on(p.on)}</div>`}${p.sub?ul(p.sub,"sub"):""}</li>`).join("")}</ul>`;
- panel.innerHTML=`<p class="lead pauh">${tx("Resum de les orientacions oficials per a l'examen de {m} de la PAU, curs {c}.",{m:esc(P.materia),c:esc(P.curs)})}</p><p class="pauf">${tx("Font")}: ${P.font.map(([u,t])=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")}</p>`+
+ panel.innerHTML=`<p class="lead pauh">${tx("Resum de les orientacions oficials per a l'examen de {m} de la PAU, curs {c}.",{m:esc(P.materia),c:esc(P.curs)})}</p><p class="pauf">${tx("Font")}: ${P.font.map(([u,t])=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")}</p>`+`${IDIOMA!="ca"?`<p class="avis">${tx("NOTA_CAT")}</p>`:""}`+
   P.blocs.map(b=>`<h2 class="pbh">${esc(b.titol)}</h2>`+ul(b.punts)).join("")}
 function exprPage(l){genMenu("expressions-"+slug(l));setHead(HOMEA,tx("Expressions")+" "+tx(ADJ[l][2]),`${LLENG[l]} · ${tx("Lèxic")}`);
  const X=EXPRESSIONS[l].map(x=>({x,k:lnorm(plain(x.expr),l).replace(/[^\p{L}]/gu,""),s:lnorm([x.expr,x.trad,x.sentit,x.grup].map(plain).join(" "),l)})).sort((a,b)=>a.k<b.k?-1:a.k>b.k?1:0);
