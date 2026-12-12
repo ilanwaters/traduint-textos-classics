@@ -532,7 +532,7 @@ mbox.addEventListener("input",e=>{if(e.target.id!="lexq")return;const q=norm(e.t
 /* ---- Taules de consulta (taules/*.js) ----
    Una sola funció (taulesHTML) les pinta a la finestra «📋 Taules» dels textos i a la pàgina #taules-<llengua>.
    A dalt, la tria de bloc; a sota, les taules del bloc, cadascuna amb el seu ⓘ (es desplega sota el títol). */
-const TBLOCS=[["noms","Noms"],["adjectius","Adjectius"],["pronoms","Pronoms"],["verb","Verb"]],TBLOC={};
+const TBLOCS=[["article","Article"],["noms","Noms"],["adjectius","Adjectius"],["pronoms","Pronoms"],["verb","Verb"]],TBLOC={};
 const hasTau=l=>!!(l&&TAULES[l]&&TAULES[l].length),hasTauT=()=>!!(CURT&&hasTau(CURT.lang));
 const TAUBTN=cls=>`<button class="${cls}" data-tau="1" aria-haspopup="dialog">📋 Taules</button>`;
 const tiBtn=(k,lbl)=>`<button class="info" data-ti="${k}" aria-expanded="false" aria-label="${lbl}" title="${lbl}"><span aria-hidden="true">i</span></button>`;

@@ -4,10 +4,6 @@
 
 - Quan es publiquin les orientacions de llatí del curs 2027-28, actualitzar `docs/orientacions-pau-llati.pdf` (l'antic, a `docs/arxiu/`), `#pau-llati` (`pau/llati.js`) i, si cal, l'Annex 1 (`etims/llati.js`) i l'Annex 2 (`expressions/llati.js`).
 
-## Taules de consulta de grec
-
-`taules/grec.js` amb el mateix format que `taules/llati.js` (vegeu README.md, «Taules de consulta»): article, 1a, 2a i 3a declinació, adjectius, pronoms (αὐτός, οὗτος, ὅς) i verb (desinències, augment, marques de temps, εἰμί, participis). Quan hi sigui, el botó 📋 Taules sortirà sol als textos de grec.
-
 ## Versió en castellà
 
 Objectiu: que la web es pugui fer servir en català o en castellà, amb un selector «CA / ES» a la capçalera.

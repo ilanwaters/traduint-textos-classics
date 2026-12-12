@@ -13,7 +13,7 @@ css/estils.css        estils
 js/registre.js        crea TEXTS, FITXES, LLICONS, ENTRADES, CATEGORIES, HISTORIES, TAULES, ETIMS, EXPRESSIONS i PAU (es carrega primer)
 js/motor.js           dibuixa les pantalles; no cal tocar-lo per afegir textos
 fitxes/gramatica.js   fitxes de gramàtica (claus g-…)
-taules/*.js           taules de consulta de morfologia, una per llengua (llati.js; més endavant, grec.js)
+taules/*.js           taules de consulta de morfologia, una per llengua (llati.js, grec.js)
 etims/*.js            ètims, un fitxer per llengua (llati.js, grec.js)
 expressions/*.js      expressions llatines (llati.js)
 pau/*.js              «Què entra a la PAU»: resum de les orientacions oficials, un per llengua (llati.js, grec.js)
@@ -59,7 +59,7 @@ Les pàgines generals tenen un menú lateral. Al mòbil, el menú s'obre amb el 
 | `#cultura-<id>` | Una entrada: `#cultura-dedal` |
 | `#historia-roma`, `#historia-grecia` | Guia d'història: línia del temps per èpoques |
 | `#historia-<història>-<època>` | Una època dins de la guia: `#historia-roma-puniques` |
-| `#taules-llati` | Taules de consulta de llatí (contingut a `taules/llati.js`); `#taules-grec` quan hi hagi `taules/grec.js` |
+| `#taules-llati`, `#taules-grec` | Taules de consulta (contingut a `taules/llati.js` i `taules/grec.js`) |
 | `#etims-llati`, `#etims-grec` | Ètims (contingut a `etims/*.js`) |
 | `#expressions-llati` | Expressions llatines (contingut a `expressions/llati.js`) |
 | `#pau-llati`, `#pau-grec` | Què entra a la PAU (contingut a `pau/*.js`) |
@@ -142,12 +142,12 @@ practica: [
 
 ## Taules de consulta
 
-Taules de morfologia per reconèixer formes mentre es tradueix, no per memoritzar (bloc 1 del marc curricular, Traducció). Hi ha un fitxer per llengua, `taules/llati.js`, que s'afegeix a `index.html` just després de les fitxes:
+Taules de morfologia per reconèixer formes mentre es tradueix, no per memoritzar (bloc 1 del marc curricular, Traducció). Hi ha un fitxer per llengua, `taules/llati.js` i `taules/grec.js`, que s'afegeixen a `index.html` just després de les fitxes. A `taules/grec.js` les formes van marcades amb `lang="grc"` i hi ha un bloc més, `article`, que surt el primer:
 
 ```js
 registraTaules("Llatí", [              // "Llatí" o "Grec": la llengua dels textos on surten
   { id: "decl4",                       // únic dins de la llengua; serveix per enllaçar-hi
-    bloc: "noms",                      // "noms", "adjectius", "pronoms" o "verb"
+    bloc: "noms",                      // "article" (només grec), "noms", "adjectius", "pronoms" o "verb"
     titol: "4a declinació: <i>exitus, -us</i> · <i>cornu, -us</i>", // admet <i>
     html: `<table class="t">…</table>`,  // la taula, amb class="t" com a les fitxes
     info: `<p>…</p>` }                 // trucs per desfer l'ambigüitat: surten en clicar la ⓘ del títol
@@ -158,8 +158,8 @@ registraTaules("Llatí", [              // "Llatí" o "Grec": la llengua dels te
 - **Com s'escriuen.** A `taules/llati.js`, l'HTML es fa amb unes funcions petites del mateix fitxer, perquè els paradigmes no tinguin errors de còpia. Una forma s'escriu `"ros|am"` (arrel en gris, terminació en negre), `"ros|*ae"` (terminació traïdora, en negreta) o `"*haec"` (forma sencera traïdora). Dins d'una cel·la, les formes se separen amb `, ` o ` / `.
 - **Negreta = traïdora**: la terminació pot ser més d'un cas, nombre o forma (`-ae`, `-i`, `-is`, `-a`, `-us`, `-e`…). La ⓘ de cada taula explica com desfer el dubte (concordança, verb, preposicions, context). La ⓘ de la barra de blocs explica com es llegeixen les taules.
 - **On surten:**
-  - Als textos, el botó **📋 Taules**, als mateixos llocs que 📖 Lèxic (a la capçalera al mòbil i al menú de passos, just després de Lèxic). Obre una finestra emergent, com el Lèxic: no canvia de pas i, en tancar-la, l'alumne és on era. Mostra les taules de la llengua del text; si encara no n'hi ha (grec), el botó no surt.
-  - A la pàgina `#taules-<llengua>` (`#taules-llati`), que surt al menú com a primer element de l'apartat Morfologia de la gramàtica de la seva llengua («Gramàtica llatina › Morfologia › Taules de consulta»). Quan hi hagi `taules/grec.js`, sortirà sola a la Gramàtica grega.
+  - Als textos, el botó **📋 Taules**, als mateixos llocs que 📖 Lèxic (a la capçalera al mòbil i al menú de passos, just després de Lèxic). Obre una finestra emergent, com el Lèxic: no canvia de pas i, en tancar-la, l'alumne és on era. Mostra les taules de la llengua del text.
+  - A la pàgina `#taules-<llengua>` (`#taules-llati`), que surt al menú com a primer element de l'apartat Morfologia de la gramàtica de la seva llengua («Gramàtica llatina › Morfologia › Taules de consulta»).
   - Totes dues fan servir les mateixes dades i la mateixa funció (`taulesHTML`, a `js/motor.js`): a dalt, la tria de bloc (Noms · Adjectius · Pronoms · Verb); a sota, les taules del bloc. El bloc triat es recorda mentre no es recarrega la pàgina.
 - **Enllaç des de les fitxes.** Una fitxa de gramàtica pot portar al final `<p class="tmore"><a href="#taules-llati" data-taula="llati:decl4">Veure totes les taules</a></p>`: obre la finestra de Taules al bloc de la taula `decl4` i hi baixa. Si s'obre des d'una altra finestra, «← Enrere» hi torna. Ara el porten `g-adj3`, `g-decl4`, `g-decl5` i `g-relatiu`.
 - **Mòbil.** Les taules tenen com a molt quatre columnes curtes, perquè hi càpiguen a 360 px. Si mai n'hi ha una de més ampla, es desplaça de costat dins del seu requadre, sense moure la pàgina.
