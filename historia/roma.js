@@ -49,7 +49,7 @@ registraHistoria({
       html: `<p>Un segle de lluites polítiques i guerres civils. Els germans Grac van intentar repartir terres als pobres i van morir assassinats (133 i 121 aC). Després, els generals es van fer més forts que les institucions: Màrius va obrir l'exèrcit als pobres, que eren fidels al seu general més que a l'Estat, i Sul·la va marxar sobre Roma i s'hi va fer dictador. Els itàlics, després d'una guerra contra Roma, van aconseguir la ciutadania (89 aC).</p>
 <p>Juli Cèsar va conquerir la Gàl·lia (58-50 aC), va guanyar la guerra civil contra Pompeu i es va fer dictador. El van assassinar el 44 aC. El seu fill adoptiu, Octavi, va vèncer Marc Antoni i Cleòpatra a Àccium (31 aC) i es va quedar sol al poder.</p>`,
       entrades: ["cesar", "guerra-galies", "galia", "britania", "morins", "cavalleria"],
-      textos: ["cesar", "cesar-cavalleria"],
+      textos: ["cesar", "cesar-cavalleria", "cesar-curio"],
       mapa: {fitxer: "roma-44.jpg",
              peu: `El territori de la República romana el 44 aC, l'any de la mort de Cèsar. Mapa: Ifly6, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ca">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Roman_republic,_territory_44_BC.svg">Wikimedia Commons</a>.`} },
     { id: "august", titol: "August i l'Imperi", dates: "27 aC - 14 dC",
