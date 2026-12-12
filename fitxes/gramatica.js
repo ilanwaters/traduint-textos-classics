@@ -18,7 +18,7 @@ registraFitxes({
   "g-relatiu": {
     k: "g",
     t: "El pronom relatiu",
-    h: "<table class=\"t\"><tr><th></th><th>Masc.</th><th>Fem.</th><th>Neutre</th></tr><tr><td>Nom. sg.</td><td>qui</td><td>quae</td><td>quod</td></tr><tr><td>Ac. sg.</td><td>quem</td><td>quam</td><td>quod</td></tr><tr><td>Gen. sg.</td><td colspan=\"3\">cuius</td></tr><tr><td>Dat. sg.</td><td colspan=\"3\">cui</td></tr><tr><td>Abl. sg.</td><td>quo</td><td>qua</td><td>quo</td></tr><tr><td>Nom. pl.</td><td>qui</td><td>quae</td><td>quae</td></tr><tr><td>Ac. pl.</td><td>quos</td><td>quas</td><td>quae</td></tr><tr><td>Gen. pl.</td><td>quorum</td><td>quarum</td><td>quorum</td></tr><tr><td>Dat./Abl. pl.</td><td colspan=\"3\">quibus</td></tr></table><p><b>Regla d'or:</b> concorda amb l'antecedent en gènere i nombre; el cas depèn de la seva funció dins la subordinada.</p><p class=\"tmore\"><a href=\"#taules-llati\" data-taula=\"llati:relatiu\">Veure totes les taules</a></p>"
+    h: "<table class=\"t\"><tr><th></th><th>Masc.</th><th>Fem.</th><th>Neutre</th></tr><tr><td>Nom. sg.</td><td>qui</td><td>quae</td><td>quod</td></tr><tr><td>Ac. sg.</td><td>quem</td><td>quam</td><td>quod</td></tr><tr><td>Gen. sg.</td><td colspan=\"3\">cuius</td></tr><tr><td>Dat. sg.</td><td colspan=\"3\">cui</td></tr><tr><td>Abl. sg.</td><td>quo</td><td>qua</td><td>quo</td></tr><tr><td>Nom. pl.</td><td>qui</td><td>quae</td><td>quae</td></tr><tr><td>Ac. pl.</td><td>quos</td><td>quas</td><td>quae</td></tr><tr><td>Gen. pl.</td><td>quorum</td><td>quarum</td><td>quorum</td></tr><tr><td>Dat./Abl. pl.</td><td colspan=\"3\">quibus</td></tr></table><p><b>Regla d'or:</b> concorda amb l'antecedent en gènere i nombre; el cas depèn de la seva funció dins la subordinada.</p><p class=\"tmore\"><a href=\"#taules-llati\" data-taula=\"llati:relatiu\">Veure totes les taules</a></p><p class=\"tmore\">Més a la lliçó: <a href=\"#llati-relatiu\" data-close=\"1\">El relatiu</a></p>"
   },
   "g-perfpas": {
     k: "g",
@@ -43,7 +43,7 @@ registraFitxes({
   "g-mende": {
     k: "g",
     t: "μέν … δέ",
-    h: "<p><b>Van en parella.</b> Quan trobes <i>μέν</i>, ja saps que més endavant vindrà un <i>δέ</i> amb una segona idea: «d'una banda… de l'altra».</p><p><b>Mai no són la primera paraula.</b> Són postpositives: van sempre en segon lloc de la frase, darrere de la primera paraula (<i>Κλέαρχος μὲν…</i>, <i>φρόνιμος δὲ…</i>).</p><p><b>Només connecten idees.</b> No són conjuncions subordinants: no canvien el cas de cap paraula ni creen subordinades. Per això, si treballes una oració sola, les pots treure i la frase funciona igual.</p><p><b>Com es tradueixen.</b> <i>Μέν</i> sovint no es tradueix. <i>Δέ</i> es tradueix per «i», «però» o «en canvi». <i>Δέ</i> també pot anar sol, sense <i>μέν</i>: aleshores només continua el discurs («i», «i a més»). Davant de vocal perd la ε: <i>δ᾽</i>.</p><p><b>Compte: article + δέ</b> (<i>ὁ δέ</i>, <i>αἱ δέ</i>…) vol dir «i ell», «i elles»… Aquí l'article fa de pronom. Igual amb <i>οἱ μέν … οἱ δέ</i>: «els uns… els altres». Si treus la partícula, canvia l'article per un pronom (<i>αἱ</i> → <i>αὗται</i>, «elles») o pel nom a què es refereix.</p>"
+    h: "<p><b>Van en parella.</b> Quan trobes <i>μέν</i>, ja saps que més endavant vindrà un <i>δέ</i> amb una segona idea: «d'una banda… de l'altra».</p><p><b>Mai no són la primera paraula.</b> Són postpositives: van sempre en segon lloc de la frase, darrere de la primera paraula (<i>Κλέαρχος μὲν…</i>, <i>φρόνιμος δὲ…</i>).</p><p><b>Només connecten idees.</b> No són conjuncions subordinants: no canvien el cas de cap paraula ni creen subordinades. Per això, si treballes una oració sola, les pots treure i la frase funciona igual.</p><p><b>Com es tradueixen.</b> <i>Μέν</i> sovint no es tradueix. <i>Δέ</i> es tradueix per «i», «però» o «en canvi». <i>Δέ</i> també pot anar sol, sense <i>μέν</i>: aleshores només continua el discurs («i», «i a més»). Davant de vocal perd la ε: <i>δ᾽</i>.</p><p><b>Compte: article + δέ</b> (<i>ὁ δέ</i>, <i>αἱ δέ</i>…) vol dir «i ell», «i elles»… Aquí l'article fa de pronom. Igual amb <i>οἱ μέν … οἱ δέ</i>: «els uns… els altres». Si treus la partícula, canvia l'article per un pronom (<i>αἱ</i> → <i>αὗται</i>, «elles») o pel nom a què es refereix.</p><p class=\"tmore\">Més a la lliçó: <a href=\"#grec-particules\" data-close=\"1\">Μέν … δέ i les partícules</a></p>"
   },
   "g-copul": {
     k: "g",
@@ -53,7 +53,7 @@ registraFitxes({
   "g-partgr": {
     k: "g",
     t: "El participi concertat (grec)",
-    h: "<p>Concorda en cas, nombre i gènere amb un nom o pronom de la frase, sovint el subjecte, encara que sigui el·líptic.</p><table class=\"t\"><tr><th></th><th>Masc.</th><th>Fem.</th><th>Neutre</th></tr><tr><td>εἰμί</td><td>ὤν</td><td>οὖσα</td><td>ὄν</td></tr><tr><td>ἄγω</td><td>ἄγων</td><td>ἄγουσα</td><td>ἄγον</td></tr></table><p>El participi de present indica una acció simultània. Es pot traduir amb un gerundi, una relativa o una subordinada causal o temporal.</p>"
+    h: "<p>Concorda en cas, nombre i gènere amb un nom o pronom de la frase, sovint el subjecte, encara que sigui el·líptic.</p><table class=\"t\"><tr><th></th><th>Masc.</th><th>Fem.</th><th>Neutre</th></tr><tr><td>εἰμί</td><td>ὤν</td><td>οὖσα</td><td>ὄν</td></tr><tr><td>ἄγω</td><td>ἄγων</td><td>ἄγουσα</td><td>ἄγον</td></tr></table><p>El participi de present indica una acció simultània. Es pot traduir amb un gerundi, una relativa o una subordinada causal o temporal.</p><p class=\"tmore\">Més a la lliçó: <a href=\"#grec-participi\" data-close=\"1\">El participi</a></p>"
   },
   "g-gentemps": {
     k: "g",
@@ -73,7 +73,7 @@ registraFitxes({
   "g-relsubj": {
     k: "g",
     t: "Relatives amb subjuntiu",
-    h: "<p>Una relativa amb el verb en subjuntiu sol tenir un matís circumstancial: consecutiu, final o causal.</p><p><i>tempestates quae nostros continerent</i>: «uns temporals tals que retenien els nostres» (consecutiu).</p><p>En català el subjuntiu no sempre es manté: sovint es tradueix en indicatiu.</p>"
+    h: "<p>Una relativa amb el verb en subjuntiu sol tenir un matís circumstancial: consecutiu, final o causal.</p><p><i>tempestates quae nostros continerent</i>: «uns temporals tals que retenien els nostres» (consecutiu).</p><p>En català el subjuntiu no sempre es manté: sovint es tradueix en indicatiu.</p><p class=\"tmore\">Més a la lliçó: <a href=\"#llati-relatiu\" data-close=\"1\">El relatiu</a></p>"
   },
   "g-que": {
     k: "g",
@@ -83,7 +83,7 @@ registraFitxes({
   "g-consec": {
     k: "g",
     t: "Subordinades consecutives",
-    h: "<p><i>Ut</i> (negativa <i>ut non</i>) + subjuntiu, anunciat a la principal per un adverbi o adjectiu: <i>adeo, ita, tam, tantus, talis</i>…</p><p><i>adeo mirabilis ut diceretur</i>: «tan admirable que l'anomenaven».</p>"
+    h: "<p><i>Ut</i> (negativa <i>ut non</i>) + subjuntiu, anunciat a la principal per un adverbi o adjectiu: <i>adeo, ita, tam, tantus, talis</i>…</p><p><i>adeo mirabilis ut diceretur</i>: «tan admirable que l'anomenaven».</p><p class=\"tmore\">Més a la lliçó: <a href=\"#llati-subjuntiu\" data-close=\"1\">Cum, ut i ne amb subjuntiu</a></p>"
   },
   "g-superl": {
     k: "g",
@@ -94,5 +94,10 @@ registraFitxes({
     k: "g",
     t: "Verbs com dicor, vocor, appellor",
     h: "<p>En passiva, els verbs de dir o anomenar porten un predicatiu en <b>nominatiu</b>, com un verb copulatiu: <i>Vespasianus est dictus</i>, «va ser anomenat Vespasià».</p>"
+  },
+  "g-cumut": {
+    k: "g",
+    t: "Cum, ut i ne amb subjuntiu",
+    h: "<p><b>cum</b> + subjuntiu: «quan», «com que». Es tradueix amb indicatiu: <i>cum venissent</i>, «quan havien vingut».</p><p><b>ut</b> + subjuntiu: «que» (completiva, després de verbs de demanar o ordenar), «perquè» (final) o «que» després de <i>tam, ita, tantus</i> (consecutiva).</p><p><b>ne</b> + subjuntiu: «que no», «perquè no».</p><p class=\"tmore\">Més a la lliçó: <a href=\"#llati-subjuntiu\" data-close=\"1\">Cum, ut i ne amb subjuntiu</a></p>"
   }
 });

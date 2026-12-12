@@ -129,10 +129,10 @@ registraText({
     },
     {
       txt: "Cum ad eum mater Veturia et uxor Volumnia ex urbe venissent",
-      type: ["sub","Sub. temporal"],
+      type: ["sub","Sub. temporal (cum)"],
       fixat: "<i>Cum</i> amb subjuntiu no és «amb»: és una conjunció, «quan». I el subjuntiu llatí (<i>venissent</i>) en català es tradueix en indicatiu.",
       rows: [
-        ["Cum","conjunció","—","Nexe (temporal)","quan"],
+        ["Cum","conjunció","—","Nexe (temporal)","quan","g-cumut"],
         ["ad","preposició + ac.","—","CC de lloc (direcció) →","cap a"],
         ["eum","Ac. sg. m.","Ac. sg. m.","","ell"],
         ["mater","Nom. sg.","Nom. sg. f.","Subjecte →","la mare"],

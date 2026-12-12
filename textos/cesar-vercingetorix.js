@@ -117,7 +117,7 @@ registraText({
       type: ["sub","Completiva (ut + subj.)"],
       fixat: "<i>Ut</i> amb subjuntiu després d'un verb de demanar és «que»: diu què demanen. I <i>se</i> no és Vercingetòrix: és reflexiu, i torna al subjecte de <i>petunt</i>, els eduus.",
       rows: [
-        ["ut","conjunció","—","Nexe (completiu)","que"],
+        ["ut","conjunció","—","Nexe (completiu)","que","g-cumut"],
         ["ad","preposició + ac.","—","CC de lloc (direcció) →","a"],
         ["se","Ac. / Abl. (sg. / pl.)","Ac. pl. m.","","ells"],
         ["veniat","3a sg. present subj. actiu (uenio)","","Verb","vingui","",{parts:[["ven","arrel"],["i","vocal temàtica"],["a","temps","present subj."],["t","desinència","3a sg."]]}]

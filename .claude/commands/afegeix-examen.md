@@ -8,5 +8,7 @@ Afegeix un text nou a partir de l'examen $ARGUMENTS. Llegeix README.md, CLAUDE.m
 - Preguntes de l'examen que depenen del text al camp `preguntes`, traduïdes al català amb la nota d'adaptació i l'original. No hi posis les que no depenen del text.
 - Línia «prova» (p. ex. «PAU 2026 · Catalunya»), autor i obra, i la dificultat.
 - Enllaça les fitxes de gramàtica, les entrades de Cultura i els ètims que hi surtin. Si cal una entrada de Cultura nova, proposa-me-la abans de fer-la.
+- Mira si el text té construccions de la PAU (relatiu, cum, ut, ne, acusatiu + infinitiu, participis, ablatiu o genitiu absolut, partícules) i enllaça-les amb la fitxa que porta a la lliçó corresponent de «Les construccions de la PAU» (vegeu CLAUDE.md).
+- Posa el «Fixa-t'hi» (`fixat`) a cada frase que tingui una trampa.
 - Afegeix el text a index.html i a la llista de fonts del README.
 Quan acabis, digues-me quines decisions de traducció t'han fet dubtar, per revisar-les jo.
