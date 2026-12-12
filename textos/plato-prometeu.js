@@ -9,6 +9,7 @@ registraText({
   lang: "Grec",
   title: "Prometeu roba el foc",
   source: "PAU 2021 (convocatòria extraordinària, juliol), Comunitat Valenciana, Grec II, text B. Plató, Protàgoras 321de",
+  sourceLink: "c-plato",
   context: "Al diàleg Protàgoras, Plató fa explicar al sofista Protàgoras un mite sobre l'origen dels éssers humans. Els déus encarreguen a dos germans, Epimeteu i Prometeu, de repartir les capacitats entre els animals. Epimeteu les gasta totes, i l'ésser humà queda nu i sense defenses. Llavors Prometeu decideix robar als déus el que li cal.",
   notes: ["ἐν ᾧ ἐφιλοτεχνείτην: «on tots dos practicaven les seves arts»."],
   text: [
