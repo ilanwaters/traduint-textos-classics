@@ -31,7 +31,7 @@ registraLlico({
 </ul>
 <div class="mes" data-t="Compte i traducció">
 <p>De vegades una cosa que actua com si fos una persona també porta <i>a, ab</i>. A Dèdal, <i>a sole cerā calefactā</i>: «escalfada la cera pel sol».</p>
-<p>Moltes passives no tenen agent. La literal i l'ajustada mantenen la passiva («va ser tancat»); a la traducció natural pots fer-la activa o impersonal: «i allà el van tancar»; «que l'anomenaven…».</p>
+<p>Moltes passives no tenen agent. A les nostres traduccions, la literal i l'ajustada mantenen la passiva («va ser tancat»), encara que en català sovint es diria en activa o impersonal: «i allà el van tancar»; «que l'anomenaven…».</p>
 </div>
 
 <h3>3. El perfet passiu: participi + sum</h3>

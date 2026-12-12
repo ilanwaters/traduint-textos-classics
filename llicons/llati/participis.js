@@ -12,7 +12,7 @@ registraLlico({
 
 <h3>1. El participi concertat</h3>
 <p>Concorda en cas, nombre i gènere amb un nom que fa una funció a la frase (subjecte, CD…). A Dèdal, <i>altius volans</i> va amb el subjecte, <i>Icarus</i>.</p>
-<p>Es tradueix de la manera més literal a la més natural, com a les nostres traduccions:</p>
+<p>Es pot traduir de la manera més literal a la més lliure:</p>
 <table class="t">
   <tr><th>Traducció</th><th><i>altius volans</i> (Dèdal)</th><th><i>hominum uenditorum</i> (Fabi Màxim)</th></tr>
   <tr><td>Participi o gerundi</td><td>«volant més amunt»</td><td>«dels homes venuts»</td></tr>
@@ -37,7 +37,7 @@ registraLlico({
 <p><b>Truc.</b> Passa'l a frase independent: posa el nom i el participi en nominatiu i afegeix <i>est</i>. <i>re cognitā</i> → <i>res cognita est</i>, «el fet va ser conegut».</p>
 <p><b>El temps.</b> Amb participi perfet, l'acció és anterior i passiva (<i>urbe captā</i>, «presa la ciutat»). Amb participi present, simultània i activa (<i>Caesare regnante</i>, «regnant Cèsar»). També n'hi ha sense participi, on se sobreentén «ser»: <i>Cicerone consule</i>, «sent Ciceró cònsol».</p>
 <p><b>L'agent.</b> Si el participi és passiu, pot portar un complement agent dins del bloc: <i>a sole cerā calefactā</i>, «escalfada la cera pel sol».</p>
-<p><b>A la traducció natural</b>, sovint hi ha d'aparèixer qui fa l'acció, encara que el llatí no ho digui: <i>re cognitā</i>, «quan se'n va assabentar» (Minos).</p>
+<p><b>Quan el resols</b> («quan…», «després que…»), sovint hi ha d'aparèixer qui fa l'acció, encara que el llatí no ho digui: <i>re cognitā</i>, «quan se'n va assabentar» (Minos).</p>
 </div>
 
 <h3>3. Als nostres textos</h3>

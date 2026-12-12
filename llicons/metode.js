@@ -62,12 +62,11 @@ registraLlico({
   <li><b>Significat</b> de cada paraula en aquesta frase.</li>
   <li><b>Traducció literal</b>, paraula per paraula: quedarà estranya, i és normal.</li>
   <li><b>Traducció ajustada:</b> l'ordre del català, mantenint el temps i la veu dels verbs.</li>
-  <li><b>Traducció natural</b>, com ho diries de debò.</li>
 </ol>
 <p><b>Per què:</b> separar «què pot ser» de «què és aquí» evita l'error més freqüent, que és decidir el cas massa aviat.</p>
 
 <h3>7. Traducció</h3>
-<p><b>Què fas:</b> tornes a muntar el text en tres moments: primer, la traducció de cada frase simple; després, les oracions senceres, lligant les frases amb els connectors que calguin; i finalment, el text complet, en un català natural.</p>
+<p><b>Què fas:</b> tornes a muntar el text en tres moments: primer, la traducció de cada frase simple; després, les oracions senceres, lligant les frases amb els connectors que calguin; i finalment, el text complet, en un català clar i entenedor.</p>
 <p><b>A l'exemple:</b> «Tit, el fill, va succeir aquest» i «Tit també va ser anomenat Vespasià» passen a ser <b>«El va succeir el seu fill Tit, que també es deia Vespasià.»</b></p>
 
 <h3>Com es treballa a la web</h3>
