@@ -33,6 +33,7 @@ registraLlico({
   <tr><td>ells, elles</td><td><b><i>-nt</i></b>, <i>-erunt</i></td><td><b><i>-ntur</i></b></td></tr>
 </table>
 <p>Les formes amb <i>-i-</i> (<i>-i</i>, <i>-isti</i>, <i>-istis</i>, <i>-erunt</i>) són les del perfet, el temps que en català fem amb «va + infinitiu»: <i>pugnauerunt</i>, «van lluitar».</p>
+<p>Les formes de cada temps són a les <a href="#taules-llati" data-taula="llati:desinencies">Taules de consulta</a>.</p>
 <p><b>Compte</b> amb les paraules curtes que acaben en <i>-t</i> i no són verbs: <i>et</i> («i»), <i>ut</i> («que», «perquè»), <i>at</i> i <i>sed</i> («però»), <i>aut</i> («o»).</p>
 </div>
 
