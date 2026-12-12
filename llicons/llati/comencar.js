@@ -19,13 +19,14 @@ registraLlico({
 <p>En aquest web treballem així: a cada text sistematitzem aquest procés mecànic, pas a pas. Ho expliquem a <a href="#metode">El mètode</a>.</p>
 
 <h3>3. Paraules que canvien i paraules que no</h3>
-<p>No totes les paraules tenen peces. N'hi ha de dos tipus:</p>
+<p>Quan comencem a estudiar llatí, tot sembla un mur: declinacions, casos, conjugacions… En aquest web volem ajudar-te a sintetitzar tota aquesta informació. I el primer pas és senzill: hi ha paraules que canvien, les <b>variables</b>, i paraules que no canvien mai, les <b>invariables</b>.</p>
 <table class="t">
   <tr><th></th><th>Quines són</th><th>Què has de fer</th></tr>
   <tr><td><b>Variables</b></td><td>Noms, adjectius, pronoms i verbs. Canvien la terminació segons la feina que fan.</td><td>Desmuntar-les: separar l'arrel de la terminació abans de buscar-les al diccionari.</td></tr>
   <tr><td><b>Invariables</b></td><td>Preposicions (<i>ad</i>, <i>cum</i>, <i>ex</i>), conjuncions (<i>et</i>, <i>sed</i>, <i>itaque</i>) i adverbis (<i>non</i>, <i>saepe</i>, <i>fere</i>). No canvien mai.</td><td>Buscar-les tal com surten.</td></tr>
 </table>
 <p>Les invariables són poques i surten a tots els textos. Val la pena aprendre-les aviat: et fan de senyals per orientar-te dins de la frase.</p>
+<p>Per començar a treballar no cal saber totes les formes de totes les paraules. Cal saber <b>identificar-les ràpidament</b>: veure si una paraula és variable o invariable i, si és variable, quina peça porta.</p>
 <div class="mes" data-t="Com saps si una paraula és invariable">
 <p>Al diccionari ho veuràs de seguida. Les paraules variables tenen un <b>enunciat</b> amb més d'una forma: <i>miles, militis</i>; <i>vinco, vincis, vincere, vici, victum</i>. Les invariables en tenen només una, i una abreviatura que diu què són: <i>saepe</i> (adv.), <i>et</i> (conj.), <i>ad</i> (prep. + ac.).</p>
 <p>Ho expliquem a fons a <a href="#llati-diccionari">Com es busca una paraula al diccionari</a>.</p>

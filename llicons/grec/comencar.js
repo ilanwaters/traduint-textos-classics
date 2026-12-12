@@ -19,12 +19,14 @@ registraLlico({
 <p>En aquest web treballem així: a cada text sistematitzem aquest procés mecànic, pas a pas. Ho expliquem a <a href="#metode">El mètode</a>.</p>
 
 <h3>3. Paraules que canvien i paraules que no</h3>
+<p>Quan comencem a estudiar grec, tot sembla un mur: declinacions, casos, conjugacions… En aquest web volem ajudar-te a sintetitzar tota aquesta informació. I el primer pas és senzill: hi ha paraules que canvien, les <b>variables</b>, i paraules que no canvien mai, les <b>invariables</b>.</p>
 <table class="t">
   <tr><th></th><th>Quines són</th><th>Què has de fer</th></tr>
   <tr><td><b>Variables</b></td><td>L'article, els noms, els adjectius, els pronoms i els verbs. Canvien la terminació segons la feina que fan.</td><td>Desmuntar-les abans de buscar-les al diccionari.</td></tr>
   <tr><td><b>Invariables</b></td><td>Preposicions (<i>ἐν</i>, <i>εἰς</i>, <i>ἐκ</i>), conjuncions i partícules (<i>καί</i>, <i>δέ</i>, <i>μέν</i>, <i>γάρ</i>) i adverbis (<i>οὐ</i>, <i>ἐγγύς</i>). No canvien mai.</td><td>Buscar-les tal com surten.</td></tr>
 </table>
 <p>Les invariables són poques i surten a tots els textos. Sobretot les partícules (<i>δέ</i>, <i>μέν</i>, <i>γάρ</i>): et fan de senyals per saber on comença i on acaba cada tros de la frase.</p>
+<p>Per començar a treballar no cal saber totes les formes de totes les paraules. Cal saber <b>identificar-les ràpidament</b>: veure si una paraula és variable o invariable i, si és variable, quina peça porta.</p>
 <div class="mes" data-t="Com saps si una paraula és invariable">
 <p>Al diccionari, les paraules variables tenen un <b>enunciat</b> amb més d'una forma: <i>ἄνθρωπος, -ου ὁ</i>. Les invariables en tenen només una, i una abreviatura que diu què són: <i>καί</i> (conj.), <i>ἐν</i> (prep. + dat.).</p>
 <p>Ho expliquem a fons a <a href="#grec-diccionari">Com es busca una paraula al diccionari</a>.</p>
