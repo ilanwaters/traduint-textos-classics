@@ -28,7 +28,7 @@ registraLlico({
 
 <h3>2. Com et diu el cas</h3>
 <ul class="notes">
-  <li><span lang="grc">τοῦ, τῆς, τῶν</span>: <b>genitiu</b>, «de». <span lang="grc">ὑπὸ Διὸς <b>τῶν</b> ἀνέμων</span>, «guardià <b>dels</b> vents» (<a class="tl" href="#apollodor-eol">Odisseu a l'illa d'Èol</a>).</li>
+  <li><span lang="grc">τοῦ, τῆς, τῶν</span>: <b>genitiu</b>, «de». <span lang="grc">ἐπιμελητὴς … <b>τῶν</b> ἀνέμων</span>, «guardià <b>dels</b> vents» (<a class="tl" href="#apollodor-eol">Odisseu a l'illa d'Èol</a>).</li>
   <li><span lang="grc">τῷ, τῇ, τοῖς, ταῖς</span>: <b>datiu</b>, «a», «per a», «amb». <span lang="grc">προσδεθῆναι <b>τῷ</b> ἱστῷ</span>, «ser lligat <b>al</b> pal» (<a class="tl" href="#apollodor-sirenes">Odisseu i les sirenes</a>).</li>
   <li><span lang="grc">τόν, τήν, τούς, τάς</span>: <b>acusatiu</b>, sovint el complement directe. <span lang="grc">κατέδησε <b>τοὺς</b> ἀνέμους</span>, «va lligar <b>els</b> vents».</li>
   <li><span lang="grc">ὁ, ἡ, οἱ, αἱ</span>: <b>nominatiu</b>, el subjecte. <span lang="grc"><b>ὁ</b> βασιλεύς</span>, «<b>el</b> rei».</li>
