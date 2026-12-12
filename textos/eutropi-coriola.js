@@ -66,10 +66,10 @@ registraText({
         ["decimo","Dat. / Abl. sg. m. / n.","Abl. sg. m.","",""],
         ["anno","Dat. / Abl. sg.","Abl. sg. m.","","l'any"],
         ["Q.","abreviatura (Quintus)","Nom. sg. m.","Subjecte →","Quint"],
-        ["Marcius","Nom. sg.","Nom. sg. m.","","Marci"],
+        ["Marcius","Nom. sg.","Nom. sg. m.","","Marci","c-coriola"],
         ["ad","preposició + ac.","—","CC de lloc (direcció) →","a"],
         ["ipsos","Ac. pl. m.","Ac. pl. m.","","mateixos"],
-        ["Volscos","Ac. pl.","Ac. pl. m.","","els volscs"],
+        ["Volscos","Ac. pl.","Ac. pl. m.","","els volscs","c-volscs"],
         ["contendit","3a sg. ind. actiu: present o perfet (contendo)","","Verb","es va dirigir","g-compostos",{parts:[["con","preverbi","","cum, «amb»"],["tend","arrel"],["it","desinència","3a sg. perfet"]]}]
       ],
       notes: ["Octavo decimo són dos ordinals que fan un sol número: «vuitè desè», és a dir, «divuitè». Concorden amb anno.","Anno, en ablatiu i sense preposició, és un ablatiu de temps: diu quan passa. El text original d'Eutropi deia «l'any divuitè després de l'expulsió dels reis».","Ad ipsos Volscos: «als mateixos volscs», és a dir, precisament al poble que ell havia vençut a Corioli.","Contendit pot ser present o perfet; en una narració en passat, com aquesta, és perfet."],
@@ -81,7 +81,7 @@ registraText({
       fixat: "<i>Coriolos</i> és el nom d'una ciutat que en llatí va en plural (<i>Corioli, -orum</i>), com <i>castra</i>. En català, un sol nom: Corioli.",
       rows: [
         ["qui","Nom. sg. m. / Nom. pl. m.","Nom. sg. m.","Subjecte","el qual","g-relatiu"],
-        ["Coriolos","Ac. pl.","Ac. pl. m.","CD","Corioli"],
+        ["Coriolos","Ac. pl.","Ac. pl. m.","CD","Corioli","c-coriola"],
         ["ceperat","3a sg. plusquamperfet ind. actiu (capio)","","Verb","havia pres","",{parts:[["cep","arrel","arrel de perfet"],["era","temps","plusquamperfet"],["t","desinència","3a sg."]]}]
       ],
       notes: ["Qui és masculí singular perquè el seu antecedent és Q. Marcius.","Ceperat és plusquamperfet: l'acció és anterior a la del verb principal (primer va prendre Corioli; després es va passar als volscs).","D'aquesta victòria li ve el sobrenom: Coriolà (Coriolanus), «el de Corioli»."],
@@ -158,7 +158,7 @@ registraText({
         ["precatione","Abl. sg. (3a decl.)","Abl. sg. f.","","per la súplica"],
         ["superatus","Nom. sg. m.","Nom. sg. m.","Participi concertat amb el subjecte (Marci)","vençut","g-partconc",{veu:"passiva"}]
       ],
-      notes: ["Superatus és participi de perfet passiu de supero (nota de l'examen). Concorda amb el subjecte el·líptic de removit, Marci: és un participi concertat.","Fletu i precatione són ablatius de causa: diuen per què va quedar vençut. Fletus és de la 4a declinació (abl. -u).","Earum, «d'elles», són la mare i l'esposa. A l'ajustada es pot posar darrere: «pel plor i la súplica d'elles».","Es pot traduir amb el participi («vençut per…») o amb una subordinada: «com que el van vèncer el plor i les súpliques»."],
+      notes: ["Superatus és participi de perfet passiu de supero (nota de l'examen). Concorda amb el subjecte el·líptic de removit, Marci: és un participi concertat.","Fletu i precatione són ablatius de causa: diuen per què va quedar vençut. Fletus és de la 4a declinació (abl. -u).","Fletu i precatione són singulars: «pel plor» i «per la súplica». En català sonaria més natural en plural («per les llàgrimes i les súpliques»), però mantenim el singular per ser fidels al text.","Earum, «d'elles», són la mare i l'esposa. A l'ajustada es pot posar darrere: «pel plor i la súplica d'elles».","Es pot traduir amb el participi («vençut per…») o amb una subordinada: «com que el van vèncer el plor i les súpliques»."],
       tr: ["d'elles pel plor i per la súplica vençut","vençut pel plor i per la súplica d'elles"]
     },
     {

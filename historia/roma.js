@@ -22,7 +22,7 @@ registraHistoria({
     { id: "italia", titol: "La conquesta d'Itàlia", dates: "s. V-III aC",
       html: `<p>Roma va anar sotmetent els seus veïns: els llatins, la ciutat etrusca de Veïs (396 aC) i, després de llargues guerres, els samnites de les muntanyes del centre. Va patir derrotes greus, com el saqueig de la ciutat pels gals cap al 390 aC, però sempre es refeia. L'any 272 aC va prendre Tàrent, la gran ciutat grega del sud, després de la guerra contra el rei Pirros.</p>
 <p>La clau de l'èxit va ser com tractava els vençuts: no els destruïa, sinó que en feia aliats (<i>socii</i>) que havien d'aportar soldats, i hi fundava colònies. Cap al 264 aC, tota la península al sud del riu Po era sota el seu control.</p>`,
-      entrades: [],
+      entrades: ["volscs", "coriola"],
       textos: ["eutropi-coriola"],
       mapa: {fitxer: "roma-italia.png",
              peu: `Roma, senyora d'Itàlia, el 264 aC: territori romà i aliats. Mapa: Atlasabierto, <a href="https://creativecommons.org/licenses/by/4.0/deed.ca">CC BY 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Atlas_Abierto_-_Roma_de_los_or%C3%ADgenes_a_la_Rep%C3%BAblica_-_264_a._C._-_Roma,_due%C3%B1a_de_Italia.svg">Wikimedia Commons</a>.`} },
@@ -48,7 +48,7 @@ registraHistoria({
     { id: "crisi-republica", titol: "La crisi de la República", dates: "133-31 aC",
       html: `<p>Un segle de lluites polítiques i guerres civils. Els germans Grac van intentar repartir terres als pobres i van morir assassinats (133 i 121 aC). Després, els generals es van fer més forts que les institucions: Màrius va obrir l'exèrcit als pobres, que eren fidels al seu general més que a l'Estat, i Sul·la va marxar sobre Roma i s'hi va fer dictador. Els itàlics, després d'una guerra contra Roma, van aconseguir la ciutadania (89 aC).</p>
 <p>Juli Cèsar va conquerir la Gàl·lia (58-50 aC), va guanyar la guerra civil contra Pompeu i es va fer dictador. El van assassinar el 44 aC. El seu fill adoptiu, Octavi, va vèncer Marc Antoni i Cleòpatra a Àccium (31 aC) i es va quedar sol al poder.</p>`,
-      entrades: ["cesar", "guerra-galies", "galia", "britania", "morins", "cavalleria", "curio"],
+      entrades: ["cesar", "guerra-galies", "galia", "britania", "morins", "cavalleria", "curio", "vercingetorix", "eduus", "bibracte"],
       textos: ["cesar", "cesar-cavalleria", "cesar-curio", "cesar-vercingetorix"],
       mapa: {fitxer: "roma-44.jpg",
              peu: `El territori de la República romana el 44 aC, l'any de la mort de Cèsar. Mapa: Ifly6, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ca">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Roman_republic,_territory_44_BC.svg">Wikimedia Commons</a>.`} },

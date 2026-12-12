@@ -68,7 +68,7 @@ registraText({
       fixat: "Nom i participi en ablatiu, separats de la resta per una coma: ablatiu absolut. Primer passa això (se sap la defecció dels eduus) i, després, la resta.",
       rows: [
         ["Defectione","Abl. sg. (3a decl.)","Abl. sg. f.","Subjecte de l'ablatiu absolut","la defecció"],
-        ["Aeduorum","Gen. pl.","Gen. pl. m.","CN de defectione","dels eduus","c-galia"],
+        ["Aeduorum","Gen. pl.","Gen. pl. m.","CN de defectione","dels eduus","c-eduus"],
         ["cognita","Nom. / Abl. sg. f. / Nom. / Ac. pl. n.","Abl. sg. f.","Participi (predicat)","coneguda","g-ablabs"]
       ],
       notes: ["Cognita concorda amb defectione (abl. sg. f.): és un ablatiu absolut. És participi de perfet passiu de cognosco: l'acció és anterior a la del verb principal.","Es pot traduir de manera literal («coneguda la defecció dels eduus») o amb «un cop coneguda…», «quan es va saber…».","Defecció vol dir abandonar el bàndol al qual es pertanyia. Els eduus eren aliats de Roma i es passen als revoltats. També: revolta."],
@@ -88,7 +88,7 @@ registraText({
     {
       txt: "Legationes in omnes partes circummittuntur",
       type: ["princ","Principal"],
-      fixat: "<i>-ntur</i> és la terminació de la passiva: «són enviades». El que en activa seria el CD, aquí és el subjecte: <i>legationes</i>.",
+      fixat: "<i>-ntur</i> és la terminació de la passiva: «són enviades». El que en activa seria el CD, aquí és el subjecte: <i>legationes</i>. En català ho diem amb «es»: «s'envien ambaixades».",
       rows: [
         ["Legationes","Nom. / Ac. pl.","Nom. pl. f.","Subjecte","les ambaixades"],
         ["in","preposició + ac. / abl.","—","CC de lloc (direcció) →","a"],
@@ -106,8 +106,8 @@ registraText({
       rows: [
         ["Petunt","3a pl. present ind. actiu (peto)","","Verb","demanen","",{parts:[["pet","arrel"],["u","vocal temàtica"],["nt","desinència","3a pl."]]}],
         ["a","preposició + abl.","—","Complement de petunt (a qui es demana) →","a"],
-        ["Vercingetorige","Abl. sg. (3a decl.)","Abl. sg. m.","","Vercingetòrix"],
-        ["Aedui","Gen. sg. / Nom. pl.","Nom. pl. m.","Subjecte","els eduus","c-galia"]
+        ["Vercingetorige","Abl. sg. (3a decl.)","Abl. sg. m.","","Vercingetòrix","c-vercingetorix"],
+        ["Aedui","Gen. sg. / Nom. pl.","Nom. pl. m.","Subjecte","els eduus","c-eduus"]
       ],
       notes: ["Aedui podria ser genitiu singular, però concorda amb petunt (3a pl.): és el subjecte.","Amb peto, la persona a qui es demana va amb a / ab + ablatiu: petere ab aliquo, «demanar a algú».","Què demanen ho diuen les dues frases següents, amb ut + subjuntiu."],
       tr: ["Demanen a Vercingetòrix els eduus","Els eduus demanen a Vercingetòrix"]
@@ -147,7 +147,7 @@ registraText({
         ["Totius","Gen. sg. m. / f. / n.","Gen. sg. f.","CN de concilium →","de tota"],
         ["Galliae","Gen. / Dat. sg. / Nom. pl.","Gen. sg. f.","","la Gàl·lia","c-galia"],
         ["concilium","Nom. / Ac. sg. n.","Nom. sg. n.","Subjecte","l'assemblea"],
-        ["Bibracte","Nom. / Abl. sg. n.","Abl. sg. n.","CC de lloc (on)","a Bibracte"],
+        ["Bibracte","Nom. / Abl. sg. n.","Abl. sg. n.","CC de lloc (on)","a Bibracte","c-bibracte"],
         ["indicitur","3a sg. present ind. passiu (indico)","","Verb (passiva)","és convocada","g-compostos",{parts:[["in","preverbi","","in, «a», «cap a»"],["dic","arrel"],["i","vocal temàtica"],["tur","desinència","3a sg. passiva"]],veu:"passiva"}]
       ],
       notes: ["Totius és el genitiu de totus: els adjectius com totus, solus o unus fan el genitiu en -ius.","Bibracte és un neutre de la 3a declinació: el nominatiu i l'ablatiu són iguals. Aquí diu on, sense preposició, com passa sovint amb els noms de ciutat.","Compte: indico, -ere (3a conj., «convocar») no és el mateix que indico, -are (1a conj., «indicar»)."],
@@ -188,7 +188,7 @@ registraText({
         ["ad","preposició + ac.","—","CC (expressió fixa) →","fins a"],
         ["unum","Ac. sg. m. / n. / Nom. sg. n.","Ac. sg. m.","","l'últim"],
         ["omnes","Nom. / Ac. pl. m. / f.","Nom. pl. m.","Subjecte","tots"],
-        ["Vercingetorigem","Ac. sg. (3a decl.)","Ac. sg. m.","CD","Vercingetòrix"],
+        ["Vercingetorigem","Ac. sg. (3a decl.)","Ac. sg. m.","CD","Vercingetòrix","c-vercingetorix"],
         ["probant","3a pl. present ind. actiu (probo)","","Verb","reconeixen","",{parts:[["prob","arrel"],["a","vocal temàtica"],["nt","desinència","3a pl."]]}],
         ["imperatorem","Ac. sg. (3a decl.)","Ac. sg. m.","Predicatiu del CD","com a general"]
       ],
