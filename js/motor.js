@@ -167,16 +167,20 @@ function rUnit(i){const u=UNITS[i],s=st.stage[i]||0;
  <p class="la${st.noptc?" noptc":""}" style="margin:6px 0">${ptcHTML(i)}</p>
  ${voc.length?`<details class="card"><summary><h3 style="display:inline">Vocabulari de la frase</h3>${dicLink(CURT.lang)}</summary><dl class="voc" style="margin-top:10px">${voc.map(v=>`<dt>${esc(v[0])}${etBtns(vocEtims(v,CURT.lang))}</dt><dd>${esc(v[1])}</dd>`).join("")}</dl></details>`:""}
  ${anyP?ptcBar():""}<div class="scroll${st.noptc?" noptc":""}"><table class="gr">${head}${body}</table></div>
+ ${done&&u.fixat?`<div class="card fixat fade"><h3>Fixa-t'hi</h3><p>${u.fixat}</p></div>`:""}
  ${s>=3?`<div class="card"><h3>Observacions</h3><ul class="notes">${(()=>{const used=new Set();return u.notes.map(n=>`<li>${autoLink(esc(n),{mode:"popup",once:true,used})}</li>`).join("")})()}</ul></div>`:""}
  ${done?"":`<div class="btns"><button class="btn pri" data-act="stage" data-i="${i}">Accepta</button></div>`}`}
 
+/* «Fixa-t'hi»: el truc o la trampa de cada frase (camp units[].fixat). Al final del text, tots junts. */
+function fixatsHTML(){const F=UNITS.map((u,i)=>[LAB[i],u.fixat]).filter(f=>f[1]);
+ return F.length?`<div class="card fixat fade"><h3>Fixa-t'hi: el que t'has d'endur d'aquest text</h3><ul class="notes">${F.map(([l,t])=>`<li><b>${l}</b>. ${t}</li>`).join("")}</ul></div>`:""}
 function rFull(){const s=st.fs||0,O=CURT.otr;
  const task=["Tradueix cada frase simple al català.","","Ara ajunta les frases simples de cada oració i tradueix l'oració sencera.","","Torna a muntar el text i escriu-ne la traducció completa.",""][s];
  const btn=["Mostra la solució","Següent: les oracions","Mostra la solució","Següent: el text sencer","Mostra la traducció",""][s];
  let body="";
  if(s<=1)body=`<div class="card">${UNITS.map((u,i)=>`<div class="unit tr2" style="cursor:default"><span class="n">${LAB[i]}</span><span class="t">${esc(u.txt)}</span>${s>=1?`<span class="k r fade">${esc(u.tr[2])}</span>`:""}</div>`).join("")}</div>`;
  else if(s<=3)body=`<div class="card">${TEXT.map((p,pi)=>`<div class="unit" style="cursor:default"><span class="n">${pi+1}</span><span class="t">${p.map(([w])=>esc(w)).join(" ")}</span>${s>=3?`<span class="k r fade" style="font-size:16px">${esc(O[pi])}</span>`:""}</div>`).join("")}</div>`;
- else body=`<div class="la"><p>${TEXT.map(p=>p.map(([w])=>esc(w)).join(" ")).join(" ")}</p></div>${s>=5?`<div class="card fade"><p style="font:20px/1.6 'EB Garamond',serif;margin:0;color:var(--red)">${lk(esc(FULLTR),true)}</p></div>`:""}`;
+ else body=`<div class="la"><p>${TEXT.map(p=>p.map(([w])=>esc(w)).join(" ")).join(" ")}</p></div>${s>=5?`<div class="card fade"><p style="font:20px/1.6 'EB Garamond',serif;margin:0;color:var(--red)">${lk(esc(FULLTR),true)}</p></div>${fixatsHTML()}`:""}`;
  return `<h2>${s<=1?"Tradueix les frases simples":s<=3?"Torna a muntar les oracions":"El text sencer"}</h2>
 ${task?`<details class="task"><summary>Al paper</summary><div class="tb">${task}</div></details>`:""}${body}
 ${btn?`<div class="btns"><button class="btn pri" data-act="fs">${btn}</button></div>`:""}`}

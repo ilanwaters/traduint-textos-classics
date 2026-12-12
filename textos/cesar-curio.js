@@ -52,6 +52,7 @@ registraText({
     {
       txt: "Castra erant ad bellum aptissima et loci munitione et maris propinquitate et aquae copia",
       type: ["princ","Principal"],
+      fixat: "És una frase molt llarga, però només té un verb, <i>erant</i>: és una sola frase. Els tres <i>et</i> no uneixen verbs, sinó els tres motius pels quals el campament era tan bo.",
       rows: [
         ["Castra","Nom. / Ac. pl. n.","Nom. pl. n.","Subjecte","el campament"],
         ["erant","3a pl. imperfet ind. (sum)","","Verb (copulatiu)","era","",{parts:[["er","arrel","","es- (s > r entre vocals)"],["a","temps","imperfet"],["nt","desinència","3a pl."]]}],
@@ -74,6 +75,7 @@ registraText({
     {
       txt: "Non frumentum … deficere poterat",
       type: ["princ","Principal"],
+      fixat: "La relativa talla l'oració pel mig. Si la treus, queda <i>Non frumentum … deficere poterat</i>: «el blat no podia faltar».",
       rows: [
         ["Non","adverbi","—","Negació","no"],
         ["frumentum","Nom. / Ac. sg. n.","Nom. sg. n.","Subjecte","el blat"],
@@ -86,6 +88,7 @@ registraText({
     {
       txt: "cuius erant plenissimi agri",
       type: ["sub","Subordinada de relatiu"],
+      fixat: "<i>Agri</i> sembla un genitiu, però és el subjecte: concorda amb <i>erant</i>. I <i>cuius</i> va en genitiu per <i>plenissimi</i>: «ple <b>de</b>».",
       rows: [
         ["cuius","Gen. sg. m. / f. / n.","Gen. sg. n.","Complement de plenissimi","del qual","g-relatiu"],
         ["erant","3a pl. imperfet ind. (sum)","","Verb (copulatiu)","eren","",{parts:[["er","arrel","","es- (s > r entre vocals)"],["a","temps","imperfet"],["nt","desinència","3a pl."]]}],
@@ -98,6 +101,7 @@ registraText({
     {
       txt: "Itaque omnium suorum consensu Curio reliquas copias exspectare et bellum ducere parabat",
       type: ["princ","Principal"],
+      fixat: "<i>Copias</i> no vol dir «abundàncies»: en plural, <i>copiae</i> són les «tropes». I <i>bellum ducere</i> no és «conduir la guerra», sinó «allargar-la».",
       rows: [
         ["Itaque","conjunció","—","Nexe (conclusiu)","per tant"],
         ["omnium","Gen. pl. m. / f. / n.","Gen. pl. m.","CN de consensu →","de tots"],
