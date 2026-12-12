@@ -78,6 +78,7 @@ registraText({
     {
       txt: "Αἴλουρος … παρεγένετο πρὸ τῆς ἐπαύλεως",
       type: ["princ","Principal"],
+      fixat: "Entre el subjecte, Αἴλουρος, i el verb, παρεγένετο, hi ha tres participis i una completiva. Salta'ls i ajunta el subjecte i el verb.",
       rows: [
         ["Αἴλουρος","Nom. sg. (2a decl.)","Nom. sg. m.","Subjecte","gat"],
         ["παρεγένετο","3a sg. aorist ind. mitjà (παραγίγνομαι)","","Verb","es va presentar","",{veu:"deponent",parts:[["παρ","preverbi","","παρά, «al costat»"],["ε","augment"],["γέν","arrel","arrel d'aorist"],["ε","vocal temàtica"],["το","desinència","3a sg. mitjana"]]}],
@@ -100,6 +101,7 @@ registraText({
     {
       txt: "ὅτι ἔν τινι ἐπαύλει ὄρνιθες νοσοῦσι",
       type: ["sub","Sub. completiva"],
+      fixat: "Ὅτι és «que»: diu què va sentir el gat.",
       rows: [
         ["ὅτι","conjunció completiva","—","Nexe","que"],
         ["ἔν","preposició + dat.","—","CC de lloc →","en"],
@@ -114,6 +116,7 @@ registraText({
     {
       txt: "σχηματίσας ἑαυτὸν εἰς ἰατρὸν",
       type: ["part","Participi concertat"],
+      fixat: "Σχηματίζω ἑαυτὸν εἰς… és «disfressar-se de…».",
       rows: [
         ["σχηματίσας","Nom. sg. m. (participi aorist actiu de σχηματίζω)","Nom. sg. m.","Participi concertat amb Αἴλουρος","havent disfressat","g-partgr"],
         ["ἑαυτὸν","Ac. sg. m. (reflexiu ἑαυτοῦ)","Ac. sg. m.","CD","a si mateix"],
@@ -126,6 +129,7 @@ registraText({
     {
       txt: "καὶ τὰ τῆς ἐπιστήμης πρόσφορα ἐργαλεῖα ἀναλαβών",
       type: ["part","Participi concertat"],
+      fixat: "Τὰ … ἐργαλεῖα: l'article obre el grup i el nom el tanca. El que queda al mig el completa.",
       rows: [
         ["καὶ","conjunció copulativa","—","Nexe","i"],
         ["τὰ","Nom. / Ac. pl. n. (article)","Ac. pl. n.","CD →","els"],
@@ -141,6 +145,7 @@ registraText({
     {
       txt: "καὶ ἠρώτησεν αὐτὰς περὶ τῆς ὑγιείας",
       type: ["princ","Coordinada"],
+      fixat: "Αὐτάς és femení: són les gallines.",
       rows: [
         ["καὶ","conjunció copulativa","—","Nexe","i"],
         ["ἠρώτησεν","3a sg. aorist ind. actiu (ἐρωτάω)","","Verb","va preguntar","",{parts:[["ἠ","augment","augment (ε+ε)"],["ρώτη","arrel","arrel allargada"],["σ","temps","aorist"],["εν","desinència","3a sg."]]}],
@@ -155,6 +160,7 @@ registraText({
     {
       txt: "αἱ δὲ ἀπεκρίναντο",
       type: ["princ","Principal"],
+      fixat: "Αἱ δέ a principi d'oració: l'article fa de pronom i canvia el subjecte, «i elles».",
       rows: [
         ["αἱ","Nom. pl. f. (article amb valor de pronom)","Nom. pl. f.","Subjecte","elles"],
         ["δὲ","partícula","—","Nexe","i"],
@@ -166,6 +172,7 @@ registraText({
     {
       txt: "ὑγιῶς ἕξομεν",
       type: ["princ","Principal (estil directe)"],
+      fixat: "Ἔχω + adverbi és «estar»: ὑγιῶς ἕξομεν, «estarem bé de salut».",
       rows: [
         ["ὑγιῶς","adverbi (d'ὑγιής, «sa»)","—","CC de manera","bé de salut"],
         ["ἕξομεν","1a pl. futur ind. actiu (ἔχω)","","Verb","estarem","",{parts:[["ἕ","arrel","arrel (ἑχ)"],["ξ","temps","futur (χ+σ)"],["ο","vocal temàtica"],["μεν","desinència","1a pl."]]}]
@@ -176,6 +183,7 @@ registraText({
     {
       txt: "ἐὰν σὺ ἐντεῦθεν ἀπαλλαγῇς",
       type: ["sub","Sub. condicional"],
+      fixat: "Ἐάν + subjuntiu és «si», amb sentit de futur: «si te'n vas».",
       rows: [
         ["ἐὰν","conjunció condicional (+ subj.)","—","Nexe","si"],
         ["σὺ","Nom. sg. (pronom personal de 2a pers.)","Nom. sg.","Subjecte","tu"],
@@ -188,6 +196,7 @@ registraText({
     {
       txt: "οὕτως καὶ οἱ πονηροὶ τοὺς φρονίμους οὐ λανθάνουσι",
       type: ["princ","Principal"],
+      fixat: "Λανθάνω + acusatiu: «passar desapercebut <b>a</b> algú».",
       rows: [
         ["οὕτως","adverbi","—","CC de manera","així"],
         ["καὶ","adverbi","—","Adverbi («també»)","també"],
@@ -204,6 +213,7 @@ registraText({
     {
       txt: "κἂν χρηστότητα ὑποκρίνωνται",
       type: ["sub","Sub. concessiva"],
+      fixat: "Κἄν és καί + ἐάν: «encara que».",
       rows: [
         ["κἂν","crasi de καὶ ἐάν (+ subj.)","—","Nexe","encara que"],
         ["χρηστότητα","Ac. sg. (3a decl.)","Ac. sg. f.","CD","bondat"],

@@ -60,6 +60,7 @@ registraText({
     {
       txt: "Λύκος ποτὲ … ἐκόμιζεν εἰς κοίτην",
       type: ["princ","Principal"],
+      fixat: "Ἐκόμιζεν és imperfet: «portava». El seu CD, πρόβατον, és a la frase del participi.",
       rows: [
         ["Λύκος","Nom. sg. (2a decl.)","Nom. sg. m.","Subjecte","llop"],
         ["ποτὲ","adverbi (enclític)","—","CC de temps","una vegada"],
@@ -73,6 +74,7 @@ registraText({
     {
       txt: "ἄρας πρόβατον ἐκ ποίμνης",
       type: ["part","Participi concertat"],
+      fixat: "Ἄρας és l'aorist d'αἴρω: la σ ha caigut. «Havent agafat».",
       rows: [
         ["ἄρας","Nom. sg. m. (participi aorist actiu d'αἴρω)","Nom. sg. m.","Participi concertat amb Λύκος","havent agafat","g-partgr",{parts:[["ἄρ","arrel","arrel (ἀρ-)"],["ας","temps","aorist sigmàtic (la σ ha caigut)"]]}],
         ["πρόβατον","Nom. / Ac. / Voc. sg. (2a decl.)","Ac. sg. n.","CD","ovella"],
@@ -85,6 +87,7 @@ registraText({
     {
       txt: "Λέων δὲ … ἀφεῖλε τὸ πρόβατον",
       type: ["princ","Principal"],
+      fixat: "Ἀφεῖλε és l'aorist d'ἀφαιρέω, fet amb una altra arrel: busca'l per ἀφαιρέω.",
       rows: [
         ["Λέων","Nom. sg. (3a decl.)","Nom. sg. m.","Subjecte","lleó"],
         ["δὲ","partícula","—","Nexe","i"],
@@ -98,6 +101,7 @@ registraText({
     {
       txt: "αὐτῷ συναντήσας",
       type: ["part","Participi concertat"],
+      fixat: "Συναντάω porta datiu: «trobar-se amb algú». Αὐτῷ és el llop.",
       rows: [
         ["αὐτῷ","Dat. sg. m. / n. (αὐτός, -ή, -ό)","Dat. sg. m.","Complement de συναντήσας","amb ell"],
         ["συναντήσας","Nom. sg. m. (participi aorist actiu de συναντάω)","Nom. sg. m.","Participi concertat amb Λέων","havent-se trobat","g-partgr",{parts:[["συν","preverbi","","σύν, «amb»"],["αντή","arrel","arrel allargada"],["σ","temps","aorist"],["ας","desinència","participi nom. sg. m."]]}]
@@ -108,6 +112,7 @@ registraText({
     {
       txt: "Ὁ δὲ … εἶπεν",
       type: ["princ","Principal"],
+      fixat: "Ὁ δέ a principi d'oració: «i ell». Canvia qui parla.",
       rows: [
         ["Ὁ","Nom. sg. m. (article amb valor de pronom)","Nom. sg. m.","Subjecte","ell"],
         ["δὲ","partícula","—","Nexe","i"],
@@ -119,6 +124,7 @@ registraText({
     {
       txt: "πόρρωθεν σταθεὶς",
       type: ["part","Participi concertat"],
+      fixat: "Σταθείς és d'ἵστημι en passiva: «aturar-se».",
       rows: [
         ["πόρρωθεν","adverbi de lloc","—","CC de lloc","de lluny"],
         ["σταθεὶς","Nom. sg. m. (participi aorist passiu d'ἵστημι)","Nom. sg. m.","Participi concertat amb ὁ","havent-se aturat","g-partgr",{veu:"mitjana",veuNota:"la forma és d'aorist passiu (amb -θη-, aquí -θει-), però el sentit no és passiu: «aturar-se», «quedar-se dret».",parts:[["στα","arrel","arrel breu (στα-)"],["θ","temps","aorist passiu (-θη-)"],["εὶς","desinència","participi nom. sg. m."]]}]
@@ -129,6 +135,7 @@ registraText({
     {
       txt: "Ἀδίκως ἀφείλου τὸ ἐμόν",
       type: ["princ","Principal (estil directe)"],
+      fixat: "Ἀφείλου és 2a persona: el llop parla al lleó, «m'has pres».",
       rows: [
         ["Ἀδίκως","adverbi (d'ἄδικος, «injust»)","—","CC de manera","injustament"],
         ["ἀφείλου","2a sg. aorist ind. mitjà (ἀφαιρέω)","","Verb","vas prendre","",{veu:"mitjana",parts:[["ἀφ","preverbi","","ἀπό, «des de»"],["είλ","arrel","augment + arrel d'aorist (ἑλ-)"],["ου","desinència","2a sg. mitjana (ε + σο)"]]}],
@@ -162,6 +169,7 @@ registraText({
     {
       txt: "Σοὶ γὰρ δικαίως ὑπὸ φίλου ἐδόθη;",
       type: ["princ","Principal (estil directe, interrogativa)"],
+      fixat: "El signe ; és l'interrogant grec: és una pregunta.",
       rows: [
         ["Σοὶ","Dat. sg. (pronom personal de 2a pers.)","Dat. sg.","CI","a tu"],
         ["γὰρ","partícula","—","Reforç de la pregunta","doncs"],

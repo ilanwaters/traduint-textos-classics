@@ -40,6 +40,7 @@ registraText({
     {
       txt: "Μίνως Δαίδαλον ἐν τῷ λαβυρίνθῳ μετὰ τοῦ παιδὸς Ἰκάρου καθεῖρξεν",
       type: ["princ","Principal"],
+      fixat: "Μετά amb genitiu és «amb»; amb acusatiu seria «després de».",
       rows: [
         ["Μίνως","Nom. sg. (3a decl.)","Nom. sg. m.","Subjecte","Minos","c-minos"],
         ["Δαίδαλον","Ac. sg. (2a decl.)","Ac. sg. m.","CD","Dèdal","c-dedal"],
@@ -58,6 +59,7 @@ registraText({
     {
       txt: "Δαίδαλος δὲ … ἐνετείλατο αὐτῷ",
       type: ["princ","Principal"],
+      fixat: "Αὐτῷ és Ícar, a qui dona l'ordre. L'ordre mateixa ve després, en infinitiu.",
       rows: [
         ["Δαίδαλος","Nom. sg. (2a decl.)","Nom. sg. m.","Subjecte","Dèdal","c-dedal"],
         ["δὲ","partícula","—","Nexe","aleshores"],
@@ -70,6 +72,7 @@ registraText({
     {
       txt: "πτερὰ ἑαυτῷ καὶ τῷ παιδὶ κατασκευάσας",
       type: ["part","Participi concertat"],
+      fixat: "Ἑαυτῷ és reflexiu: Dèdal fa les ales «per a si mateix».",
       rows: [
         ["πτερὰ","Nom. / Ac. pl. n. (2a decl.)","Ac. pl. n.","CD","ales"],
         ["ἑαυτῷ","Dat. sg. m. (reflexiu)","Dat. sg. m.","CI (datiu d'interès) →","per a si mateix"],
@@ -84,6 +87,7 @@ registraText({
     {
       txt: "ἀναπτάντι",
       type: ["part","Participi concertat"],
+      fixat: "Ἀναπτάντι va en datiu: no concorda amb Dèdal, sinó amb αὐτῷ, Ícar. Mira sempre el cas del participi.",
       rows: [
         ["ἀναπτάντι","Dat. sg. m. / n. (participi aorist actiu d'ἀναπέτομαι)","Dat. sg. m.","Participi concertat amb αὐτῷ","havent alçat el vol","g-partgr"]
       ],
@@ -93,6 +97,7 @@ registraText({
     {
       txt: "μήτε εἰς ὕψος πέτεσθαι, μήτε ἐγγὺς θαλάσσης",
       type: ["sub","Completiva d'infinitiu"],
+      fixat: "La negació és μή, no οὐ, perquè és una ordre: «que no volés».",
       rows: [
         ["μήτε","conjunció negativa","—","Nexe (μήτε … μήτε)","ni"],
         ["εἰς","preposició + ac.","—","CC de direcció →","cap a"],
@@ -108,6 +113,7 @@ registraText({
     {
       txt: "Ἴκαρος δὲ … ἀεὶ ὑψηλότερον ἐπέτετο",
       type: ["princ","Principal"],
+      fixat: "Ὑψηλότερον és un comparatiu que fa d'adverbi: «més amunt».",
       rows: [
         ["Ἴκαρος","Nom. sg. (2a decl.)","Nom. sg. m.","Subjecte","Ícar","c-icar"],
         ["δὲ","partícula","—","Nexe","però"],
@@ -121,6 +127,7 @@ registraText({
     {
       txt: "ἀμελήσας τῶν τοῦ πατρὸς ἐντολῶν",
       type: ["part","Participi concertat"],
+      fixat: "Ἀμελέω porta genitiu: «no fer cas <b>de</b>».",
       rows: [
         ["ἀμελήσας","Nom. sg. m. (participi aorist actiu d'ἀμελέω)","Nom. sg. m.","Participi concertat amb Ἴκαρος","no havent fet cas","g-partgr"],
         ["τῶν","Gen. pl. (article)","Gen. pl. f.","Complement d'ἀμελήσας (genitiu) →","les"],
@@ -143,6 +150,7 @@ registraText({
     {
       txt: "Ἴκαρος … ἀπέθανε",
       type: ["princ","Principal"],
+      fixat: "A ἀπέθανε, l'augment va entre el preverbi i l'arrel: ἀπ-έ-θανε.",
       rows: [
         ["Ἴκαρος","Nom. sg. (2a decl.)","Nom. sg. m.","Subjecte","Ícar","c-icar"],
         ["ἀπέθανε","3a sg. aorist ind. actiu (ἀποθνῄσκω)","","Verb","va morir","",{parts:[["ἀπ","preverbi","","ἀπό, «des de»"],["έ","augment"],["θαν","arrel","arrel d'aorist"],["ε","vocal temàtica"]]}]
@@ -153,6 +161,7 @@ registraText({
     {
       txt: "τακείσης δὲ τῆς κόλλης ὑπὸ τοῦ ἡλίου",
       type: ["part","Genitiu absolut"],
+      fixat: "Nom i participi en genitiu, sense dependre de res: genitiu absolut, com l'ablatiu absolut del llatí.",
       rows: [
         ["τακείσης","Gen. sg. f. (participi aorist passiu de τήκω)","Gen. sg. f.","Participi del genitiu absolut","havent estat fosa","g-genabs",{veu:"passiva-aorist"}],
         ["δὲ","partícula","—","Nexe","i"],
@@ -168,6 +177,7 @@ registraText({
     {
       txt: "πεσὼν εἰς τὴν θάλασσαν",
       type: ["part","Participi concertat"],
+      fixat: "Πεσών és anterior: primer cau, després mor.",
       rows: [
         ["πεσὼν","Nom. sg. m. (participi aorist actiu de πίπτω)","Nom. sg. m.","Participi concertat amb Ἴκαρος","havent caigut","g-partgr"],
         ["εἰς","preposició + ac.","—","CC de direcció →","a"],

@@ -57,6 +57,7 @@ registraText({
     {
       txt: "[Αἱ Σειρῆνες] εἶχον δὲ ἀπὸ τῶν μηρῶν ὀρνίθων μορφάς",
       type: ["princ","Principal"],
+      fixat: "Εἶχον pot ser «jo tenia» o «ells tenien»: el subjecte, plural, ho decideix.",
       rows: [
         ["[Αἱ","Nom. pl. f. (article)","Nom. pl. f.","Subjecte →","les"],
         ["Σειρῆνες]","Nom. / Voc. pl. (3a decl.)","Nom. pl. f.","","sirenes"],
@@ -74,6 +75,7 @@ registraText({
     {
       txt: "Ὀδυσσεύς … τῶν μὲν ἑταίρων τὰ ὦτα ἔβυσε κηρῷ",
       type: ["princ","Principal"],
+      fixat: "El subjecte i el verb queden molt lluny: entremig hi ha un participi, un infinitiu i un genitiu absolut.",
       rows: [
         ["Ὀδυσσεύς","Nom. sg. (3a decl.)","Nom. sg. m.","Subjecte","Odisseu"],
         ["τῶν","Gen. pl. (article)","Gen. pl. m.","CN →","els"],
@@ -90,6 +92,7 @@ registraText({
     {
       txt: "ταύτας παραπλέων",
       type: ["part","Participi concertat"],
+      fixat: "Παραπλέω porta acusatiu: ταύτας són les sirenes.",
       rows: [
         ["ταύτας","Ac. pl. f. (οὗτος, αὕτη, τοῦτο)","Ac. pl. f.","CD","aquestes"],
         ["παραπλέων","Nom. sg. m. (participi present actiu de παραπλέω)","Nom. sg. m.","Participi concertat amb Ὀδυσσεύς","navegant pel costat de","g-partgr",{parts:[["παρα","preverbi","","παρά, «al costat»"],["πλέ","arrel"],["ων","desinència","participi nom. sg. m."]]}]
@@ -100,6 +103,7 @@ registraText({
     {
       txt: "βουλόμενος",
       type: ["part","Participi concertat"],
+      fixat: "Βούλομαι és deponent: forma mitjana, sentit actiu, «volent».",
       rows: [
         ["βουλόμενος","Nom. sg. m. (participi present mitjà de βούλομαι)","Nom. sg. m.","Participi concertat amb Ὀδυσσεύς","volent","g-partgr",{veu:"deponent",parts:[["βουλ","arrel"],["ό","vocal temàtica"],["μενος","desinència","participi mitjà nom. sg. m."]]}]
       ],
@@ -109,6 +113,7 @@ registraText({
     {
       txt: "τῆς ᾠδῆς … ὑπακοῦσαι",
       type: ["sub","Completiva d'infinitiu"],
+      fixat: "Ὑπακούω porta genitiu: τῆς ᾠδῆς és el que vol escoltar.",
       rows: [
         ["τῆς","Gen. sg. f. (article)","Gen. sg. f.","CD →","el"],
         ["ᾠδῆς","Gen. sg. (1a decl.)","Gen. sg. f.","","cant"],
@@ -120,6 +125,7 @@ registraText({
     {
       txt: "Κίρκης ὑποθεμένης",
       type: ["part","Genitiu absolut"],
+      fixat: "Circe no fa res a la frase principal: nom i participi en genitiu, sols, són un genitiu absolut.",
       rows: [
         ["Κίρκης","Gen. sg. (1a decl.)","Gen. sg. f.","Subjecte del genitiu absolut","Circe"],
         ["ὑποθεμένης","Gen. sg. f. (participi aorist mitjà d'ὑποτίθημι)","Gen. sg. f.","Participi del genitiu absolut","havent aconsellat","g-genabs",{veu:"mitjana",parts:[["ὑπο","preverbi","","ὑπό, «sota»"],["θε","arrel","arrel breu (θε-)"],["μένης","desinència","participi mitjà gen. sg. f."]]}]
@@ -130,6 +136,7 @@ registraText({
     {
       txt: "δὲ ἐκέλευσε",
       type: ["princ","Coordinada"],
+      fixat: "Δέ fa parella amb el μέν d'abans: Odisseu fa dues coses.",
       rows: [
         ["δὲ","partícula","—","Nexe (correlació amb μέν)","de l'altra","g-mende"],
         ["ἐκέλευσε","3a sg. aorist ind. actiu (κελεύω)","","Verb","va ordenar","",{parts:[["ἐ","augment"],["κέλευ","arrel"],["σ","temps","aorist"],["ε","desinència","3a sg."]]}]
@@ -140,6 +147,7 @@ registraText({
     {
       txt: "ἑαυτὸν … προσδεθῆναι τῷ ἱστῷ",
       type: ["sub","Completiva d'infinitiu"],
+      fixat: "L'infinitiu porta el subjecte en acusatiu, ἑαυτόν: «que ell mateix fos lligat».",
       rows: [
         ["ἑαυτὸν","Ac. sg. m. (reflexiu ἑαυτοῦ)","Ac. sg. m.","Subjecte de l'infinitiu","a si mateix"],
         ["προσδεθῆναι","infinitiu aorist passiu (προσδέω)","","Verb (infinitiu)","ser lligat","g-infcomp",{veu:"passiva-aorist",parts:[["προσ","preverbi","","πρός, «cap a, al costat de»"],["δε","arrel"],["θῆ","temps","aorist passiu"],["ναι","desinència","infinitiu"]]}],

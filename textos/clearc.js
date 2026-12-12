@@ -72,6 +72,7 @@ registraText({
     {
       txt: "Κλέαρχος μὲν μάλιστα φιλοπόλεμος ἦν",
       type: ["princ","Principal"],
+      fixat: "Μέν anuncia que vindrà una segona part, amb δέ: «d'una banda… de l'altra».",
       rows: [
         ["Κλέαρχος","Nom. sg. (2a decl.)","Nom. sg.","Subjecte","Clearc","c-clearc"],
         ["μὲν","partícula","—","Correlació amb δέ","d'una banda","g-mende"],
@@ -85,6 +86,7 @@ registraText({
     {
       txt: "φρόνιμος δὲ ἐγίγνετο καὶ ἐν τοῖς δεινοῖς",
       type: ["princ","Principal"],
+      fixat: "Aquí καί no és «i»: vol dir «fins i tot». I γίγνομαι fa de verb copulatiu: «es feia prudent».",
       rows: [
         ["φρόνιμος","Nom. sg. m. / f.","Nom. sg. m.","Atribut","prudent"],
         ["δὲ","partícula","—","Nexe (correlació amb μέν)","de l'altra","g-mende"],
@@ -100,6 +102,7 @@ registraText({
     {
       txt: "φιλοκίνδυνος ὤν τε",
       type: ["part","Participi concertat"],
+      fixat: "Ὤν és el participi d'εἰμί, «essent», i va amb Clearc.",
       rows: [
         ["φιλοκίνδυνος","Nom. sg. m. / f.","Nom. sg. m.","Atribut del participi","amant del perill"],
         ["ὤν","Nom. sg. m. (participi present d'εἰμί)","Nom. sg. m.","Participi concertat amb el subjecte","essent","g-partgr"],
@@ -111,6 +114,7 @@ registraText({
     {
       txt: "καὶ ἡμέρας καὶ νυκτὸς ἄγων τοὺς στρατιώτας ἐπὶ τοὺς πολεμίους",
       type: ["part","Participi concertat"],
+      fixat: "Ἡμέρας no és acusatiu plural: va amb νυκτός, que és genitiu. «De dia i de nit».",
       rows: [
         ["καὶ","conjunció","—","Nexe (correlació amb τε)","i"],
         ["ἡμέρας","Gen. sg. / Ac. pl. (1a decl.)","Gen. sg.","CC de temps (genitiu de temps) →","de dia","g-gentemps"],
@@ -129,6 +133,7 @@ registraText({
     {
       txt: "ἀρχικὸς δ᾽ ἐνομίζετο",
       type: ["princ","Principal"],
+      fixat: "Νομίζομαι, «ser considerat», porta un nominatiu, com «ser»: ἀρχικός, «apte per manar».",
       rows: [
         ["ἀρχικὸς","Nom. sg. m.","Nom. sg. m.","Predicatiu del subjecte","apte per manar"],
         ["δ᾽","partícula (δέ elidit)","—","Nexe","i","g-mende"],
@@ -140,6 +145,7 @@ registraText({
     {
       txt: "φροντίζων πάντων τῶν ἐπιτηδείων τῇ ἑαυτοῦ στρατιᾷ",
       type: ["part","Participi concertat"],
+      fixat: "Φροντίζω porta genitiu: «preocupar-se <b>de</b>».",
       rows: [
         ["φροντίζων","Nom. sg. m. (participi present actiu)","Nom. sg. m.","Participi concertat amb el subjecte","preocupant-se","g-partgr"],
         ["πάντων","Gen. pl. m. / n.","Gen. pl. n.","Complement de φροντίζων (genitiu) →","de totes"],

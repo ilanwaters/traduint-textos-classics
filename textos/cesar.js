@@ -66,6 +66,7 @@ registraText({
     {
       txt: "Secutae sunt continuos complures dies tempestates",
       type: ["princ","Principal"],
+      fixat: "<i>Secutae sunt</i> sembla una passiva, però <i>sequor</i> és deponent: «van seguir». I el subjecte, <i>tempestates</i>, és al final.",
       rows: [
         ["Secutae sunt","3a pl. perfet ind. (sequor, deponent)","","Verb","van seguir","g-deponent"],
         ["continuos","Ac. pl. m.","Ac. pl. m.","CC de temps (ac. d'extensió) →","seguits","g-acext"],
@@ -79,6 +80,7 @@ registraText({
     {
       txt: "quae et nostros in castris continerent",
       type: ["sub","Sub. de relatiu (consecutiva)"],
+      fixat: "<i>Quae</i> va amb <i>tempestates</i>, i el verb és en subjuntiu: la relativa diu la conseqüència, «uns temporals que retenien…».",
       rows: [
         ["quae","Nom. sg. f. / Nom. pl. f. / Nom. / Ac. pl. n.","Nom. pl. f.","Subjecte","els quals","g-relsubj"],
         ["et","conjunció","—","Nexe (et … et)","tant"],
@@ -93,6 +95,7 @@ registraText({
     {
       txt: "et hostem a pugna prohiberent",
       type: ["sub","Sub. de relatiu (coordinada)"],
+      fixat: "<i>Pugna</i> sembla un nominatiu, però va amb <i>a</i>: és ablatiu. <i>Prohibere aliquem a re</i>, «apartar algú d'una cosa».",
       rows: [
         ["et","conjunció","—","Nexe (correlació amb et)","com"],
         ["hostem","Ac. sg.","Ac. sg. m.","CD","l'enemic"],
@@ -106,6 +109,7 @@ registraText({
     {
       txt: "Interim barbari nuntios in omnes partes dimiserunt",
       type: ["princ","Principal"],
+      fixat: "<i>Barbari</i> podria ser genitiu singular, però el verb és plural: és el subjecte, «els bàrbars».",
       rows: [
         ["Interim","adverbi","—","CC de temps","mentrestant"],
         ["barbari","Gen. sg. / Nom. / Voc. pl.","Nom. pl. m.","Subjecte","els bàrbars","c-britania"],
@@ -121,6 +125,7 @@ registraText({
     {
       txt: "paucitatemque nostrorum militum suis praedicaverunt",
       type: ["princ","Coordinada"],
+      fixat: "<i>-que</i>, enganxat a <i>paucitatem</i>, és «i» davant de la paraula. I <i>praedico, -are</i> és «proclamar», no «predir».",
       rows: [
         ["paucitatemque","Ac. sg. (+ -que)","Ac. sg. f.","CD","i el petit nombre","g-que"],
         ["nostrorum","Gen. pl. m. / n.","Gen. pl. m.","CN de paucitatem →","nostres"],

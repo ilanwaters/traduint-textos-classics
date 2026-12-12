@@ -54,6 +54,7 @@ registraText({
     {
       txt: "Huic Titus filius successit",
       type: ["princ","Principal"],
+      fixat: "<i>Huic</i> no és el subjecte: és datiu, perquè <i>succedo</i> porta datiu. «El va succeir», literalment «va succeir <b>a</b> aquest».",
       rows: [
         ["Huic","Dat. sg. m. / f. / n.","Dat. sg. m.","Complement de successit","a aquest"],
         ["Titus","Nom. sg.","Nom. sg.","Subjecte","Tit","c-tit"],
@@ -66,6 +67,7 @@ registraText({
     {
       txt: "qui et ipse Vespasianus est dictus",
       type: ["sub","Subordinada de relatiu"],
+      fixat: "Aquí <i>et</i> no uneix res: vol dir «també». I <i>dicor</i> porta un nominatiu: «va ser anomenat Vespasià».",
       rows: [
         ["qui","Nom. sg. m. / Nom. pl. m.","Nom. sg. m.","Subjecte","el qual","g-relatiu"],
         ["et","adverbi","—","Modifica ipse","també"],
@@ -79,6 +81,7 @@ registraText({
     {
       txt: "vir omnium virtutum genere mirabilis adeo",
       type: ["princ","Principal (verb sobreentès)"],
+      fixat: "No hi ha verb: s'hi sobreentén <i>fuit</i>, «va ser». I <i>adeo</i>, «tant», anuncia l'<i>ut</i> de la frase següent.",
       rows: [
         ["vir","Nom. / Voc. sg.","Nom. sg. m.","Aposició de Titus","un home"],
         ["omnium","Gen. pl.","Gen. pl. f.","CN de genere →","de totes"],
@@ -93,6 +96,7 @@ registraText({
     {
       txt: "ut «amor et deliciae humani generis» diceretur",
       type: ["sub","Sub. consecutiva"],
+      fixat: "<i>Ut</i> + subjuntiu després d'<i>adeo</i> («tant») és una consecutiva: «tant… que l'anomenaven».",
       rows: [
         ["ut","conjunció","—","Nexe (consecutiu)","que","g-consec"],
         ["amor","Nom. sg.","Nom. sg. m.","Predicatiu del subjecte →","amor"],
@@ -108,6 +112,7 @@ registraText({
     {
       txt: "facundissimus, bellicosissimus, moderatissimus [fuit]",
       type: ["princ","Principal"],
+      fixat: "Tres superlatius en <i>-issimus</i>: «molt eloqüent, molt bel·licós, molt moderat».",
       rows: [
         ["facundissimus","Nom. sg. m. (superlatiu)","Nom. sg. m.","Atribut →","molt eloqüent","g-superl"],
         ["bellicosissimus","Nom. sg. m. (superlatiu)","Nom. sg. m.","","molt bel·licós","g-superl"],
@@ -120,6 +125,7 @@ registraText({
     {
       txt: "Causas Latine egit",
       type: ["princ","Principal"],
+      fixat: "<i>Latine</i> és un adverbi, «en llatí». I <i>egit</i> és el perfet d'<i>ago</i>: l'arrel canvia.",
       rows: [["Causas","Ac. pl.","Ac. pl. f.","CD","causes"],["Latine","adverbi","—","CC de manera","en llatí"],["egit","3a sg. perfet ind. actiu (ago)","","Verb","va portar","",{parts:[["eg","arrel","arrel de perfet"],["it","desinència","3a sg. perfet"]]}]],
       notes: ["Causas agere és una expressió del dret: «pledejar», «defensar causes als tribunals».","Latine és un adverbi, no un adjectiu: «en llatí».","Egit és el perfet d'ago (egi): compte, l'arrel canvia.","Causas: aquí, causes judicials (judicis)."],
       tr: ["Causes en llatí va portar","Va portar causes en llatí","Va pledejar en llatí"]
@@ -127,6 +133,7 @@ registraText({
     {
       txt: "poemata et tragoedias Graece composuit",
       type: ["princ","Coordinada (asíndeton)"],
+      fixat: "No hi ha cap conjunció entre les dues oracions (asíndeton): en català hi posem «i».",
       rows: [
         ["poemata","Nom. / Ac. pl. n.","Ac. pl. n.","CD →","poemes"],
         ["et","conjunció","—","","i"],

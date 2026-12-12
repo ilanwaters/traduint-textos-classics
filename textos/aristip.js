@@ -53,6 +53,7 @@ registraText({
     {
       txt: "Ἀρίστιππος ὁ φιλόσοφος … ἔφη",
       type: ["princ","Principal"],
+      fixat: "Entre el subjecte, Ἀρίστιππος, i el verb, ἔφη, hi ha tota la pregunta de Dionís: el verb principal arriba al final.",
       rows: [
         ["Ἀρίστιππος","Nom. sg. (2a decl.)","Nom. sg. m.","Subjecte","Aristip","c-aristip"],
         ["ὁ","Nom. sg. m. (article)","Nom. sg. m.","Aposició de Ἀρίστιππος","el"],
@@ -65,6 +66,7 @@ registraText({
     {
       txt: "ἐρωτηθεὶς ὑπὸ Διονυσίου",
       type: ["part","Participi concertat"],
+      fixat: "Ἐρωτηθείς és passiu: Aristip és qui és preguntat, «per Dionís» (ὑπό + genitiu).",
       rows: [
         ["ἐρωτηθεὶς","Nom. sg. m. (participi aorist passiu d'ἐρωτάω)","Nom. sg. m.","Participi concertat amb Ἀρίστιππος","preguntat","g-partgr",{veu:"passiva-aorist"}],
         ["ὑπὸ","preposició + gen.","—","Complement agent →","per"],
@@ -76,6 +78,7 @@ registraText({
     {
       txt: "διὰ τί οἱ μὲν φιλόσοφοι ἐπὶ τὰς τῶν πλουσίων θύρας ἔρχονται",
       type: ["sub","Sub. interrogativa indirecta"],
+      fixat: "Θύρας podria ser genitiu singular, però l'article τάς diu que és acusatiu plural: «les portes».",
       rows: [
         ["διὰ","preposició + ac.","—","CC de causa →","per"],
         ["τί","Nom. / Ac. sg. n. (interrogatiu τίς, τί)","Ac. sg. n.","","què"],
@@ -95,6 +98,7 @@ registraText({
     {
       txt: "οἱ δὲ πλούσιοι ἐπὶ τὰς τῶν φιλοσόφων οὐκ ἔρχονται",
       type: ["sub","Sub. interrogativa indirecta (coordinada)"],
+      fixat: "Τάς no porta nom: s'hi sobreentén θύρας, «les (portes) dels filòsofs».",
       rows: [
         ["οἱ","Nom. pl. m. (article)","Nom. pl. m.","Subjecte →","els"],
         ["δὲ","partícula","—","","d'altra banda"],
@@ -112,6 +116,7 @@ registraText({
     {
       txt: "διότι οἱ μὲν ἴσασιν ταῦτα",
       type: ["sub","Sub. causal"],
+      fixat: "Οἱ μέν … οἱ δέ: «els uns… els altres». L'article fa de pronom.",
       rows: [
         ["διότι","conjunció causal","—","Nexe","perquè"],
         ["οἱ","Nom. pl. m. (article amb valor de pronom)","Nom. pl. m.","Subjecte","els uns"],
@@ -125,6 +130,7 @@ registraText({
     {
       txt: "ὧν δέονται",
       type: ["sub","Subordinada de relatiu"],
+      fixat: "Ὧν va en genitiu perquè δέομαι porta genitiu, encara que en català diem «el que necessiten».",
       rows: [
         ["ὧν","Gen. pl. (relatiu ὅς, ἥ, ὅ)","Gen. pl. n.","Complement de δέονται (genitiu)","de les quals"],
         ["δέονται","3a pl. present ind. mitjà (δέω, δέομαι)","","Verb","necessiten","",{veu:"deponent",parts:[["δέ","arrel"],["ο","vocal temàtica"],["νται","desinència","3a pl. mitjana"]]}]

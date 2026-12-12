@@ -55,6 +55,7 @@ registraText({
     {
       txt: "Tunc Daedalus Minotauro labyrinthum inextricabili exitu fecit",
       type: ["princ","Principal"],
+      fixat: "<i>Minotauro</i> no és ablatiu, sinó datiu: «<b>per al</b> Minotaure». I <i>inextricabili exitu</i>, en ablatiu, descriu el laberint: «de sortida impossible».",
       rows: [
         ["Tunc","adverbi (no es declina)","—","CC de temps","aleshores"],
         ["Daedalus","Nom. sg.","Nom. sg.","Subjecte","Dèdal","c-dedal"],
@@ -70,6 +71,7 @@ registraText({
     {
       txt: "in quo est conclusus",
       type: ["sub","Subordinada de relatiu"],
+      fixat: "<i>Est conclusus</i> és un sol verb: no tradueixis <i>est</i> per «és». És una passiva, «va ser tancat».",
       rows: [
         ["in","preposició + abl.","—","CC de lloc on →","en","g-relatiu"],
         ["quo","Abl. sg. m. / n.","Abl. sg. m.","","el qual (el laberint)","g-relatiu"],
@@ -81,6 +83,7 @@ registraText({
     {
       txt: "re cognitā",
       type: ["part","Ablatiu absolut"],
+      fixat: "Nom i participi en ablatiu, sols entre comes: ablatiu absolut. «Un cop conegut el fet».",
       rows: [
         ["re","Abl. sg. (5a decl.)","Abl. sg.","Subjecte de l'ablatiu absolut","el fet","g-decl5"],
         ["cognitā","Abl. sg. f. (la ā ho marca; sense la vocal llarga podria ser Nom. sg. f. o Nom./Ac. pl. n.)","Abl. sg. f.","Participi (predicat)","conegut","g-ablabs"]
@@ -91,6 +94,7 @@ registraText({
     {
       txt: "Minos Daedalum in custodiam coniecit",
       type: ["princ","Principal"],
+      fixat: "<i>In</i> amb acusatiu (<i>in custodiam</i>) diu cap a on: «a la presó». Compara-ho amb <i>in quo</i>, amb ablatiu, que diu on.",
       rows: [
         ["Minos","Nom. sg. (3a decl., nom grec)","Nom. sg.","Subjecte","Minos","c-minos"],
         ["Daedalum","Ac. sg.","Ac. sg.","CD","Dèdal","c-dedal"],
@@ -104,6 +108,7 @@ registraText({
     {
       txt: "Itaque Daedalus pennas sibi et Icaro filio suo fecit",
       type: ["princ","Principal"],
+      fixat: "<i>Sibi</i> i <i>Icaro</i> van en datiu perquè els uneix <i>et</i>: «per a ell i per al seu fill Ícar».",
       rows: [
         ["Itaque","conjunció","—","Nexe (conclusiu)","per tant"],
         ["Daedalus","Nom. sg.","Nom. sg.","Subjecte","Dèdal","c-dedal"],
@@ -121,6 +126,7 @@ registraText({
     {
       txt: "et inde avolarunt",
       type: ["princ","Coordinada"],
+      fixat: "<i>Avolarunt</i> és la forma curta d'<i>avolaverunt</i>: «van fugir volant». El subjecte, plural, són Dèdal i Ícar.",
       rows: [
         ["et","conjunció","—","Nexe (copulatiu)","i"],
         ["inde","adverbi","—","CC de lloc (d'on)","d'allà"],
@@ -132,6 +138,7 @@ registraText({
     {
       txt: "altius volans",
       type: ["part","Participi concertat"],
+      fixat: "<i>Volans</i> no és un verb conjugat: és un participi que va amb <i>Icarus</i>, «volant».",
       rows: [["altius","adverbi comparatiu (d'alte)","—","CC de lloc","més amunt"],["volans","Nom. sg. m. / f. / n. (o Ac. sg. n.)","Nom. sg. m.","Participi concertat amb Icarus","volant","g-partconc"]],
       notes: ["Volans concorda amb Icarus (Nom. sg. m.): és un participi concertat.","Es pot traduir amb un gerundi o amb una subordinada: «com que volava»."],
       tr: ["més amunt volant","volant més amunt","com que volava massa amunt"]
@@ -139,6 +146,7 @@ registraText({
     {
       txt: "a sole cerā calefactā",
       type: ["part","Ablatiu absolut"],
+      fixat: "<i>A sole</i> no és «des del sol»: amb un participi passiu, <i>a</i> + ablatiu és el complement agent, «<b>pel</b> sol».",
       rows: [
         ["a","preposició + abl.","—","Complement agent →","per"],
         ["sole","Abl. sg.","Abl. sg.","","el sol"],
@@ -151,6 +159,7 @@ registraText({
     {
       txt: "Icarus decidit in mare",
       type: ["princ","Principal"],
+      fixat: "<i>Mare</i> acaba en <i>-e</i>, però és acusatiu: va amb <i>in</i> de direcció, «cau <b>al</b> mar».",
       rows: [
         ["Icarus","Nom. sg.","Nom. sg.","Subjecte","Ícar","c-icar"],
         ["decidit","3a sg. ind. actiu: present (dēcĭdit) o perfet (dēcīdit)","","Verb","va caure","g-compostos",{parts:[["de","preverbi","","de, «avall»"],["cid","arrel"],["it","desinència","3a sg."]]}],

@@ -62,6 +62,7 @@ registraText({
     {
       txt: "Interea in Italia consul Fabius Maximus Tarentum recepit",
       type: ["princ","Principal"],
+      fixat: "Amb <i>in</i>, <i>Italia</i> és ablatiu: «a Itàlia». I <i>consul</i> és aposició de <i>Fabius Maximus</i>.",
       rows: [
         ["Interea","adverbi","—","CC de temps","mentrestant"],
         ["in","preposició + abl.","—","CC de lloc (on) →","a"],
@@ -78,6 +79,7 @@ registraText({
     {
       txt: "Ibi etiam Carthalonem, ducem Hannibalis, occidit",
       type: ["princ","Principal"],
+      fixat: "<i>Ducem Hannibalis</i> és aposició de <i>Carthalonem</i>: va en el mateix cas, acusatiu.",
       rows: [
         ["Ibi","adverbi","—","CC de lloc","allà"],
         ["etiam","adverbi","—","Adverbi","també"],
@@ -92,6 +94,7 @@ registraText({
     {
       txt: "XXV milia hominum captiuorum uendidit",
       type: ["princ","Coordinada (asíndeton)"],
+      fixat: "<i>Milia</i> porta genitiu: «milers <b>d'</b>homes». I no confonguis <i>uendo</i> («vendre») amb <i>uenio</i> («venir»).",
       rows: [
         ["XXV","numeral (indeclinable)","—","CD →","vint-i-cinc"],
         ["milia","Nom. / Ac. pl. n.","Ac. pl. n.","","milers"],
@@ -105,6 +108,7 @@ registraText({
     {
       txt: "praedam militibus dispertiuit",
       type: ["princ","Coordinada (asíndeton)"],
+      fixat: "<i>Militibus</i> podria ser ablatiu, però amb «repartir» és datiu: «<b>als</b> soldats».",
       rows: [
         ["praedam","Ac. sg.","Ac. sg. f.","CD","el botí"],
         ["militibus","Dat. / Abl. pl.","Dat. pl. m.","CI","als soldats"],
@@ -116,6 +120,7 @@ registraText({
     {
       txt: "pecuniam hominum uenditorum ad fiscum rettulit",
       type: ["princ","Coordinada (asíndeton)"],
+      fixat: "<i>Rettulit</i> és el perfet de <i>refero</i>: busca'l per <i>refero</i>. I <i>uenditorum</i> és «venuts», no «que venien».",
       rows: [
         ["pecuniam","Ac. sg.","Ac. sg. f.","CD","els diners"],
         ["hominum","Gen. pl.","Gen. pl. m.","CN de pecuniam →","dels homes"],
@@ -130,6 +135,7 @@ registraText({
     {
       txt: "Tum multae ciuitates Romanorum … rursus se Fabio Maximo dediderunt",
       type: ["princ","Principal"],
+      fixat: "La relativa queda al mig de l'oració. Treu-la i llegeix seguit: <i>Tum multae ciuitates … rursus se Fabio Maximo dediderunt</i>.",
       rows: [
         ["Tum","adverbi","—","CC de temps","aleshores"],
         ["multae","Gen. / Dat. sg. / Nom. pl. f.","Nom. pl. f.","Subjecte →","moltes"],
@@ -147,6 +153,7 @@ registraText({
     {
       txt: "quae ad Hannibalem transierant",
       type: ["sub","Subordinada de relatiu"],
+      fixat: "<i>Transierant</i> és plusquamperfet: «s'havien passat», abans de tornar a Fabi.",
       rows: [
         ["quae","Nom. sg. f. / Nom. pl. f. / Nom. / Ac. pl. n.","Nom. pl. f.","Subjecte","les quals","g-relsubj"],
         ["ad","preposició + ac.","—","CC de lloc (direcció) →","a"],

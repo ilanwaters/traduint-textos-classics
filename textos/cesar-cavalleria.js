@@ -59,6 +59,7 @@ registraText({
     {
       txt: "Hac re nuntiata",
       type: ["part","Ablatiu absolut"],
+      fixat: "Nom i participi en ablatiu, entre comes: ablatiu absolut. «Anunciada aquesta cosa».",
       rows: [
         ["Hac","Abl. sg. f.","Abl. sg. f.","Determinant de re","aquesta"],
         ["re","Abl. sg. (5a decl.)","Abl. sg. f.","Subjecte de l'ablatiu absolut","cosa","g-decl5"],
@@ -70,6 +71,7 @@ registraText({
     {
       txt: "Caesar omnem equitatum ad suos misit",
       type: ["princ","Principal"],
+      fixat: "<i>Suos</i> no va amb cap nom: vol dir «els seus», els soldats de Cèsar.",
       rows: [
         ["Caesar","Nom. / Voc. sg.","Nom. sg. m.","Subjecte","Cèsar","c-cesar"],
         ["omnem","Ac. sg. m. / f.","Ac. sg. m.","CD →","tota"],
@@ -84,6 +86,7 @@ registraText({
     {
       txt: "Interim nostri milites impetum hostium sustinuerunt",
       type: ["princ","Principal"],
+      fixat: "<i>Milites</i> podria ser acusatiu, però concorda amb <i>sustinuerunt</i>, que és plural: és el subjecte.",
       rows: [
         ["Interim","adverbi","—","CC de temps","mentrestant"],
         ["nostri","Gen. sg. m. / n. / Nom. pl. m.","Nom. pl. m.","Subjecte →","nostres"],
@@ -98,6 +101,7 @@ registraText({
     {
       txt: "atque fortissime pugnauerunt",
       type: ["princ","Coordinada"],
+      fixat: "<i>Fortissime</i> és un adverbi en superlatiu: «amb molta valentia».",
       rows: [
         ["atque","conjunció","—","Nexe (copulatiu)","i"],
         ["fortissime","adverbi superlatiu (de fortiter)","—","CC de mode","amb molta valentia","g-superl"],
@@ -109,6 +113,7 @@ registraText({
     {
       txt: "et … complures ex iis occiderunt",
       type: ["princ","Coordinada"],
+      fixat: "<i>Occido</i> amb CD és «matar», no «morir». I entre <i>et</i> i <i>complures</i> hi ha un ablatiu absolut: salta'l.",
       rows: [
         ["et","conjunció","—","Nexe (copulatiu)","i"],
         ["complures","Nom. / Ac. pl. m. / f.","Ac. pl. m.","CD","molts"],
@@ -122,6 +127,7 @@ registraText({
     {
       txt: "paucis uulneribus acceptis",
       type: ["part","Ablatiu absolut"],
+      fixat: "<i>Acceptis</i> és neutre perquè <i>uulnus, -eris</i> és neutre: «rebudes poques ferides».",
       rows: [
         ["paucis","Dat. / Abl. pl.","Abl. pl. n.","Concorda amb uulneribus","poques"],
         ["uulneribus","Dat. / Abl. pl.","Abl. pl. n.","Subjecte de l'ablatiu absolut","ferides"],
@@ -133,6 +139,7 @@ registraText({
     {
       txt: "Postquam equitatus noster in conspectum uenit",
       type: ["sub","Sub. temporal"],
+      fixat: "<i>In conspectum uenire</i>, literalment «venir a la vista», vol dir «aparèixer».",
       rows: [
         ["Postquam","conjunció","—","Nexe (temporal)","després que"],
         ["equitatus","Nom. / Gen. sg. / Nom. / Ac. pl. (4a decl.)","Nom. sg. m.","Subjecte →","la cavalleria","g-decl4"],
@@ -147,6 +154,7 @@ registraText({
     {
       txt: "hostes terga uerterunt",
       type: ["princ","Principal"],
+      fixat: "<i>Hostes</i> i <i>terga</i> poden ser nominatiu o acusatiu: el sentit decideix qui gira l'esquena. I «girar les esquenes» vol dir fugir.",
       rows: [
         ["hostes","Nom. / Ac. pl.","Nom. pl. m.","Subjecte","els enemics","c-morins"],
         ["terga","Nom. / Ac. pl. n.","Ac. pl. n.","CD","les esquenes"],
@@ -158,6 +166,7 @@ registraText({
     {
       txt: "magnusque eorum numerus occisus est",
       type: ["princ","Coordinada"],
+      fixat: "<i>Numerus</i> és singular, encara que siguin molts enemics: per això el verb, <i>occisus est</i>, va en singular.",
       rows: [
         ["magnusque","Nom. sg. m. (+ -que)","Nom. sg. m.","Concorda amb numerus","i un gran","g-que"],
         ["eorum","Gen. pl. m. / n.","Gen. pl. m.","CN de numerus","d'ells"],
