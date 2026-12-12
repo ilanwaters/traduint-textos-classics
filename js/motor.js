@@ -163,7 +163,7 @@ function rUnit(i){const u=UNITS[i],s=st.stage[i]||0;
  const head=`<tr><th scope="row">Paraules ${infoBtn("row:w",1)}</th>${R.map((r,j)=>`<td class="w${isP(M[j])?" pc":""}">${wcell(r,j)}</td>`).join("")}</tr>`;
  const body=ITEMS.filter((it,idx)=>idx<=s).map((it,idx)=>line(it,idx)).join("");
  const voc=UVOC[i].map(k=>VOCAB.find(v=>v[0].split(/[ ,]/)[0]==k)).filter(Boolean);
- return `<p class="hint" style="margin:14px 0 0"><a href="#" data-go="5" style="color:var(--mut)">Totes les frases</a></p><h2>Frase ${LAB[i]} ${typeF(u.type[1])?`<button class="tag tagb ${u.type[0]}" style="vertical-align:middle" data-f="${typeF(u.type[1])}" aria-haspopup="dialog" title="Què és ${esc(/^(sub|completiva)/.test(u.type[1].toLowerCase())?"una "+u.type[1].toLowerCase().replace(/^sub\. /,"subordinada "):"un "+u.type[1].toLowerCase())}?">${u.type[1]}</button>`:`<span class="tag ${u.type[0]}" style="vertical-align:middle">${u.type[1]}</span>`}</h2>
+ return `<p class="hint" style="margin:14px 0 0"><a href="#" data-go="5" style="color:var(--mut)">Totes les frases</a></p><h2>Frase ${LAB[i]}</h2>
  <p class="la${st.noptc?" noptc":""}" style="margin:6px 0">${ptcHTML(i)}</p>
  ${voc.length?`<details class="card"><summary><h3 style="display:inline">Vocabulari de la frase</h3>${dicLink(CURT.lang)}</summary><dl class="voc" style="margin-top:10px">${voc.map(v=>`<dt>${esc(v[0])}${etBtns(vocEtims(v,CURT.lang))}</dt><dd>${esc(v[1])}</dd>`).join("")}</dl></details>`:""}
  ${anyP?ptcBar():""}<div class="scroll${st.noptc?" noptc":""}"><table class="gr">${head}${body}</table></div>
@@ -171,16 +171,18 @@ function rUnit(i){const u=UNITS[i],s=st.stage[i]||0;
  ${s>=3?`<div class="card"><h3>Observacions</h3><ul class="notes">${(()=>{const used=new Set();return u.notes.map(n=>`<li>${autoLink(esc(n),{mode:"popup",once:true,used})}</li>`).join("")})()}</ul></div>`:""}
  ${done?"":`<div class="btns"><button class="btn pri" data-act="stage" data-i="${i}">Accepta</button></div>`}`}
 
+/* Etiqueta del tipus de frase (Principal, Ablatiu absolut…). No surt a la graella perquè l'alumne ho ha de pensar: surt al tancament. */
+function typeTag(u){return `${typeF(u.type[1])?`<button class="tag tagb ${u.type[0]}" style="vertical-align:middle" data-f="${typeF(u.type[1])}" aria-haspopup="dialog" title="Què és ${esc(/^(sub|completiva)/.test(u.type[1].toLowerCase())?"una "+u.type[1].toLowerCase().replace(/^sub\. /,"subordinada "):"un "+u.type[1].toLowerCase())}?">${u.type[1]}</button>`:`<span class="tag ${u.type[0]}" style="vertical-align:middle">${u.type[1]}</span>`}`}
 /* Tancament de la frase: en acabar la graella, una pantalla amb la frase, la traducció i el «Fixa-t'hi». */
 function rTanca(i){const u=UNITS[i],last=i==UNITS.length-1;
- return `<p class="hint" style="margin:14px 0 0"><a href="#" data-go="5" style="color:var(--mut)">Totes les frases</a></p><h2>Frase ${LAB[i]} <span class="tag ${u.type[0]}" style="vertical-align:middle">${u.type[1]}</span></h2>
+ return `<p class="hint" style="margin:14px 0 0"><a href="#" data-go="5" style="color:var(--mut)">Totes les frases</a></p><h2>Frase ${LAB[i]}</h2>
  <p class="la${st.noptc?" noptc":""}" style="margin:6px 0">${ptcHTML(i)}</p>
  <div class="card fade"><h3>Traducció</h3><p class="tanca-tr">${esc(u.tr[1])}</p></div>
- ${u.fixat?`<div class="card fixat fade"><h3>Fixa-t'hi</h3><p>${u.fixat}</p></div>`:""}
+ <div class="card fixat fade"><h3>Fixa-t'hi</h3><p class="ftipus">Tipus de frase: ${typeTag(u)}</p>${u.fixat?`<p>${u.fixat}</p>`:""}</div>
  <div class="btns"><button class="btn" data-act="grid" data-i="${i}">Torna a la graella</button><button class="btn pri" data-go="${i+8}">${last?"Següent: la traducció del text":"Següent frase: "+LAB[i+1]}</button></div>`}
 /* «Fixa-t'hi»: el truc o la trampa de cada frase (camp units[].fixat). Al final del text, tots junts. */
-function fixatsHTML(){const F=UNITS.map((u,i)=>[LAB[i],u.fixat]).filter(f=>f[1]);
- return F.length?`<div class="card fixat fade"><h3>Fixa-t'hi: el que t'has d'endur d'aquest text</h3><ul class="notes">${F.map(([l,t])=>`<li><b>${l}</b>. ${t}</li>`).join("")}</ul></div>`:""}
+function fixatsHTML(){const F=UNITS.map((u,i)=>[LAB[i],u.fixat,u.type[1]]).filter(f=>f[1]);
+ return F.length?`<div class="card fixat fade"><h3>Fixa-t'hi: el que t'has d'endur d'aquest text</h3><ul class="notes">${F.map(([l,t,ty])=>`<li><b>${l}</b> (${esc(ty.toLowerCase())}). ${t}</li>`).join("")}</ul></div>`:""}
 function rFull(){const s=st.fs||0,O=CURT.otr;
  const task=["Tradueix cada frase simple al català.","","Ara ajunta les frases simples de cada oració i tradueix l'oració sencera.","","Torna a muntar el text i escriu-ne la traducció completa.",""][s];
  const btn=["Mostra la solució","Següent: les oracions","Mostra la solució","Següent: el text sencer","Mostra la traducció",""][s];
@@ -466,7 +468,7 @@ function endTour(restore){const T=TOUR;if(!T)return;TOUR=null;removeEventListene
 function render(){
  document.getElementById("layout").classList.add("side");
  let g=false;nav.innerHTML=STEPS.map((s,i)=>{const fr=s[0].startsWith("Frase ");let pre="";if(fr&&!g){g=true;pre=`<span class="grp">6. Graelles</span>`}if(i==1)pre=(hasLex()?LEXBTN("lex"):"")+(hasTauT()?TAUBTN("lex"):"");
-  return pre+`<button class="${i==st.step?"cur":""} ${st.seen.has(i)?"seen":""} ${fr?"sub":""}" data-go="${i}">${fr?`<span class="fw">Frase </span>`+s[0].replace("Frase ",""):s[0]}${fr?`<small>${esc(UNITS[i-7].type[1])}</small>`:""}</button>`}).join("")+`<button class="howbtn" data-tour="1">Com funciona?</button>`;
+  return pre+`<button class="${i==st.step?"cur":""} ${st.seen.has(i)?"seen":""} ${fr?"sub":""}" data-go="${i}">${fr?`<span class="fw">Frase </span>`+s[0].replace("Frase ",""):s[0]}${fr&&(st.stage[i-7]||0)>=UNIT_ITEMS.length?`<small>${esc(UNITS[i-7].type[1])}</small>`:""}</button>`}).join("")+`<button class="howbtn" data-tour="1">Com funciona?</button>`;
  const NX=nextText(CURT);
  const last=st.step==STEPS.length-1;
  panel.innerHTML=STEPS[st.step][1]()+(STEPS[st.step][1]==rInstr?"":`<div class="btns" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:14px;margin-top:22px">${st.step?`<button class="btn" data-go="${st.step-1}">Enrere</button>`:"<span></span>"}${last?(NX?`<p class="next nextt">Un altre text: <a href="#${NX.id}">${esc(NX.title)}</a></p>`:""):`<button class="btn" data-go="${st.step+1}">Següent</button>`}</div>`);

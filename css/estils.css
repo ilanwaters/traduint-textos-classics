@@ -410,3 +410,4 @@ ul.pau.sub{grid-column:1/-1;margin:4px 0 0 18px}ul.pau.sub>li{padding:6px 0;bord
 .card.fixat{border-left:4px solid var(--gold);background:light-dark(#fbf5e8,#2a2418)}
 .card.fixat h3{margin:0 0 6px;color:var(--gold)}.card.fixat p{margin:0}.card.fixat ul.notes{margin:0}
 .tanca-tr{font:20px/1.6 "EB Garamond",serif;color:var(--red);margin:0}
+.card.fixat p.ftipus{margin:0 0 8px}
