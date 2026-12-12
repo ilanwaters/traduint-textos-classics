@@ -10,7 +10,7 @@ registraLlico({
 <p>El grec antic sembla difícil només de veure'l: té un altre alfabet. Però l'alfabet s'aprèn en pocs dies, i després el que queda és més senzill del que sembla. Aquí no aprendrem a parlar grec ni a escriure'l: aprendrem a <b>llegir-lo i a traduir-lo</b>.</p>
 
 <h3>1. Només cal llegir</h3>
-<p>Per aprendre anglès o francès has de saber fer quatre coses: llegir, escoltar, parlar i escriure. Amb el grec antic només en fem una: <b>llegir</b>. Tens el text davant, pots anar a poc a poc, tornar enrere i consultar el diccionari tantes vegades com calgui.</p>
+<p>Estudiar una llengua moderna, com l'anglès o el francès, exigeix llegir, escoltar, parlar i escriure. Amb el grec antic només en fem una: <b>llegir</b>. Tens el text davant, pots anar a poc a poc, tornar enrere i consultar el diccionari tantes vegades com calgui.</p>
 <p>A la PAU de Catalunya, a més, el diccionari és permès. L'examen no mesura quantes paraules saps de memòria, sinó si saps fer-lo servir i entendre com està feta una frase.</p>
 
 <h3>2. El grec és mecànic</h3>

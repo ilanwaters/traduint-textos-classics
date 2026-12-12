@@ -10,7 +10,7 @@ registraLlico({
 <p>Si no has estudiat mai llatí, potser et fa respecte. No cal. Aquí no aprendrem a parlar llatí ni a escriure'l: aprendrem a <b>llegir-lo i a traduir-lo</b>. I això el fa, en molts sentits, més fàcil que una llengua moderna.</p>
 
 <h3>1. Només cal llegir</h3>
-<p>Per aprendre anglès o francès has de saber fer quatre coses: llegir, escoltar, parlar i escriure. Has d'entendre algú que parla de pressa i respondre-li sense pensar-hi gaire. Amb el llatí només en fem una: <b>llegir</b>. Tens el text davant, pots anar a poc a poc, tornar enrere i consultar el diccionari tantes vegades com calgui. Ningú no t'espera.</p>
+<p>Estudiar una llengua moderna, com l'anglès o el francès, exigeix llegir, escoltar, parlar i escriure. Has d'entendre algú que parla de pressa i respondre-li sense pensar-hi gaire. Amb el llatí només en fem una: <b>llegir</b>. Tens el text davant, pots anar a poc a poc, tornar enrere i consultar el diccionari tantes vegades com calgui. Ningú no t'espera.</p>
 <p>A la PAU de Catalunya, a més, el diccionari és permès. L'examen no mesura quantes paraules saps de memòria, sinó si saps fer-lo servir i entendre com està feta una frase.</p>
 
 <h3>2. El llatí és mecànic</h3>
