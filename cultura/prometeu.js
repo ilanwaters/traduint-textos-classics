@@ -12,5 +12,5 @@ registraEntrada({
 <h3>I avui?</h3>
 <p>Prometeu és el símbol de la tècnica i del progrés, i també del risc de jugar a ser déus. La novel·la de Mary Shelley <i>Frankenstein</i> (1818) porta com a subtítol «o el modern Prometeu».</p>`,
   imatges: [],
-  relacionades: ["plato"]
+  relacionades: ["plato", "atena", "hefest"]
 });
